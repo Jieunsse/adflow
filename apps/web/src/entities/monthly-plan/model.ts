@@ -19,6 +19,15 @@ export type MonthlyPlan = {
 
 export type Bundle = { goal: string; product: string; axes: string; budget: number };
 
+/** 서버가 주는 지난달 요약과 묶음 초안 (12-2). */
+export type PlanSummary = {
+  month: string;
+  spend: number;
+  finishedExperiments: number;
+  learnings: { id: string; tournamentId: string; sentence?: string }[];
+  draftBundles: Bundle[];
+};
+
 export const PLAN_STATUS_LABEL: Record<PlanStatus | "none", string> = {
   draft: "작성 중",
   requested: "승인 요청됨",

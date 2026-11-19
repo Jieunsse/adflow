@@ -6,7 +6,9 @@ import { Button } from "@shared/ui/Button";
 import { Skeleton } from "@shared/ui/Skeleton";
 import Icon from "@shared/ui/Icon";
 import { Card } from "@shared/ui/Card";
+import { fmtKRW } from "@shared/lib/format";
 import type { Goal } from "@entities/insights/goal";
+import { bepRoas } from "@entities/insights/profit";
 import { useGoalMeasurements } from "@features/goal/model/useGoalMeasurements";
 import { clearGoalDraft } from "@features/goal/model/goal-draft";
 import { GoalWizard } from "@features/goal/ui/GoalWizard";
@@ -88,6 +90,29 @@ export default function GoalsClient() {
         )}
       </div>
 
+      {!m.loading && (
+        <Card className="flex flex-wrap gap-x-10 gap-y-3">
+          <Baseline
+            label="손익분기 ROAS"
+            value={bepRoas(m.marginRate) != null ? `${bepRoas(m.marginRate)!.toFixed(2)}x` : null}
+            empty="마진율을 넣으면 보여요"
+            hint="이 선을 넘어야 광고비를 쓰고도 남아요 (1 ÷ 마진율)"
+          />
+          <Baseline
+            label="객단가"
+            value={m.inputs.aov != null ? fmtKRW(Math.round(m.inputs.aov)) : null}
+            empty="구매가 잡히면 보여요"
+            hint="매출 ÷ 구매 수 · 출처 Meta"
+          />
+          <Baseline
+            label="구매 전환율"
+            value={m.inputs.cvr != null ? `${(m.inputs.cvr * 100).toFixed(2)}%` : null}
+            empty="구매가 잡히면 보여요"
+            hint="구매 수 ÷ 랜딩 페이지 조회 · 출처 Meta"
+          />
+        </Card>
+      )}
+
       {m.loading ? (
         <Skeleton className="h-[160px] rounded-2xl" />
       ) : m.goals.length === 0 ? (
@@ -117,6 +142,16 @@ export default function GoalsClient() {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+function Baseline({ label, value, empty, hint }: { label: string; value: string | null; empty: string; hint: string }) {
+  return (
+    <div className="flex flex-col gap-0.5 min-w-[180px]">
+      <span className="w-caption">{label}</span>
+      <span className="w-h3 [font-variant-numeric:tabular-nums]">{value ?? <span className="w-body text-[var(--w-fg-neutral)]">{empty}</span>}</span>
+      <span className="w-caption">{hint}</span>
     </div>
   );
 }

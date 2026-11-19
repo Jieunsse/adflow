@@ -25,8 +25,7 @@ import org.springframework.web.server.ResponseStatusException;
 /**
  * 게재 요청과 승인 (기능 7, 정책서 11.1·11.2). 승인 없이는 Meta 에 올리지 않는다.
  *
- * <p>shortcut: 브랜드 규칙 검사·광고 계정 상태 검사는 아직 하지 않는다. 월간 계획 상한 검사(11.4)는 고객이
- * 있는 브랜드에만 한다.
+ * <p>게재 전 검사 12가지는 {@link LaunchChecks}. shortcut: 월간 계획 상한 검사(11.4)는 고객이 있는 브랜드에만 한다.
  */
 @Service
 public class LaunchApprovalService {
@@ -40,7 +39,6 @@ public class LaunchApprovalService {
   static final String FAILED = "failed";
   static final String REJECTED = "rejected";
 
-  private static final double MIN_DAILY_BUDGET = 10_000;
   private static final int MIN_REJECT_REASON = 10;
 
   private final TournamentRepository repository;
@@ -52,6 +50,8 @@ public class LaunchApprovalService {
   private final MonthlyPlanRepository plans;
   private final Billing billing;
   private final MemberRepository members;
+  private final LaunchChecks checks;
+  private final CreativeRules rules;
 
   public LaunchApprovalService(
       TournamentRepository repository,
@@ -62,7 +62,11 @@ public class LaunchApprovalService {
       Notifications notifications,
       MonthlyPlanRepository plans,
       MemberRepository members,
-      Billing billing) {
+      Billing billing,
+      LaunchChecks checks,
+      CreativeRules rules) {
+    this.rules = rules;
+    this.checks = checks;
     this.billing = billing;
     this.plans = plans;
     this.members = members;
@@ -89,7 +93,16 @@ public class LaunchApprovalService {
 
   /** 직원 누구나 요청한다. 게재 전 검사 중 처음 걸린 하나만 알려 준다 (11.1). */
   public Tournament request(Member me, String id) {
-    Tournament saved = requestInTx(me, id);
+    return request(me, id, false);
+  }
+
+  /** 걸린 첫 항목을 미리 본다. 통과하면 null. 화면이 요청 버튼 옆에 안내와 바로가기를 보여 주는 데 쓴다. */
+  public LaunchChecks.Failure check(Member me, String id, boolean aiLabelConfirmed) {
+    return checks.first(load(me, id), aiLabelConfirmed);
+  }
+
+  public Tournament request(Member me, String id, boolean aiLabelConfirmed) {
+    Tournament saved = requestInTx(me, id, aiLabelConfirmed);
     notifySafely(
         () ->
             notifications.send(
@@ -102,37 +115,18 @@ public class LaunchApprovalService {
     return saved;
   }
 
-  private Tournament requestInTx(Member me, String id) {
+  private Tournament requestInTx(Member me, String id, boolean aiLabelConfirmed) {
     return tx.execute(
         s -> {
           Tournament t = load(me, id);
-          String status = statusOf(t);
-          if (PENDING.equals(status) || LAUNCHING.equals(status)) {
-            throw bad("요청을 보내는 중이에요.");
-          }
-          if (t.getRounds().stream().anyMatch(r -> "running".equals(r.getStatus()))) {
-            throw bad("이미 진행 중인 실험이 있어요. 판정이 끝난 뒤에 요청해 주세요.");
-          }
-          BrandConnection c = brands.findById(t.getBrandProfileId()).orElse(null);
-          if (c == null || c.getAdAccountId() == null || c.getPageId() == null) {
-            throw bad("광고 계정과 페이지가 연결되지 않았어요. 계정 연결에서 연결해 주세요.");
-          }
-          if (t.getPendingChallenger() == null) throw bad("소재가 아직 다 만들어지지 않았어요.");
-          TournamentDelivery d = t.getDelivery();
-          if (d == null || d.getLinkUrl() == null || !d.getLinkUrl().startsWith("https://")) {
-            throw bad("도착 주소는 https://로 시작해야 해요.");
-          }
-          if (d.getCountries() == null || d.getCountries().isEmpty()) {
-            throw bad("광고를 보여 줄 나라를 하나 이상 골라 주세요.");
-          }
-          if (t.getDailyBudget() == null || t.getDailyBudget() < MIN_DAILY_BUDGET) {
-            throw bad("하루 예산은 1만 원 이상이어야 해요.");
-          }
+          LaunchChecks.Failure failed = checks.first(t, aiLabelConfirmed);
+          if (failed != null) throw bad(failed.message());
 
           Tournament.LaunchRequest r = new Tournament.LaunchRequest();
           r.setStatus(PENDING);
           r.setRequestedBy(me.getEmail());
           r.setRequestedAt(clock.instant().toString());
+          if (aiLabelConfirmed && t.getCreativeAi() != null) r.setAiConfirmedBy(me.getEmail());
           t.setLaunchRequest(r);
           return repository.save(t);
         });
@@ -149,6 +143,11 @@ public class LaunchApprovalService {
               Tournament t = load(me, id);
               requireApprover(me, t);
               requirePlanWithinCap(me, t);
+              // 승인하는 순간에도 규칙을 다시 본다. 요청한 뒤 브랜드 규칙이 바뀌었을 수 있다 (정책서 7.2).
+              rules.check(t).violations().stream()
+                  .filter(v -> "block".equals(v.severity()))
+                  .findFirst()
+                  .ifPresent(v -> { throw bad("브랜드 규칙을 어겼어요. " + v.message() + " 반려하고 소재를 고치게 해 주세요."); });
               // 입금이 30일 넘게 늦어진 고객사는 새 실험을 게재하지 않는다 (회계 문서 2.3). 진행 중 실험은 그대로 둔다.
               if (billing.overdueDays(me.getWorkspaceId(), t.getBrandProfileId()) >= Billing.BLOCK_AFTER_DAYS) {
                 throw bad("입금이 30일 넘게 늦어져 새 실험을 게재할 수 없어요. 팀장에게 입금 상황을 확인해 주세요.");
@@ -214,36 +213,52 @@ public class LaunchApprovalService {
   }
 
   /**
-   * 대행 브랜드는 이번 달 승인된 계획의 총예산 상한 안에서만 게재한다 (11.4). 고객이 없는 브랜드는 검사하지
-   * 않는다 — 고객 로그인이 아직 없어 모든 브랜드에 걸면 아무것도 게재할 수 없다.
+   * 승인 화면의 "이번 달 예산" 칸. cost 는 이 요청의 예상 광고비, used 는 이미 게재한 실험의 광고비(이번 달).
+   * enforced 는 고객이 있는 브랜드(상한을 넘으면 승인할 수 없다)다.
    */
-  private void requirePlanWithinCap(Member me, Tournament t) {
-    String brand = t.getBrandProfileId();
-    if (members
-        .findByWorkspaceIdAndRoleAndBrandProfileIdAndRemovedAtIsNull(me.getWorkspaceId(), Role.CLIENT, brand)
-        .isEmpty()) {
-      return;
+  public record Budget(boolean hasPlan, boolean enforced, long cap, double used, double cost, double remaining) {
+    public boolean over() {
+      return hasPlan && remaining < 0;
     }
+  }
+
+  public Budget budget(Member me, Tournament t) {
+    String brand = t.getBrandProfileId();
+    boolean enforced =
+        !members
+            .findByWorkspaceIdAndRoleAndBrandProfileIdAndRemovedAtIsNull(me.getWorkspaceId(), Role.CLIENT, brand)
+            .isEmpty();
     YearMonth month = YearMonth.now(clock.withZone(KST));
     MonthlyPlan plan =
         plans
             .findById(MonthlyPlanRepository.idOf(brand, month.toString()))
             .filter(p -> me.getWorkspaceId().equals(p.getOwnerKey()))
             .filter(p -> MonthlyPlan.APPROVED.equals(p.getStatus()))
-            .orElseThrow(() -> bad("이번 달 승인된 광고 계획이 없어요. 고객에게 계획 승인을 요청해 주세요."));
+            .orElse(null);
 
-    double expected = dailyCost(t);
+    double used = 0;
     for (Tournament other : repository.findByOwnerKeyAndBrandProfileIdOrderByCreatedAtDesc(me.getWorkspaceId(), brand)) {
       long launchedThisMonth =
           other.getRounds().stream()
               .filter(r -> r.getLaunchedAt() != null)
               .filter(r -> YearMonth.from(Instant.parse(r.getLaunchedAt()).atZone(KST)).equals(month))
               .count();
-      expected += launchedThisMonth * dailyCost(other);
+      used += launchedThisMonth * dailyCost(other);
     }
-    if (expected > plan.getBudgetCap()) {
-      throw bad("이번 달 예산 상한을 넘어요. 고객에게 상한을 늘려 달라고 요청해 주세요.");
-    }
+    double cost = dailyCost(t);
+    long cap = plan == null || plan.getBudgetCap() == null ? 0 : plan.getBudgetCap();
+    return new Budget(plan != null, enforced, cap, used, cost, cap - used - cost);
+  }
+
+  /**
+   * 대행 브랜드는 이번 달 승인된 계획의 총예산 상한 안에서만 게재한다 (11.4). 고객이 없는 브랜드는 검사하지
+   * 않는다 — 고객 로그인이 아직 없어 모든 브랜드에 걸면 아무것도 게재할 수 없다.
+   */
+  private void requirePlanWithinCap(Member me, Tournament t) {
+    Budget b = budget(me, t);
+    if (!b.enforced()) return;
+    if (!b.hasPlan()) throw bad("이번 달 승인된 광고 계획이 없어요. 고객에게 계획 승인을 요청해 주세요.");
+    if (b.over()) throw bad("이번 달 예산 상한을 넘어요. 고객에게 상한을 늘려 달라고 요청해 주세요.");
   }
 
   /** 라운드 하나의 예상 광고비 = 하루 예산 × 기간. */

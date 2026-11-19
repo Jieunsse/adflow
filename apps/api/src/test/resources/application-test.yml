@@ -9,6 +9,8 @@ spring:
       ddl-auto: create-drop
 
 app:
+  launch:
+    check-account: false
   internal-secret: test-internal-secret
   jwt:
     secret: test-secret-key-for-hs256-at-least-32-bytes

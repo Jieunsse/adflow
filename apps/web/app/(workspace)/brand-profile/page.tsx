@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { useQuery } from "@tanstack/react-query";
 import Icon from "@shared/ui/Icon";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
@@ -20,6 +21,17 @@ import { readPersonas, type PersonaEntry } from "@features/brand-profile/model/u
 import { isSectionFilled } from "@features/brand-profile/model/policy";
 import { SOP_SECTION_LABEL } from "@features/sop/model/section-labels";
 import { SECTION_ACCENT } from "@features/sop/ui/section-style";
+import {
+  brandOverviewKey,
+  CONTRACT_LABEL,
+  fetchBrandOverview,
+  filterBrands,
+  personName,
+  READINESS_LABELS,
+  type BrandFilter,
+  type BrandOverview,
+} from "@features/brand-profile/model/brandOverview";
+import type { ClientStage, ClientView } from "@entities/client/model";
 
 const GENDER_LABEL: Record<number, string> = { 1: "남", 2: "여" };
 
@@ -39,14 +51,39 @@ function personaChipLabel(p: PersonaEntry): string {
   return [p.name, age, gender].filter(Boolean).join(" · ");
 }
 
+function Readiness({ o }: { o: BrandOverview }) {
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-3 border-t border-[var(--w-line-normal)]">
+      {READINESS_LABELS.map((r) => (
+        <span key={r.key} className="inline-flex items-center gap-1.5 font-medium text-[12px] text-[var(--w-fg-neutral)]">
+          <span
+            className={cn(
+              "grid place-items-center w-4 h-4 rounded-[4px] border",
+              o[r.key]
+                ? "bg-[var(--w-status-positive-soft)] border-transparent text-[var(--w-status-positive)]"
+                : "border-[var(--w-line-normal)] text-transparent",
+            )}
+          >
+            <Icon name="check" size={11} />
+          </span>
+          {r.label}
+          <span className="sr-only">{o[r.key] ? "끝남" : "아직 안 됨"}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 interface ProfileCardProps {
+  overview?: BrandOverview;
+  stage?: ClientStage;
   profile: BrandProfileEntry;
   personas: PersonaEntry[];
   onDelete: (id: string) => void;
   onSetDefault: (id: string) => void;
 }
 
-function ProfileCard({ profile, personas, onDelete, onSetDefault }: ProfileCardProps) {
+function ProfileCard({ overview, stage, profile, personas, onDelete, onSetDefault }: ProfileCardProps) {
   const router = useRouter();
   const toneLabel = profile.tone ? TONES.find((t) => t.id === profile.tone)?.label : null;
   const filledSections = (profile.policy ?? []).filter(isSectionFilled);
@@ -88,6 +125,13 @@ function ProfileCard({ profile, personas, onDelete, onSetDefault }: ProfileCardP
               </span>
             )}
           </div>
+          {overview && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium text-[12px] text-[var(--w-fg-neutral)]">
+              <span>{stage ? CONTRACT_LABEL[stage] : "고객사 연결 없음"}</span>
+              <span>담당 {personName(overview.managerEmail)}</span>
+              <span>진행 중 실험 {overview.activeExperiments}개</span>
+            </div>
+          )}
           {profile.brandDescription && (
             <p className="m-0 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-normal)] line-clamp-2">
               {profile.brandDescription}
@@ -95,6 +139,8 @@ function ProfileCard({ profile, personas, onDelete, onSetDefault }: ProfileCardP
           )}
         </div>
       </div>
+
+      {overview && <Readiness o={overview} />}
 
       {/* 정책 + 페르소나 2분할 */}
       <div className="grid grid-cols-2 gap-4 pt-3 border-t border-[var(--w-line-normal)]">
@@ -215,6 +261,26 @@ export default function BrandProfilePage() {
   }, [browseMode]);
   const { profiles, saveProfile, deleteProfile, setDefault } = useBrandProfilesStorage();
   const allPersonas = readPersonas();
+  const [filter, setFilter] = useState<BrandFilter>("all");
+  const overviewQ = useQuery({ queryKey: brandOverviewKey, queryFn: fetchBrandOverview, enabled: !browseMode, retry: false });
+  const clientsQ = useQuery({
+    queryKey: ["clients", "stage-by-brand"],
+    enabled: !browseMode,
+    retry: false,
+    queryFn: async (): Promise<ClientView[]> => {
+      const res = await fetch("/api/clients");
+      if (!res.ok) return [];
+      return ((await res.json()) as { items?: ClientView[] }).items ?? [];
+    },
+  });
+  const stageByBrand = new Map<string, ClientStage>();
+  for (const v of clientsQ.data ?? []) if (v.client.brandProfileId) stageByBrand.set(v.client.brandProfileId, v.client.stage);
+  const overviewById = new Map((overviewQ.data ?? []).map((o) => [o.id, o]));
+  // 서버 요약이 없으면(둘러보기) 거르지 않고 모두 보여 준다.
+  const visibleIds = overviewQ.data
+    ? new Set(filterBrands(overviewQ.data, filter, (id) => stageByBrand.get(id)).map((b) => b.id))
+    : null;
+  const visible = visibleIds ? profiles.filter((p) => visibleIds.has(p.id)) : profiles;
 
   const openNew = () => {
     const id = crypto.randomUUID();
@@ -243,16 +309,37 @@ export default function BrandProfilePage() {
             className="m-0 font-bold text-[28px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]"
             style={{ marginTop: 4 }}
           >
-            브랜드 프로필
+            브랜드 정보
           </h1>
           <p className="mt-1.5 mb-0 font-medium text-[14px] leading-[1.5] text-[var(--w-fg-neutral)] tracking-[0.004em]">
-            제품군·브랜드별로 프로필을 만들어두면 광고 만들기 시 원하는 프로필을 바로 적용할 수 있어요
+            브랜드마다 담당 직원, 광고 계정, 규칙과 시작 준비 상황을 한곳에서 확인해요
           </p>
         </div>
         <Button variant="primary" type="button" onClick={openNew}>
           <Icon name="plus" size={14} /> 새 프로필
         </Button>
       </div>
+
+      {overviewQ.data && (
+        <div className="flex gap-2" role="group" aria-label="브랜드 거르기">
+          {([["mine", "내 담당"], ["all", "전체"], ["ended", "종료됨"]] as const).map(([k, label]) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={filter === k}
+              onClick={() => setFilter(k)}
+              className={cn(
+                "px-3 py-1.5 rounded-full border font-semibold text-[13px] leading-none cursor-pointer",
+                filter === k
+                  ? "bg-[var(--w-fg-strong)] text-[var(--w-bg-elevated)] border-[var(--w-fg-strong)]"
+                  : "bg-[var(--w-bg-elevated)] text-[var(--w-fg-strong)] border-[var(--w-line-normal)]",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {profiles.length === 0 ? (
         <Card variant="lg">
@@ -275,9 +362,14 @@ export default function BrandProfilePage() {
         </Card>
       ) : (
         <div className="flex flex-col gap-4">
-          {profiles.map((p) => (
+          {visible.length === 0 && (
+            <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">이 조건에 맞는 브랜드가 없어요. 다른 조건을 골라 보세요.</p>
+          )}
+          {visible.map((p) => (
             <ProfileCard
               key={p.id}
+              overview={overviewById.get(p.id)}
+              stage={stageByBrand.get(p.id)}
               profile={p}
               personas={allPersonas.filter((a) => a.brandProfileId === p.id)}
               onDelete={handleDelete}

@@ -73,6 +73,17 @@ public class TourRound {
     @Schema(requiredMode = Schema.RequiredMode.REQUIRED)
     private Double spend;
 
+    /** Meta 가 센 구매 수와 구매 금액. 예전 기록에는 없다. */
+    private Integer purchases;
+
+    @Column(name = "purchase_value")
+    private Double purchaseValue;
+
+    public Integer getPurchases() { return purchases; }
+    public void setPurchases(Integer v) { this.purchases = v; }
+    public Double getPurchaseValue() { return purchaseValue; }
+    public void setPurchaseValue(Double v) { this.purchaseValue = v; }
+
     public Double getCtr() { return ctr; }
     public void setCtr(Double v) { this.ctr = v; }
     public Integer getImpressions() { return impressions; }

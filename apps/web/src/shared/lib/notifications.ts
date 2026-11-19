@@ -16,6 +16,7 @@ export interface Notification {
   transition?: string;
   evidence?: WinnerEvidence;
   link?: string; // server 알림 — 누르면 가는 화면
+  brandName?: string; // server 알림 — 어느 브랜드 일인지
 }
 
 export type NotifSettings = {
@@ -70,7 +71,7 @@ const TYPE_TO_SETTING: Record<NotifType, keyof NotifSettings> = {
   server: "launch",
 };
 
-type ServerItem = { id: string; message: string; link?: string; createdAt: string; readAt?: string };
+type ServerItem = { id: string; message: string; link?: string; brandName?: string; createdAt: string; readAt?: string };
 
 const SERVER_POLL_MS = 60_000;
 
@@ -97,6 +98,7 @@ export function useNotifications() {
   const [localRead, setLocalRead] = useState<Set<string>>(new Set());
   const [server, setServer] = useState<Notification[]>([]);
   const [serverRead, setServerRead] = useState<Set<string>>(new Set());
+  const [serverOn, setServerOn] = useState(false);
   // 둘러보기·백엔드 없는 환경은 401/503 이다. 그때는 다시 묻지 않는다.
   const serverOff = useRef(false);
 
@@ -111,7 +113,8 @@ export function useNotifications() {
     if (res && (res.status === 401 || res.status === 503)) serverOff.current = true;
     if (!res?.ok) return;
     const { items } = (await res.json()) as { items: ServerItem[] };
-    setServer(items.map((i) => ({ id: `srv-${i.id}`, type: "server", message: i.message, ts: Date.parse(i.createdAt), link: i.link })));
+    setServerOn(true);
+    setServer(items.map((i) => ({ id: `srv-${i.id}`, type: "server", message: i.message, ts: Date.parse(i.createdAt), link: i.link, brandName: i.brandName })));
     setServerRead(new Set(items.filter((i) => i.readAt).map((i) => `srv-${i.id}`)));
   }, []);
 
@@ -139,8 +142,9 @@ export function useNotifications() {
       .finally(() => window.dispatchEvent(new CustomEvent("adflow:notification:read")));
   }, []);
 
-  const notifs = [...server, ...local].sort((a, b) => b.ts - a.ts);
-  const readSet = new Set([...localRead, ...serverRead]);
+  // 서버 알림이 기준이다. 서버에 닿지 않을 때(둘러보기·백엔드 없음)만 이 브라우저에 남긴 알림을 보여 준다.
+  const notifs = (serverOn ? server : local).slice().sort((a, b) => b.ts - a.ts);
+  const readSet = serverOn ? serverRead : localRead;
   const unreadCount = notifs.filter((n) => !readSet.has(n.id)).length;
 
   return { notifs, readSet, unreadCount, markAllRead };

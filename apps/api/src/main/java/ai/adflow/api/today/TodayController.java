@@ -1,5 +1,7 @@
 package ai.adflow.api.today;
 
+import ai.adflow.api.brand.BrandConnection;
+import ai.adflow.api.brand.BrandConnectionRepository;
 import ai.adflow.api.client.Billing;
 import ai.adflow.api.learning.Learning;
 import ai.adflow.api.learning.LearningRepository;
@@ -9,6 +11,9 @@ import ai.adflow.api.plan.MonthlyPlanRepository;
 import ai.adflow.api.security.Role;
 import ai.adflow.api.store.brand.BrandProfile;
 import ai.adflow.api.store.brand.BrandProfileRepository;
+import ai.adflow.api.timelog.TimeEntry;
+import ai.adflow.api.timelog.TimeEntryRepository;
+import ai.adflow.api.tournament.SpendGuard;
 import ai.adflow.api.tournament.TourRound;
 import ai.adflow.api.tournament.Tournament;
 import ai.adflow.api.tournament.TournamentRepository;
@@ -17,13 +22,17 @@ import ai.adflow.api.workspace.MemberRepository;
 import ai.adflow.api.workspace.Workspaces;
 import jakarta.transaction.Transactional;
 import java.time.Clock;
+import java.time.DayOfWeek;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.ZoneId;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
@@ -52,6 +61,11 @@ public class TodayController {
 
   public record DismissRequest(String key) {}
 
+  /** 대시보드 담당 브랜드 표 한 줄 (기능 5-1). budgetCap 은 이번 달 승인된 계획의 총예산 상한, 없으면 null. */
+  public record BrandRow(
+      String brandProfileId, String brandName, double monthSpend, Long budgetCap, int runningExperiments,
+      int pendingApprovals, int draftLearnings, int weekMinutes) {}
+
   private static final ZoneId KST = ZoneId.of("Asia/Seoul");
   private static final Duration SNOOZE = Duration.ofDays(7);
 
@@ -63,6 +77,9 @@ public class TodayController {
   private final BrandProfileRepository profiles;
   private final Billing billing;
   private final DismissalRepository dismissals;
+  private final BrandConnectionRepository connections;
+  private final SpendGuard spendGuard;
+  private final TimeEntryRepository timeEntries;
   private final Clock clock;
 
   public TodayController(
@@ -74,6 +91,9 @@ public class TodayController {
       BrandProfileRepository profiles,
       Billing billing,
       DismissalRepository dismissals,
+      BrandConnectionRepository connections,
+      SpendGuard spendGuard,
+      TimeEntryRepository timeEntries,
       Clock clock) {
     this.workspaces = workspaces;
     this.tournaments = tournaments;
@@ -83,14 +103,22 @@ public class TodayController {
     this.profiles = profiles;
     this.billing = billing;
     this.dismissals = dismissals;
+    this.connections = connections;
+    this.spendGuard = spendGuard;
+    this.timeEntries = timeEntries;
     this.clock = clock;
   }
 
   @GetMapping
   public Map<String, List<Decision>> today(
-      @AuthenticationPrincipal Jwt jwt, @RequestParam(value = "brandProfileId", required = false) String brandId) {
+      @AuthenticationPrincipal Jwt jwt,
+      @RequestParam(value = "brandProfileId", required = false) String brandId,
+      @RequestParam(value = "scope", required = false) String scope) {
     Member me = workspaces.current(jwt.getSubject());
     String ws = me.getWorkspaceId();
+    // 브랜드 하나, 내 담당 브랜드 전체(scope=mine), 워크스페이스 전체 중 하나로 거른다 (기능명세 1.2).
+    Set<String> only = brandId != null ? Set.of(brandId) : "mine".equals(scope) ? managedBy(ws, me.getEmail()) : null;
+    java.util.function.Predicate<String> inScope = b -> only == null || only.contains(b);
     Map<String, String> names =
         profiles.findByOwnerKeyOrderByUpdatedAtDesc(ws).stream()
             .collect(Collectors.toMap(BrandProfile::getId, p -> p.getName() == null ? "브랜드" : p.getName(), (a, b) -> a));
@@ -98,7 +126,7 @@ public class TodayController {
     List<Decision> out = new ArrayList<>();
 
     for (Tournament t : tournaments.findByOwnerKeyOrderByCreatedAtDesc(ws)) {
-      if (brandId != null && !brandId.equals(t.getBrandProfileId())) continue;
+      if (!inScope.test(t.getBrandProfileId())) continue;
       if ("completed".equals(t.getStatus())) continue;
       String b = t.getBrandProfileId();
       String link = "/ab-tests/" + t.getId();
@@ -127,18 +155,20 @@ public class TodayController {
     Map<String, Long> drafts =
         learnings.findByOwnerKeyOrderByUpdatedAtDesc(ws).stream()
             .filter(l -> Learnings.DRAFT.equals(l.getStatus()))
-            .filter(l -> brandId == null || brandId.equals(l.getBrandProfileId()))
+            .filter(l -> inScope.test(l.getBrandProfileId()))
             .collect(Collectors.groupingBy(Learning::getBrandProfileId, Collectors.counting()));
     drafts.forEach((b, n) -> out.add(new Decision("drafts:" + b + ":" + n, 2, b, name.apply(b),
         "확정하지 않은 배운 것이 " + n + "개 있어요", "확정한 것만 다음 실험을 만들 때 써요.", "/learnings", "확인하러 가기", 0)));
 
     // 대행 브랜드(고객이 있는 브랜드)에 이번 달 승인된 계획이 없으면 새 실험을 올릴 수 없다 (정책서 11.4).
-    String month = YearMonth.now(clock.withZone(KST)).toString();
-    members.findByWorkspaceIdAndRemovedAtIsNullOrderByJoinedAtAsc(ws).stream()
+    LocalDate today = LocalDate.now(clock.withZone(KST));
+    String month = YearMonth.from(today).toString();
+    // 월 초에는 직원이 아직 계획을 만들 시간이 있다. 첫 영업일이 지나야 오늘의 결정으로 올린다 (기능명세 12-1).
+    if (TodayRules.planOverdue(today)) members.findByWorkspaceIdAndRemovedAtIsNullOrderByJoinedAtAsc(ws).stream()
         .filter(m -> m.getRole() == Role.CLIENT && m.getBrandProfileId() != null)
         .map(Member::getBrandProfileId)
         .distinct()
-        .filter(b -> brandId == null || brandId.equals(b))
+        .filter(inScope)
         .filter(b -> plans.findById(MonthlyPlanRepository.idOf(b, month))
             .filter(p -> MonthlyPlan.APPROVED.equals(p.getStatus())).isEmpty())
         .forEach(b -> out.add(new Decision("no-plan:" + b + ":" + month, 2, b, name.apply(b),
@@ -148,7 +178,7 @@ public class TodayController {
     // 입금 지연은 팀장에게만 (기능명세 5-1).
     if (me.getRole() == Role.LEAD) {
       for (String b : names.keySet()) {
-        if (brandId != null && !brandId.equals(b)) continue;
+        if (!inScope.test(b)) continue;
         long days = billing.overdueDays(ws, b);
         if (days > 0) {
           out.add(new Decision("overdue:" + b, 2, b, name.apply(b),
@@ -156,6 +186,18 @@ public class TodayController {
         }
       }
     }
+
+    // 4순위 — 확정된 배운 것에서 다음 실험 제안 (정책서 15.1). 브랜드마다 가장 최근 것 하나. 누르면 가설·요소가 채워진 실험 만들기가 열린다.
+    Map<String, Learning> latestWin = new java.util.LinkedHashMap<>();
+    learnings.findByOwnerKeyOrderByUpdatedAtDesc(ws).stream()
+        .filter(l -> Learnings.CONFIRMED.equals(l.getStatus()))
+        .filter(l -> inScope.test(l.getBrandProfileId()))
+        .filter(l -> TodayRules.hypothesis(l) != null)
+        .forEach(l -> latestWin.putIfAbsent(l.getBrandProfileId(), l));
+    latestWin.forEach((b, l) -> out.add(new Decision("next:" + b + ":" + l.getId(), 4, b, name.apply(b),
+        "다음 실험을 해 볼까요?", TodayRules.hypothesis(l),
+        TodayRules.newExperimentLink(TodayRules.hypothesis(l), TodayRules.nextElement(l.getAxis())),
+        "실험 만들기", l.getSpend() == null ? 0 : l.getSpend())));
 
     var now = clock.instant();
     List<Decision> visible =
@@ -165,6 +207,56 @@ public class TodayController {
             .sorted(Comparator.comparingInt(Decision::priority).thenComparing(Comparator.comparingDouble(Decision::amount).reversed()))
             .toList();
     return Map.of("items", visible);
+  }
+
+  /** 담당 브랜드 표 — scope=mine 이면 내 담당만, 아니면 워크스페이스 전체 (기능 5-1). */
+  @GetMapping("/brands")
+  public Map<String, List<BrandRow>> brands(
+      @AuthenticationPrincipal Jwt jwt, @RequestParam(value = "scope", required = false) String scope) {
+    Member me = workspaces.current(jwt.getSubject());
+    String ws = me.getWorkspaceId();
+    Set<String> only = "mine".equals(scope) ? managedBy(ws, me.getEmail()) : null;
+    LocalDate today = LocalDate.now(clock.withZone(KST));
+    String month = YearMonth.from(today).toString();
+    LocalDate monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+    List<Tournament> all = tournaments.findByOwnerKeyOrderByCreatedAtDesc(ws);
+    List<Learning> allLearnings = learnings.findByOwnerKeyOrderByUpdatedAtDesc(ws);
+    List<TimeEntry> week =
+        timeEntries.findByWorkspaceIdAndWorkDateBetweenOrderByWorkDateDesc(ws, monday.toString(), monday.plusDays(6).toString());
+    List<BrandRow> rows =
+        profiles.findByOwnerKeyOrderByUpdatedAtDesc(ws).stream()
+            .filter(p -> only == null || only.contains(p.getId()))
+            .map(p -> {
+              String b = p.getId();
+              List<Tournament> mine = all.stream().filter(t -> b.equals(t.getBrandProfileId())).toList();
+              Long cap =
+                  plans.findById(MonthlyPlanRepository.idOf(b, month))
+                      .filter(x -> ws.equals(x.getOwnerKey()) && MonthlyPlan.APPROVED.equals(x.getStatus()))
+                      .map(MonthlyPlan::getBudgetCap)
+                      .orElse(null);
+              return new BrandRow(
+                  b,
+                  p.getName() == null ? "브랜드" : p.getName(),
+                  spendGuard.monthSpend(ws, b),
+                  cap,
+                  (int) mine.stream().filter(t -> "running".equals(t.getStatus())).count(),
+                  (int) mine.stream()
+                      .filter(t -> t.getLaunchRequest() != null && "pending".equals(t.getLaunchRequest().getStatus()))
+                      .count(),
+                  (int) allLearnings.stream()
+                      .filter(l -> b.equals(l.getBrandProfileId()) && Learnings.DRAFT.equals(l.getStatus()))
+                      .count(),
+                  week.stream().filter(e -> b.equals(e.getBrandProfileId())).mapToInt(TimeEntry::getMinutes).sum());
+            })
+            .toList();
+    return Map.of("items", rows);
+  }
+
+  private Set<String> managedBy(String ws, String email) {
+    return connections.findByOwnerKeyOrderByUpdatedAtDesc(ws).stream()
+        .filter(c -> email.equalsIgnoreCase(c.getManagerEmail()))
+        .map(BrandConnection::getId)
+        .collect(Collectors.toSet());
   }
 
   /** "나중에" — 같은 근거로 7일 동안 다시 보여 주지 않는다. 1순위는 미룰 수 없다 (정책서 15.1). */

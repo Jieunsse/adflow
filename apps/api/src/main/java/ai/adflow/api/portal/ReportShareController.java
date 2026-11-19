@@ -82,7 +82,7 @@ public class ReportShareController {
             .stream().map(Member::getEmail).toList(),
         me.getWorkspaceId(), "report-shared",
         (body.kind().equals("weekly") ? "주간" : "월간") + " 성과 리포트(" + body.rangeStart() + "~" + body.rangeEnd() + ")가 공유됐어요.",
-        "/portal/reports/" + id, "report-shared:" + id + ":" + saved.getSharedAt());
+        "/portal/reports/" + id, "report-shared:" + id + ":" + saved.getSharedAt(), body.brandProfileId());
     return saved;
   }
 

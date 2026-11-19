@@ -4,7 +4,7 @@
 // 도메인 표면(활성 ID·동기 스냅샷·시드 교체·기본값 토글)을 얹는다. useBrandProfileStorage 와
 // seed-demo·onboarding 이 공유하므로 store 를 별도 모듈로 분리해 런타임 순환을 끊는다.
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useSession } from "next-auth/react";
 import { createSyncedStore, isRealOwner, useSyncErrorToast } from "@shared/lib/store";
 import { removePersonasForProfile } from "./usePersonasStorage";
@@ -15,6 +15,23 @@ const PROFILES_KEY = "adflow:brand-profiles:v2"; // zustand persist 봉투. 레�
 const LEGACY_ARRAY_KEY = "adflow:brand-profiles";
 const LEGACY_SINGLE_KEY = "adflow:brand-profile";
 const ACTIVE_ID_KEY = "adflow:brand-profile:active-id";
+// "내 담당 브랜드 전체"를 골랐는지. 켜져 있어도 ACTIVE_ID_KEY 는 마지막으로 고른 브랜드 하나로 남는다 —
+// 전체 보기를 못 쓰는 화면은 그 브랜드로 보여 준다.
+const ACTIVE_ALL_KEY = "adflow:brand-profile:active-all";
+export const ALL_BRANDS = "all";
+const ACTIVE_BRAND_ENDPOINT = "/api/me/active-brand";
+
+// 활성 브랜드는 서버가 사람마다 기억한다 (기능명세 1.2). localStorage 는 동기로 읽으려는 사본이다.
+let syncOwner: string | null = null;
+
+function pushActiveToServer(scope: string): void {
+  if (!isRealOwner(syncOwner)) return;
+  void fetch(ACTIVE_BRAND_ENDPOINT, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ brandId: scope }),
+  }).catch(() => {});
+}
 
 export const brandProfiles = createSyncedStore<BrandProfileEntry>({
   name: PROFILES_KEY,
@@ -58,6 +75,7 @@ export function useSyncBrandProfiles(): void {
   const { data: session } = useSession();
   const owner = session?.user?.email ?? null;
   useEffect(() => {
+    syncOwner = owner;
     void (async () => {
       brandProfiles.rehydrate();
       const before = useStore.getState().items;
@@ -68,9 +86,31 @@ export function useSyncBrandProfiles(): void {
         useStore.getState().setAll(before);
         before.forEach((p) => useStore.getState().upsert(p));
       }
+      await pullActiveFromServer(owner);
     })();
   }, [owner]);
   useSyncErrorToast(useStore);
+}
+
+// 서버에 기억된 마지막 선택을 이 기기에 맞춘다. 서버에 없으면 이 기기의 선택을 처음으로 올린다.
+let pulledFor: string | null = null;
+async function pullActiveFromServer(owner: string | null): Promise<void> {
+  // 훅을 쓰는 화면마다 부르지 않게, 로그인한 사람당 한 번만 읽는다.
+  if (!isRealOwner(owner) || pulledFor === owner) return;
+  pulledFor = owner;
+  try {
+    const res = await fetch(ACTIVE_BRAND_ENDPOINT);
+    if (!res.ok || res.redirected) return;
+    const { brandId } = (await res.json()) as { brandId: string | null };
+    if (!brandId) {
+      const local = getActiveScope();
+      if (local) pushActiveToServer(local);
+      return;
+    }
+    if (brandId === getActiveScope()) return;
+    if (brandId !== ALL_BRANDS && !useStore.getState().items.some((p) => p.id === brandId)) return;
+    writeActiveLocal(brandId);
+  } catch {}
 }
 
 // 동기 스냅샷 — 워밍된 getState().items. 서버에서는 빈 배열.
@@ -97,6 +137,7 @@ export function removeProfile(id: string): void {
   if (getActiveId() === id) {
     try {
       localStorage.removeItem(ACTIVE_ID_KEY);
+      localStorage.removeItem(ACTIVE_ALL_KEY);
     } catch {}
   }
 
@@ -128,10 +169,45 @@ export function getActiveId(): string | null {
   }
 }
 
-export function setActiveIdInStorage(id: string): void {
+function writeActiveLocal(scope: string): void {
   try {
-    localStorage.setItem(ACTIVE_ID_KEY, id);
+    if (scope === ALL_BRANDS) {
+      localStorage.setItem(ACTIVE_ALL_KEY, "1");
+    } else {
+      localStorage.setItem(ACTIVE_ID_KEY, scope);
+      localStorage.removeItem(ACTIVE_ALL_KEY);
+    }
   } catch {}
   // 세션의 광고 계정을 새 브랜드 것으로 바꾸라는 신호 (BrandConnectionSync).
   window.dispatchEvent(new Event(ACTIVE_BRAND_EVENT));
+}
+
+/** 브랜드 하나를 고른다. 서버에도 기억한다. */
+export function setActiveIdInStorage(id: string): void {
+  writeActiveLocal(id);
+  pushActiveToServer(id);
+}
+
+/** 고른 범위 — 브랜드 id, 또는 "all"(내 담당 브랜드 전체). 아직 고른 적이 없으면 null. */
+export function getActiveScope(): string | null {
+  try {
+    if (localStorage.getItem(ACTIVE_ALL_KEY)) return ALL_BRANDS;
+  } catch {}
+  return getActiveId();
+}
+
+/** "내 담당 브랜드 전체"를 고른다. 서버도 이 값을 기억한다. */
+export function setAllBrandsActive(): void {
+  writeActiveLocal(ALL_BRANDS);
+  pushActiveToServer(ALL_BRANDS);
+}
+
+function subscribeActive(cb: () => void): () => void {
+  window.addEventListener(ACTIVE_BRAND_EVENT, cb);
+  return () => window.removeEventListener(ACTIVE_BRAND_EVENT, cb);
+}
+
+/** 고른 범위를 화면이 따라가게 한다. 서버 렌더에서는 null. */
+export function useActiveScope(): string | null {
+  return useSyncExternalStore(subscribeActive, getActiveScope, () => null);
 }

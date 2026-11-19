@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/portal/reports", label: "리포트" },
   { href: "/portal/learnings", label: "배운 것" },
   { href: "/portal/experiments", label: "진행 중 실험" },
+  { href: "/portal/settings", label: "설정" },
 ];
 
 export default function PortalNav() {

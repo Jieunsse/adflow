@@ -58,9 +58,39 @@ public class Learnings {
       l.setSpend(r.getAdKpis().stream().mapToDouble(k -> k.getSpend() == null ? 0 : k.getSpend()).sum());
     }
     l.setSentence(sentence(result, r.getAxis(), l.getCtrA(), l.getCtrB(), l.getConfidence(), l.getImpressionShortfall()));
+    if (r.getChampion() != null) {
+      l.setChampionHeadline(r.getChampion().getHeadline());
+      l.setChampionText(r.getChampion().getPrimaryText());
+      l.setChampionImage(r.getChampion().getImageUrl());
+    }
+    if (r.getChallenger() != null) {
+      l.setChallengerHeadline(r.getChallenger().getHeadline());
+      l.setChallengerText(r.getChallenger().getPrimaryText());
+      l.setChallengerImage(r.getChallenger().getImageUrl());
+    }
+    if (r.getAdKpis() != null && r.getAdKpis().size() >= 2) {
+      l.setImpressionsA(r.getAdKpis().get(0).getImpressions());
+      l.setClicksA(r.getAdKpis().get(0).getClicks());
+      l.setImpressionsB(r.getAdKpis().get(1).getImpressions());
+      l.setClicksB(r.getAdKpis().get(1).getClicks());
+    }
+    l.setStartedAt(r.getLaunchedAt());
+    l.setUsedCount(0);
     l.setStatus(DRAFT);
     l.setCreatedAt(clock.instant().toString());
     repository.save(l);
+  }
+
+  /**
+   * 확정한 지식이 소재를 만드는 데 쓰였을 때 부른다 (화면 4-1 "쓰인 횟수"). 소재를 만드는 쪽(실험 코드)이
+   * 쓴 기록 id 를 넘긴다.
+   */
+  @org.springframework.transaction.annotation.Transactional
+  public void markUsed(java.util.Collection<String> learningIds) {
+    for (Learning l : repository.findAllById(learningIds)) {
+      l.setUsedCount((l.getUsedCount() == null ? 0 : l.getUsedCount()) + 1);
+      repository.save(l);
+    }
   }
 
   /** 결과만 쓰고 원인은 단정하지 않는다 (14.1). 200자를 넘지 않는다. */

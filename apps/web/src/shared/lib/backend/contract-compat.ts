@@ -83,6 +83,8 @@ export type ReferenceMaterialIsCompatible = Assert<
 // 값의 정확성은 골든 픽스처와 컨트롤러 왕복 테스트가 런타임으로 지킨다.
 type TourOpaque =
   | "mode" | "status" | "championSource" | "variationIntensity" | "completionReason" | "stopReason"
+  // 실험 상태·바꾸는 요소도 문자열 유니온 (목록은 ExperimentStates.java 와 engine.ts 에 있다)
+  | "changeElement" | "experimentState"
   // rounds·pendingHypothesis·launchRequest 는 안쪽이 다시 유니온·튜플이라 통째로 뺀다(아래 TourRound 단언 참고).
   | "rounds" | "pendingHypothesis" | "launchRequest";
 export type TournamentIsCompatible = Assert<

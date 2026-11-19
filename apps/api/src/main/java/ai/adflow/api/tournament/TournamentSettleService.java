@@ -94,6 +94,7 @@ public class TournamentSettleService {
       // 챔피언·가설·예산은 그대로 둔다. 판정하지 못한 실험을 "차이 없음"으로 기록하면 틀린 배운 것이 남는다.
       r.setAdKpis(toEntity(reading.kpis()));
       r.setStatus("unjudgeable");
+      if (t.getExperimentState() != null) t.setExperimentState(ExperimentStates.UNDECIDABLE);
       repository.save(t);
       learnings.record(t, r, Learnings.UNJUDGEABLE);
       return new Outcome("unjudgeable", r, null, null, false);
@@ -106,6 +107,7 @@ public class TournamentSettleService {
     r.setRawWinner(rawWinner);
     r.setAdKpis(toEntity(reading.kpis()));
     r.setStatus("settled");
+    if (t.getExperimentState() != null) t.setExperimentState(ExperimentStates.DECIDED);
     if (r.getHypothesis() != null) {
       Hypothesis resolved =
           TourHypothesis.resolveHypothesis(
@@ -185,6 +187,8 @@ public class TournamentSettleService {
       kpi.setClicks(k.clicks());
       kpi.setCtr(k.ctr());
       kpi.setSpend(k.spend());
+      kpi.setPurchases(k.purchases());
+      kpi.setPurchaseValue(k.purchaseValue());
       out.add(kpi);
     }
     return out;

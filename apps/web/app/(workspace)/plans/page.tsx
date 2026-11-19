@@ -23,7 +23,7 @@ const VARIANT: Record<PlanStatus | "none", ChipVariant> = {
   requested: "review",
   approved: "success",
   rejected: "neg",
-  none: "warn",
+  none: "neg", // 계획이 없는 달은 빨간 표시 (기능명세 12-1)
 };
 
 export default function PlansPage() {

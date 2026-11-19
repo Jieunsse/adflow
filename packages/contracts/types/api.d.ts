@@ -36,6 +36,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/portal/login-methods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put: operations["connect"];
+        post?: never;
+        delete: operations["disconnect"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/plans/{brandProfileId}/{month}": {
         parameters: {
             query?: never;
@@ -61,6 +77,22 @@ export interface paths {
         };
         get?: never;
         put: operations["upload"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/active-brand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["activeBrand"];
+        put: operations["saveActiveBrand"];
         post?: never;
         delete?: never;
         options?: never;
@@ -95,6 +127,22 @@ export interface paths {
         put: operations["write"];
         post?: never;
         delete: operations["remove_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/review-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reviewSettings"];
+        put: operations["setReviewSettings"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -156,9 +204,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["connect"];
+        put: operations["connect_1"];
         post?: never;
-        delete: operations["disconnect"];
+        delete: operations["disconnect_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -171,10 +219,26 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["list_1"];
         put?: never;
         post: operations["upsert"];
         delete: operations["remove_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspace/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -219,10 +283,26 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_1"];
+        get: operations["list_3"];
         put?: never;
         post: operations["upsert_1"];
         delete: operations["remove_3"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stores/tournaments/{id}/raise-budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["raiseBudget"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -276,6 +356,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/stores/tournaments/{id}/extend-period": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["extendPeriod"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/stores/sops": {
         parameters: {
             query?: never;
@@ -283,7 +379,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_4"];
         put?: never;
         post: operations["upsert_2"];
         delete: operations["remove_4"];
@@ -299,7 +395,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_5"];
         put?: never;
         post: operations["upsert_3"];
         delete: operations["remove_5"];
@@ -315,7 +411,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_4"];
+        get: operations["list_6"];
         put?: never;
         post: operations["upsert_4"];
         delete: operations["remove_6"];
@@ -331,7 +427,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_5"];
+        get: operations["list_7"];
         put?: never;
         post: operations["upsert_5"];
         delete: operations["remove_7"];
@@ -363,7 +459,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_6"];
+        get: operations["list_8"];
         put?: never;
         post: operations["upsert_6"];
         delete: operations["remove_8"];
@@ -379,7 +475,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_7"];
+        get: operations["list_9"];
         put?: never;
         post: operations["upsert_7"];
         delete: operations["remove_9"];
@@ -395,7 +491,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_8"];
+        get: operations["list_10"];
         put?: never;
         post: operations["upsert_8"];
         delete: operations["remove_10"];
@@ -411,7 +507,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_9"];
+        get: operations["list_11"];
         put?: never;
         post: operations["upsert_9"];
         delete: operations["remove_11"];
@@ -427,7 +523,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_10"];
+        get: operations["list_12"];
         put?: never;
         post: operations["upsert_10"];
         delete: operations["remove_12"];
@@ -443,7 +539,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_11"];
+        get: operations["list_13"];
         put?: never;
         post: operations["upsert_11"];
         delete: operations["remove_13"];
@@ -603,7 +699,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_12"];
+        get: operations["list_14"];
         put?: never;
         post: operations["upsert_12"];
         delete: operations["remove_14"];
@@ -699,7 +795,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_13"];
+        get: operations["list_15"];
         put?: never;
         post: operations["upsert_13"];
         delete?: never;
@@ -724,6 +820,134 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/history/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/{id}/creative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["view"];
+        put?: never;
+        post: operations["save_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/{id}/creative/withdraw-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdrawReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/{id}/creative/request-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/{id}/creative/complete-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["completeReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/{id}/creative/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["candidates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/hypothesis-drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["hypothesisDrafts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["check"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clients": {
         parameters: {
             query?: never;
@@ -731,9 +955,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_14"];
+        get: operations["list_16"];
         put?: never;
-        post: operations["create"];
+        post: operations["create_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -766,6 +990,38 @@ export interface paths {
         get: operations["memos"];
         put?: never;
         post: operations["addMemo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clients/{clientId}/diagnosis/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["start_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clients/{clientId}/diagnosis/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["upload_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -884,6 +1140,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/account/invite-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["inviteInfo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/account/client-check": {
         parameters: {
             query?: never;
@@ -916,6 +1188,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/today/brands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["brands"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/time-entries/summary": {
         parameters: {
             query?: never;
@@ -940,6 +1228,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["get_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stores/tournaments/{id}/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["suggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stores/tournaments/{id}/launch-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["launchCheck"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1003,7 +1323,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_15"];
+        get: operations["list_17"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1083,7 +1403,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_16"];
+        get: operations["list_18"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/plans/{brandProfileId}/{month}/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["summary_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1099,7 +1435,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_17"];
+        get: operations["list_19"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1131,7 +1467,23 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_18"];
+        get: operations["list_20"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/learnings/{id}/edits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["history"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1188,6 +1540,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/tried-elements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["triedElements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/bundles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["bundles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/experiments/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["approvals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/clients/{id}/settlement": {
         parameters: {
             query?: never;
@@ -1204,6 +1620,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/clients/{clientId}/diagnosis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_7"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clients/{clientId}/diagnosis/files/{fileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/brands": {
         parameters: {
             query?: never;
@@ -1211,7 +1659,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_19"];
+        get: operations["list_21"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1227,10 +1675,42 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_6"];
+        get: operations["get_8"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/brands/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["overview_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspace/invites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["cancel_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1291,11 +1771,17 @@ export interface components {
             decidedAt?: string;
             rejectReason?: string;
         };
+        ProviderRequest: {
+            provider?: string;
+        };
         SaveRequest: {
             /** Format: int64 */
             budgetCap?: number;
             bundles?: string;
             messageToClient?: string;
+        };
+        ActiveBrandRequest: {
+            brandId?: string;
         };
         SentenceRequest: {
             sentence?: string;
@@ -1328,6 +1814,26 @@ export interface components {
             sentenceEditedBy?: string;
             sentenceEditedAt?: string;
             createdAt?: string;
+            championHeadline?: string;
+            championText?: string;
+            championImage?: string;
+            challengerHeadline?: string;
+            challengerText?: string;
+            challengerImage?: string;
+            /** Format: int32 */
+            impressionsA?: number;
+            /** Format: int32 */
+            impressionsB?: number;
+            /** Format: int32 */
+            clicksA?: number;
+            /** Format: int32 */
+            clicksB?: number;
+            startedAt?: string;
+            /** Format: int32 */
+            usedCount?: number;
+        };
+        ReviewSettingsRequest: {
+            selfReviewAllowed?: boolean;
         };
         Client: {
             id: string;
@@ -1404,6 +1910,19 @@ export interface components {
             joinedAt?: string;
             brandProfileId?: string;
         };
+        CreateRequest: {
+            email?: string;
+            brandProfileId?: string;
+        };
+        InviteView: {
+            id?: string;
+            email?: string;
+            brandProfileId?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+        };
         DismissRequest: {
             key?: string;
         };
@@ -1453,6 +1972,10 @@ export interface components {
             clicks: number;
             /** Format: double */
             spend: number;
+            /** Format: int32 */
+            purchases?: number;
+            /** Format: double */
+            purchaseValue?: number;
         };
         LaunchRequest: {
             status?: string;
@@ -1461,6 +1984,7 @@ export interface components {
             decidedBy?: string;
             decidedAt?: string;
             rejectReason?: string;
+            aiConfirmedBy?: string;
         };
         TourRound: {
             /** Format: int32 */
@@ -1519,6 +2043,20 @@ export interface components {
             delivery?: components["schemas"]["TournamentDelivery"];
             lastError?: string;
             stopReason?: string;
+            hypothesisText?: string;
+            changeElement?: string;
+            planMonth?: string;
+            /** Format: int32 */
+            bundleIndex?: number;
+            /** Format: int32 */
+            experimentDays?: number;
+            experimentState?: string;
+            periodExtended?: boolean;
+            creativeAi?: string;
+            creativeHumanEdited?: boolean;
+            creativeRequestedBy?: string;
+            creativeReviewedBy?: string;
+            creativeReviewedAt?: string;
             /** @enum {string} */
             mode: "auto";
         };
@@ -1553,6 +2091,9 @@ export interface components {
             ctrB: number;
             /** Format: double */
             confidence: number;
+        };
+        LaunchRequestBody: {
+            aiLabelConfirmed?: boolean;
         };
         RejectRequest: {
             reason?: string;
@@ -1858,6 +2399,92 @@ export interface components {
             /** Format: int32 */
             error_count?: number;
         };
+        ImportRequest: {
+            brandProfileId?: string;
+        };
+        HistoryImport: {
+            id: string;
+            scopeType?: string;
+            scopeId?: string;
+            adAccountId?: string;
+            status?: string;
+            /** Format: int32 */
+            progress?: number;
+            /** Format: int32 */
+            adCount?: number;
+            error?: string;
+            startedAt?: string;
+            finishedAt?: string;
+        };
+        Save: {
+            headline?: string;
+            primaryText?: string;
+            imageUrl?: string;
+            origin?: string;
+        };
+        Check: {
+            /** Format: int64 */
+            blocks?: number;
+            /** Format: int64 */
+            warns?: number;
+            violations?: components["schemas"]["Violation"][];
+        };
+        View: {
+            tournament?: components["schemas"]["Tournament"];
+            check?: components["schemas"]["Check"];
+            selfReviewAllowed?: boolean;
+            canReview?: boolean;
+            canEdit?: boolean;
+            editBlocked?: string;
+        };
+        Violation: {
+            rule?: string;
+            severity?: string;
+            field?: string;
+            /** Format: int32 */
+            start?: number;
+            /** Format: int32 */
+            end?: number;
+            message?: string;
+        };
+        CandidateRequest: {
+            field?: string;
+            instruction?: string;
+            current?: string;
+        };
+        Candidates: {
+            headlines?: string[];
+            primaryTexts?: string[];
+            ai?: string;
+        };
+        DraftRequest: {
+            brandProfileId?: string;
+            productName?: string;
+            objective?: string;
+            element?: string;
+            brandDescription?: string;
+            productDescription?: string;
+        };
+        Draft: {
+            statement?: string;
+            basis?: string;
+            learningId?: string;
+            element?: string;
+        };
+        CheckRequest: {
+            brandProfileId?: string;
+            objective?: string;
+            productName?: string;
+            /** Format: int32 */
+            bundleIndex?: number;
+            hypothesis?: string;
+            element?: string;
+        };
+        Resolved: {
+            month?: string;
+            /** Format: int32 */
+            bundleIndex?: number;
+        };
         StageRequest: {
             stage?: string;
         };
@@ -1869,6 +2496,15 @@ export interface components {
             author?: string;
             body?: string;
             createdAt?: string;
+        };
+        DiagnosisFile: {
+            id: string;
+            clientId?: string;
+            name?: string;
+            /** Format: int64 */
+            size?: number;
+            uploadedBy?: string;
+            uploadedAt?: string;
         };
         RefreshRequest: {
             refreshToken?: string;
@@ -1886,6 +2522,7 @@ export interface components {
             ownerKey?: string;
             email?: string;
             client?: boolean;
+            provider?: string;
             metaConnection?: components["schemas"]["MetaConnectionPayload"];
         };
         MetaConnectionPayload: {
@@ -1935,6 +2572,22 @@ export interface components {
             /** Format: double */
             amount?: number;
         };
+        BrandRow: {
+            brandProfileId?: string;
+            brandName?: string;
+            /** Format: double */
+            monthSpend?: number;
+            /** Format: int64 */
+            budgetCap?: number;
+            /** Format: int32 */
+            runningExperiments?: number;
+            /** Format: int32 */
+            pendingApprovals?: number;
+            /** Format: int32 */
+            draftLearnings?: number;
+            /** Format: int32 */
+            weekMinutes?: number;
+        };
         PersonBrand: {
             memberEmail?: string;
             brandProfileId?: string;
@@ -1957,6 +2610,20 @@ export interface components {
         };
         ItemsResponseTournament: {
             items?: components["schemas"]["Tournament"][];
+        };
+        Suggestion: {
+            available?: boolean;
+            /** Format: int32 */
+            extendDays?: number;
+            /** Format: int64 */
+            suggestedDailyBudget?: number;
+            /** Format: int32 */
+            shortfall?: number;
+        };
+        Failure: {
+            code?: string;
+            message?: string;
+            fixPath?: string;
         };
         ItemsResponseSop: {
             items?: components["schemas"]["Sop"][];
@@ -2024,12 +2691,82 @@ export interface components {
             createdAt?: string;
             /** Format: date-time */
             readAt?: string;
+            brandName?: string;
         };
         ItemsResponseLearning: {
             items?: components["schemas"]["Learning"][];
         };
+        ItemsResponseLearningSentenceEdit: {
+            items?: components["schemas"]["LearningSentenceEdit"][];
+        };
+        LearningSentenceEdit: {
+            id?: string;
+            learningId?: string;
+            editedBy?: string;
+            editedAt?: string;
+            before?: string;
+            after?: string;
+        };
         ItemsResponseIgMessage: {
             items?: components["schemas"]["IgMessage"][];
+        };
+        Candidate: {
+            element?: string;
+            hypothesis?: string;
+        };
+        HistoryView: {
+            lastImport?: components["schemas"]["HistoryImport"];
+            ads?: components["schemas"]["PastAd"][];
+            candidates?: components["schemas"]["Candidate"][];
+        };
+        PastAd: {
+            id: string;
+            scopeType?: string;
+            scopeId?: string;
+            importId?: string;
+            adId?: string;
+            name?: string;
+            headline?: string;
+            primaryText?: string;
+            imageUrl?: string;
+            startedAt?: string;
+            endedAt?: string;
+            /** Format: double */
+            spend?: number;
+            /** Format: double */
+            ctr?: number;
+            /** Format: int32 */
+            impressions?: number;
+            /** Format: int32 */
+            clicks?: number;
+        };
+        Budget: {
+            hasPlan?: boolean;
+            enforced?: boolean;
+            /** Format: int64 */
+            cap?: number;
+            /** Format: double */
+            used?: number;
+            /** Format: double */
+            cost?: number;
+            /** Format: double */
+            remaining?: number;
+        };
+        Entry: {
+            tournament?: components["schemas"]["Tournament"];
+            brandName?: string;
+            canApprove?: boolean;
+            canReview?: boolean;
+            budget?: components["schemas"]["Budget"];
+            check?: components["schemas"]["Check"];
+            failure?: components["schemas"]["Failure"];
+            /** Format: double */
+            estimatedTotal?: number;
+        };
+        Lists: {
+            toApprove?: components["schemas"]["Entry"][];
+            toReview?: components["schemas"]["Entry"][];
+            mine?: components["schemas"]["Entry"][];
         };
         ClientView: {
             client?: components["schemas"]["Client"];
@@ -2042,8 +2779,26 @@ export interface components {
             /** Format: int64 */
             clawback?: number;
         };
+        DiagnosisView: {
+            history?: components["schemas"]["HistoryView"];
+            files?: components["schemas"]["DiagnosisFile"][];
+        };
         ItemsResponseBrandConnection: {
             items?: components["schemas"]["BrandConnection"][];
+        };
+        Item: {
+            id?: string;
+            name?: string;
+            managerEmail?: string;
+            mine?: boolean;
+            adAccountReady?: boolean;
+            profileReady?: boolean;
+            rulesReady?: boolean;
+            planReady?: boolean;
+            /** Format: int64 */
+            activeExperiments?: number;
+            /** Format: int64 */
+            pendingApprovals?: number;
         };
     };
     responses: never;
@@ -2130,6 +2885,78 @@ export interface operations {
             };
         };
     };
+    list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: Record<string, never>;
+                    };
+                };
+            };
+        };
+    };
+    connect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProviderRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
+    disconnect: {
+        parameters: {
+            query: {
+                provider: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
     get: {
         parameters: {
             query?: never;
@@ -2194,6 +3021,54 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    activeBrand: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+    };
+    saveActiveBrand: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActiveBrandRequest"];
             };
         };
         responses: {
@@ -2302,6 +3177,54 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
+    reviewSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
+    setReviewSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewSettingsRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -2440,7 +3363,7 @@ export interface operations {
             };
         };
     };
-    connect: {
+    connect_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2466,7 +3389,7 @@ export interface operations {
             };
         };
     };
-    disconnect: {
+    disconnect_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2488,7 +3411,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    list_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2554,6 +3477,54 @@ export interface operations {
                     "*/*": {
                         [key: string]: boolean;
                     };
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query: {
+                brandProfileId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: components["schemas"]["InviteView"][];
+                    };
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InviteView"];
                 };
             };
         };
@@ -2630,7 +3601,7 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_3: {
         parameters: {
             query?: {
                 brandProfileId?: string;
@@ -2702,7 +3673,7 @@ export interface operations {
             };
         };
     };
-    requestLaunch: {
+    raiseBudget: {
         parameters: {
             query?: never;
             header?: never;
@@ -2712,6 +3683,32 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Tournament"];
+                };
+            };
+        };
+    };
+    requestLaunch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LaunchRequestBody"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -2772,7 +3769,29 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    extendPeriod: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Tournament"];
+                };
+            };
+        };
+    };
+    list_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -2842,7 +3861,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_5: {
         parameters: {
             query: {
                 brandProfileId: string;
@@ -2914,7 +3933,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_6: {
         parameters: {
             query: {
                 brandProfileId: string;
@@ -2986,7 +4005,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -3122,7 +4141,7 @@ export interface operations {
             };
         };
     };
-    list_6: {
+    list_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -3192,7 +4211,7 @@ export interface operations {
             };
         };
     };
-    list_7: {
+    list_9: {
         parameters: {
             query?: never;
             header?: never;
@@ -3262,7 +4281,7 @@ export interface operations {
             };
         };
     };
-    list_8: {
+    list_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -3332,7 +4351,7 @@ export interface operations {
             };
         };
     };
-    list_9: {
+    list_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -3402,7 +4421,7 @@ export interface operations {
             };
         };
     };
-    list_10: {
+    list_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -3472,7 +4491,7 @@ export interface operations {
             };
         };
     };
-    list_11: {
+    list_13: {
         parameters: {
             query?: never;
             header?: never;
@@ -3753,7 +4772,7 @@ export interface operations {
             };
         };
     };
-    list_12: {
+    list_14: {
         parameters: {
             query?: {
                 status?: string;
@@ -3997,7 +5016,7 @@ export interface operations {
             };
         };
     };
-    list_13: {
+    list_15: {
         parameters: {
             query: {
                 igUserId: string;
@@ -4072,7 +5091,221 @@ export interface operations {
             };
         };
     };
-    list_14: {
+    start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HistoryImport"];
+                };
+            };
+        };
+    };
+    view: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["View"];
+                };
+            };
+        };
+    };
+    save_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Save"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["View"];
+                };
+            };
+        };
+    };
+    withdrawReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["View"];
+                };
+            };
+        };
+    };
+    requestReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["View"];
+                };
+            };
+        };
+    };
+    completeReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["View"];
+                };
+            };
+        };
+    };
+    candidates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Candidates"];
+                };
+            };
+        };
+    };
+    hypothesisDrafts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: components["schemas"]["Draft"][];
+                    };
+                };
+            };
+        };
+    };
+    check: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Resolved"];
+                };
+            };
+        };
+    };
+    list_16: {
         parameters: {
             query?: never;
             header?: never;
@@ -4094,7 +5327,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4190,6 +5423,60 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ClientMemo"];
+                };
+            };
+        };
+    };
+    start_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HistoryImport"];
+                };
+            };
+        };
+    };
+    upload_1: {
+        parameters: {
+            query: {
+                name: string;
+            };
+            header?: never;
+            path: {
+                clientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DiagnosisFile"];
                 };
             };
         };
@@ -4372,6 +5659,32 @@ export interface operations {
             };
         };
     };
+    inviteInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: Record<string, never>;
+                    };
+                };
+            };
+        };
+    };
     clientCheck: {
         parameters: {
             query?: never;
@@ -4402,6 +5715,7 @@ export interface operations {
         parameters: {
             query?: {
                 brandProfileId?: string;
+                scope?: string;
             };
             header?: never;
             path?: never;
@@ -4417,6 +5731,30 @@ export interface operations {
                 content: {
                     "*/*": {
                         [key: string]: components["schemas"]["Decision"][];
+                    };
+                };
+            };
+        };
+    };
+    brands: {
+        parameters: {
+            query?: {
+                scope?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: components["schemas"]["BrandRow"][];
                     };
                 };
             };
@@ -4460,6 +5798,54 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Tournament"];
+                };
+            };
+        };
+    };
+    suggestions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Suggestion"];
+                };
+            };
+        };
+    };
+    launchCheck: {
+        parameters: {
+            query?: {
+                aiLabelConfirmed?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: components["schemas"]["Failure"];
+                    };
                 };
             };
         };
@@ -4530,7 +5916,7 @@ export interface operations {
             };
         };
     };
-    list_15: {
+    list_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -4636,7 +6022,7 @@ export interface operations {
             };
         };
     };
-    list_16: {
+    list_18: {
         parameters: {
             query?: {
                 brandProfileId?: string;
@@ -4659,7 +6045,30 @@ export interface operations {
             };
         };
     };
-    list_17: {
+    summary_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandProfileId: string;
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Summary"];
+                };
+            };
+        };
+    };
+    list_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -4703,7 +6112,7 @@ export interface operations {
             };
         };
     };
-    list_18: {
+    list_20: {
         parameters: {
             query: {
                 brandProfileId: string;
@@ -4721,6 +6130,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ItemsResponseLearning"];
+                };
+            };
+        };
+    };
+    history: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ItemsResponseLearningSentenceEdit"];
                 };
             };
         };
@@ -4794,6 +6225,98 @@ export interface operations {
             };
         };
     };
+    get_6: {
+        parameters: {
+            query: {
+                brandProfileId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HistoryView"];
+                };
+            };
+        };
+    };
+    triedElements: {
+        parameters: {
+            query: {
+                brandProfileId: string;
+                objective: string;
+                productName: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
+    bundles: {
+        parameters: {
+            query: {
+                brandProfileId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["View"];
+                };
+            };
+        };
+    };
+    approvals: {
+        parameters: {
+            query?: {
+                scope?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Lists"];
+                };
+            };
+        };
+    };
     settlement: {
         parameters: {
             query: {
@@ -4819,7 +6342,52 @@ export interface operations {
             };
         };
     };
-    list_19: {
+    get_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DiagnosisView"];
+                };
+            };
+        };
+    };
+    download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clientId: string;
+                fileId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    list_21: {
         parameters: {
             query?: never;
             header?: never;
@@ -4839,7 +6407,7 @@ export interface operations {
             };
         };
     };
-    get_6: {
+    get_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -4857,6 +6425,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["BrandConnection"];
+                };
+            };
+        };
+    };
+    overview_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: components["schemas"]["Item"][];
+                    };
+                };
+            };
+        };
+    };
+    cancel_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: boolean;
+                    };
                 };
             };
         };

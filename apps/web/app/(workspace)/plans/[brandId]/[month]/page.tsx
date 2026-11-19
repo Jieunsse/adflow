@@ -2,7 +2,7 @@
 
 // 월간 계획 만들기 (기능명세 12-2). 실험 묶음과 총예산 상한을 적어 고객에게 승인을 요청한다.
 // 요청한 뒤에는 고칠 수 없고, 고치려면 요청을 취소한다. 승인·반려된 계획은 "다시 만들기"로 작성 중으로 돌린다.
-// 지난달 요약 칸은 성과 리포트(기능 6)가 생기면 넣는다.
+// 계획이 아직 없으면 지난달 배운 것으로 묶음 초안을 채운다 (12-2).
 
 import { useState } from "react";
 import Link from "next/link";
@@ -22,6 +22,7 @@ import {
   planError,
   type Bundle,
   type MonthlyPlan,
+  type PlanSummary,
 } from "@entities/monthly-plan/model";
 
 const INPUT =
@@ -45,6 +46,16 @@ export default function PlanEditorPage() {
     enabled: !session?.browseMode,
   });
 
+  // 지난달 요약과 초안. 못 읽어도 계획 만들기는 막지 않는다.
+  const summaryQ = useQuery({
+    queryKey: ["plan-summary", brandId, month],
+    queryFn: async (): Promise<PlanSummary | null> => {
+      const res = await fetch(`${url}/summary`);
+      return res.ok ? ((await res.json()) as PlanSummary) : null;
+    },
+    enabled: !session?.browseMode,
+  });
+
   return (
     <div className="px-12 py-9 pb-16 max-w-[800px] w-full mx-auto flex flex-col gap-6" data-screen-label="월간 계획 만들기">
       <div>
@@ -58,7 +69,7 @@ export default function PlanEditorPage() {
 
       {session?.browseMode ? (
         <Card className="py-8 px-6 font-medium text-[13px] text-[var(--w-fg-neutral)]">둘러보기에서는 월간 계획을 저장하지 않아요.</Card>
-      ) : q.isLoading ? (
+      ) : q.isLoading || summaryQ.isLoading ? (
         <Skeleton className="h-48 w-full" />
       ) : q.isError ? (
         <Card className="py-8 px-6 font-medium text-[13px] text-[var(--w-fg-neutral)]">
@@ -68,6 +79,7 @@ export default function PlanEditorPage() {
         <PlanForm
           key={q.data?.status ?? "new"}
           plan={q.data ?? null}
+          summary={summaryQ.data ?? null}
           url={url}
           canEdit={session?.role === "팀장" || session?.role === "팀원·게재"}
           queryKey={["plan", brandId, month]}
@@ -77,15 +89,18 @@ export default function PlanEditorPage() {
   );
 }
 
-function PlanForm({ plan, url, canEdit, queryKey }: {
+function PlanForm({ plan, summary, url, canEdit, queryKey }: {
   plan: MonthlyPlan | null;
+  summary: PlanSummary | null;
   url: string;
   canEdit: boolean;
   queryKey: string[];
 }) {
   const qc = useQueryClient();
   const showToast = useToast();
-  const [bundles, setBundles] = useState<Bundle[]>(() => parseBundles(plan?.bundles));
+  // 계획이 아직 없을 때만 지난달 배운 것으로 묶음 초안을 채운다. 저장된 계획은 그대로 보여 준다.
+  const autoFilled = plan == null && (summary?.draftBundles.length ?? 0) > 0;
+  const [bundles, setBundles] = useState<Bundle[]>(() => (plan ? parseBundles(plan.bundles) : summary?.draftBundles ?? []));
   const [capText, setCapText] = useState(plan?.budgetCap ? String(plan.budgetCap) : "");
   const [message, setMessage] = useState(plan?.messageToClient ?? "");
   const [busy, setBusy] = useState(false);
@@ -143,8 +158,34 @@ function PlanForm({ plan, url, canEdit, queryKey }: {
         <Card className="p-4 font-medium text-[14px] text-[var(--w-fg-strong)]">고객이 반려한 이유 · {plan.rejectReason}</Card>
       )}
 
+      {summary && (
+        <Card className="p-5 flex flex-col gap-2">
+          <h2 className="m-0 font-semibold text-[16px] text-[var(--w-fg-strong)]">지난달 요약 · {monthLabel(summary.month)}</h2>
+          <p className="m-0 font-medium text-[14px] text-[var(--w-fg-strong)]">
+            실험에 쓴 광고비 {Math.round(summary.spend).toLocaleString("ko-KR")}원 · 끝낸 실험 {summary.finishedExperiments}개
+          </p>
+          {summary.learnings.length === 0 ? (
+            <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">
+              지난달에 확정한 배운 것이 없어요. 판정이 끝난 실험이 없었거나 초안을 아직 확정하지 않았어요.
+            </p>
+          ) : (
+            summary.learnings.map((l) => (
+              <p key={l.id} className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">
+                · {l.sentence}{" "}
+                <Link href={`/ab-tests/${l.tournamentId}`} className="underline">근거 실험</Link>
+              </p>
+            ))
+          )}
+        </Card>
+      )}
+
       <Card className="p-5 flex flex-col gap-4">
         <h2 className="m-0 font-semibold text-[16px] text-[var(--w-fg-strong)]">실험 묶음</h2>
+        {autoFilled && (
+          <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">
+            지난달에 이긴 소재를 바탕으로 초안을 채웠어요. 예상 예산을 적고 필요한 만큼 고쳐 주세요.
+          </p>
+        )}
         {bundles.length === 0 && (
           <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">아직 묶음이 없어요. 이번 달에 할 실험을 묶음으로 추가해 주세요.</p>
         )}

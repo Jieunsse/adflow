@@ -35,13 +35,16 @@ public class TournamentAdvanceService {
   private final TournamentRoundLauncher launcher;
   private final Clock clock;
   private final LearningRepository learnings;
+  private final Learnings learningUse;
 
   public TournamentAdvanceService(
       TournamentRepository repository,
       ChallengerCopyClient copy,
       TournamentRoundLauncher launcher,
       Clock clock,
-      LearningRepository learnings) {
+      LearningRepository learnings,
+      Learnings learningUse) {
+    this.learningUse = learningUse;
     this.repository = repository;
     this.copy = copy;
     this.launcher = launcher;
@@ -59,6 +62,8 @@ public class TournamentAdvanceService {
     if (!Boolean.TRUE.equals(t.getChampionConfirmed())) return false;
     if (hasRunningRound(t)) return false;
     if (t.getPendingChallenger() != null) return false;
+    // 새 화면의 실험은 사람이 가설과 소재를 만든다. 게재 전에는 자동으로 초안을 만들어 덮지 않는다.
+    if (ExperimentStates.beforeLaunch(t.getExperimentState())) return false;
     // 판정 불가 뒤에는 기간·예산을 늘릴지 사람이 정한다 (정책서 13.3). 그 전에 다음 초안을 만들지 않는다.
     if (!t.getRounds().isEmpty() && "unjudgeable".equals(t.getRounds().get(t.getRounds().size() - 1).getStatus())) {
       return false;
@@ -105,6 +110,9 @@ public class TournamentAdvanceService {
 
     t.setPendingHypothesis(hypothesisEntity(h));
     t.setPendingChallenger(variantEntity(challenger));
+    t.clearReview();
+    t.setCreativeAi("Gemini");
+    t.setCreativeHumanEdited(false);
   }
 
   /** pending 챌린저를 실 Meta A/B 게재. campaignId·adIds·launchedAt 을 라운드에 박아둔다. */
@@ -138,6 +146,7 @@ public class TournamentAdvanceService {
     t.addRound(round);
     t.setPendingChallenger(null);
     t.setPendingHypothesis(null);
+    if (t.getExperimentState() != null) t.setExperimentState(ExperimentStates.RUNNING);
   }
 
   /**
@@ -156,15 +165,18 @@ public class TournamentAdvanceService {
         .forEach(l -> confirmed.add(l.getId()));
 
     List<List<Hypothesis>> byTournament = new ArrayList<>();
+    List<String> used = new ArrayList<>();
     for (Tournament other : siblings) {
       List<Hypothesis> rounds = new ArrayList<>();
       for (TourRound r : other.getRounds()) {
         if (r.getHypothesis() != null && confirmed.contains(other.getId() + "_r" + r.getIndex())) {
           rounds.add(TourStates.hypothesisOf(r.getHypothesis()));
+          used.add(other.getId() + "_r" + r.getIndex());
         }
       }
       byTournament.add(rounds);
     }
+    learningUse.markUsed(used); // 다음 소재를 만드는 데 쓴 배운 것 — "쓰인 횟수"
     return TourHypothesis.deriveLedger(byTournament);
   }
 

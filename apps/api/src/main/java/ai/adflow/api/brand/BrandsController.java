@@ -1,5 +1,7 @@
 package ai.adflow.api.brand;
 
+import ai.adflow.api.connection.MetaConnectionRepository;
+import ai.adflow.api.history.HistoryImports;
 import ai.adflow.api.security.Role;
 import ai.adflow.api.store.ItemsResponse;
 import ai.adflow.api.store.brand.BrandProfile;
@@ -49,13 +51,19 @@ public class BrandsController {
   private final MemberRepository members;
   private final Workspaces workspaces;
   private final Clock clock;
+  private final HistoryImports historyImports;
+  private final MetaConnectionRepository metaTokens;
 
   public BrandsController(
       BrandConnectionRepository connections,
       BrandProfileRepository profiles,
       MemberRepository members,
       Workspaces workspaces,
-      Clock clock) {
+      Clock clock,
+      HistoryImports historyImports,
+      MetaConnectionRepository metaTokens) {
+    this.historyImports = historyImports;
+    this.metaTokens = metaTokens;
     this.connections = connections;
     this.profiles = profiles;
     this.members = members;
@@ -112,6 +120,7 @@ public class BrandsController {
                   "이 광고 계정은 이미 '" + brandName(other.getId()) + "' 브랜드에 연결돼 있어요.");
             });
 
+    boolean firstConnection = c.getAdAccountId() == null;
     c.setAdAccountId(body.adAccountId());
     c.setAdAccountName(body.adAccountName());
     c.setPageId(body.pageId());
@@ -121,7 +130,22 @@ public class BrandsController {
     c.setIgUserId(body.igUserId());
     c.setIgUsername(body.igUsername());
     c.setUpdatedAt(clock.instant());
-    return connections.save(c);
+    BrandConnection saved = connections.save(c);
+    if (firstConnection) startHistoryImport(me, saved);
+    return saved;
+  }
+
+  /** 광고 계정을 처음 연결하면 지난 광고 가져오기를 자동으로 시작한다 (기능 9). 실패해도 연결은 성공이다. */
+  private void startHistoryImport(Member me, BrandConnection c) {
+    try {
+      metaTokens
+          .findById(me.getEmail())
+          .map(m -> m.getAccessToken())
+          .filter(t -> t != null && !t.isBlank())
+          .ifPresent(t -> historyImports.startForBrand(me.getWorkspaceId(), c.getId(), c.getAdAccountId(), t));
+    } catch (RuntimeException e) {
+      // 가져오기는 나중에 화면에서 다시 시작할 수 있다.
+    }
   }
 
   /** 연결 끊기는 팀장만 (정책서 4.2). 담당 직원은 남긴다. */

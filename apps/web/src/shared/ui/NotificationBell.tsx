@@ -128,7 +128,7 @@ export default function NotificationBell() {
             background: "var(--w-bg-elevated)",
             border: "1px solid var(--w-line-normal)",
             borderRadius: 12,
-            boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+            boxShadow: "var(--w-shadow-emphasize)",
             overflow: "hidden",
             zIndex: 200,
           }}
@@ -182,8 +182,9 @@ function NotifRow({
   onClick?: () => void;
 }) {
   const clickable =
-    (notif.type === "ad-status" || notif.type === "auto-relaunch-ready") &&
-    !!notif.campaignId;
+    (notif.type === "ad-status" || notif.type === "auto-relaunch-ready") && !!notif.campaignId
+      ? true
+      : notif.type === "server" && !!notif.link;
   return (
     <div
       onClick={clickable ? onClick : undefined}
@@ -211,6 +212,17 @@ function NotifRow({
         <Icon name={TYPE_ICON[notif.type] ?? "bell"} size={15} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
+        {notif.brandName && (
+          <div
+            style={{
+              font: "600 11px/1.3 var(--w-font-sans)",
+              color: "var(--w-fg-neutral)",
+              marginBottom: 2,
+            }}
+          >
+            {notif.brandName}
+          </div>
+        )}
         <div
           style={{
             font: "500 12.5px/1.5 var(--w-font-sans)",

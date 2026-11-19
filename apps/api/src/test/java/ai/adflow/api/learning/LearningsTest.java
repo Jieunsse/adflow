@@ -131,6 +131,29 @@ class LearningsTest {
   }
 
   @Test
+  void 문장을_고칠_때마다_이력이_남고_최근_것이_위다() throws Exception {
+    draft("l4@example.com", "t_l4_r1");
+    for (String text : new String[] {"첫 수정", "두 번째 수정"}) {
+      mockMvc
+          .perform(
+              put("/learnings/t_l4_r1/sentence")
+                  .with(as("l4@example.com", "LEAD"))
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content("{\"sentence\":\"" + text + "\"}"))
+          .andExpect(status().isOk());
+    }
+    mockMvc
+        .perform(get("/learnings/t_l4_r1/edits").with(as("l4@example.com", "LEAD")))
+        .andExpect(jsonPath("$.items.length()").value(2))
+        .andExpect(jsonPath("$.items[0].after").value("두 번째 수정"))
+        .andExpect(jsonPath("$.items[0].before").value("첫 수정"))
+        .andExpect(jsonPath("$.items[1].before").value("처음 문장"));
+    mockMvc
+        .perform(get("/learnings/t_l4_r1/edits").with(as("l4other@example.com", "LEAD")))
+        .andExpect(status().isNotFound());
+  }
+
+  @Test
   void 다른_워크스페이스의_기록은_보이지_않는다() throws Exception {
     draft("l3@example.com", "t_l3_r1");
     mockMvc

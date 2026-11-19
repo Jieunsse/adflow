@@ -1,5 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { deriveActionQueue, deriveHeroNarrative } from "./action-queue";
+import {
+  deriveActionQueue,
+  deriveConversionDropItem,
+  deriveFatigueItems,
+  deriveHeroNarrative,
+  mergeDecisions,
+  type ActionItem,
+} from "./action-queue";
+import type { AccountDailyPoint } from "./account-trend";
 import { deriveConversionSummary } from "./period-kpis";
 import type { CampaignSummary } from "@/lib/meta-ads";
 
@@ -143,5 +151,43 @@ describe("deriveHeroNarrative", () => {
 
   it("전환 데이터가 없으면 히어로를 만들지 않는다", () => {
     expect(deriveHeroNarrative({ conversion: null, marginRate: 0.3 })).toBeNull();
+  });
+});
+
+function day(i: number, landing: number, purchases: number): AccountDailyPoint {
+  return { date: `2026-10-${String(i).padStart(2, "0")}`, spend: 0, impressions: 0, clicks: 0, landingPageView: landing, purchaseValue: 0, purchaseCount: purchases };
+}
+
+describe("deriveConversionDropItem", () => {
+  const steady = Array.from({ length: 23 }, (_, i) => day(i + 1, 100, 4)); // 4%
+  it("최근 7일 구매 전환율이 30일 평균의 절반 미만이면 카드를 낸다", () => {
+    const drop = Array.from({ length: 7 }, (_, i) => day(24 + i, 100, 1)); // 1%
+    const item = deriveConversionDropItem([...steady, ...drop]);
+    expect(item?.title).toBe("구매 전환율이 평소의 절반이에요");
+    expect(item?.stats[0].value).toContain("→");
+  });
+  it("그대로이거나 방문이 적으면 내지 않는다", () => {
+    expect(deriveConversionDropItem([...steady, ...Array.from({ length: 7 }, (_, i) => day(24 + i, 100, 4))])).toBeNull();
+    expect(deriveConversionDropItem([...steady, ...Array.from({ length: 7 }, (_, i) => day(24 + i, 5, 0))])).toBeNull();
+  });
+});
+
+describe("deriveFatigueItems", () => {
+  it("빈도가 높고 노출이 충분한 진행 중 캠페인만, 쓴 금액이 큰 순으로 낸다", () => {
+    const items = deriveFatigueItems([
+      campaign({ id: "a", impressions: 5000, spend: 10, frequency: 3.5 }),
+      campaign({ id: "b", impressions: 5000, spend: 90, frequency: 4.2 }),
+      campaign({ id: "c", impressions: 5000, spend: 99, frequency: 2.0 }),
+      campaign({ id: "d", impressions: 500, spend: 99, frequency: 5 }),
+    ]);
+    expect(items.map((i) => i.id)).toEqual(["fatigue-b", "fatigue-a"]);
+  });
+});
+
+describe("mergeDecisions", () => {
+  const card = (id: string, priority?: number): ActionItem => ({ id, priority, accent: "primary", title: id, body: "", stats: [], buttons: [] });
+  it("정책서 15.1 순서로 섞고 3개에서 자른다", () => {
+    const out = mergeDecisions([card("s2", 2), card("s4", 4)], [card("pause-x"), card("fatigue-y", 4), card("coverage")]);
+    expect(out.map((i) => i.id)).toEqual(["s2", "pause-x", "s4"]);
   });
 });

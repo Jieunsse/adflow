@@ -34,20 +34,55 @@ public class TournamentController {
   private final TournamentRepository repository;
   private final Workspaces workspaces;
   private final LaunchApprovalService approvals;
+  private final UnjudgeableService unjudgeable;
 
   public TournamentController(
-      TournamentRepository repository, Workspaces workspaces, LaunchApprovalService approvals) {
+      TournamentRepository repository,
+      Workspaces workspaces,
+      LaunchApprovalService approvals,
+      UnjudgeableService unjudgeable) {
     this.repository = repository;
     this.workspaces = workspaces;
     this.approvals = approvals;
+    this.unjudgeable = unjudgeable;
+  }
+
+  /** 판정 불가 실험의 제안 두 가지 (기능 3). 금액은 서버가 계산한다. */
+  @GetMapping("/{id}/suggestions")
+  public UnjudgeableService.Suggestion suggestions(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+    return unjudgeable.suggest(workspaces.current(jwt.getSubject()), id);
+  }
+
+  @PostMapping("/{id}/extend-period")
+  public Tournament extendPeriod(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+    return unjudgeable.extendPeriod(workspaces.current(jwt.getSubject()), id);
+  }
+
+  @PostMapping("/{id}/raise-budget")
+  public Tournament raiseBudget(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
+    return unjudgeable.raiseBudget(workspaces.current(jwt.getSubject()), id);
   }
 
   public record RejectRequest(String reason) {}
 
-  /** 다음 실험 게재 요청 (기능 7). 직원 누구나. */
+  public record LaunchRequestBody(Boolean aiLabelConfirmed) {}
+
+  /** 다음 실험 게재 요청 (기능 7). 직원 누구나. AI 로 만든 소재는 표시 확인(aiLabelConfirmed)이 있어야 한다. */
   @PostMapping("/{id}/launch-request")
-  public Tournament requestLaunch(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
-    return approvals.request(workspaces.current(jwt.getSubject()), id);
+  public Tournament requestLaunch(
+      @AuthenticationPrincipal Jwt jwt, @PathVariable String id, @RequestBody(required = false) LaunchRequestBody body) {
+    return approvals.request(
+        workspaces.current(jwt.getSubject()), id, body != null && Boolean.TRUE.equals(body.aiLabelConfirmed()));
+  }
+
+  /** 게재 요청 전 검사에서 처음 걸린 항목. 통과하면 failure 가 null 이다. */
+  @GetMapping("/{id}/launch-check")
+  public Map<String, LaunchChecks.Failure> launchCheck(
+      @AuthenticationPrincipal Jwt jwt,
+      @PathVariable String id,
+      @RequestParam(value = "aiLabelConfirmed", defaultValue = "false") boolean aiLabelConfirmed) {
+    LaunchChecks.Failure f = approvals.check(workspaces.current(jwt.getSubject()), id, aiLabelConfirmed);
+    return java.util.Collections.singletonMap("failure", f);
   }
 
   /** 승인하면 바로 Meta 에 올린다. 전송이 실패한 요청은 같은 경로로 다시 시도한다. */

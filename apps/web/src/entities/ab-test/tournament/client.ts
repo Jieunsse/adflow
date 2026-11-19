@@ -82,9 +82,12 @@ export interface TournamentClient {
   proposeChallenger(id: string): Promise<Tournament | null>;
   setChallenger(id: string, v: TourVariant): Promise<Tournament | null>;
   // 다음 실험 게재 (기능 7) — 요청과 승인은 따로 누르는 두 단계다. 승인하면 바로 Meta 에 올린다.
-  requestLaunch(id: string): Promise<Tournament | null>;
+  requestLaunch(id: string, aiLabelConfirmed?: boolean): Promise<Tournament | null>;
   approveLaunch(id: string): Promise<Tournament | null>;
   rejectLaunch(id: string, reason: string): Promise<Tournament | null>;
+  // 판정 불가 실험의 제안 (기능 3) — 기간 3일 늘리기, 하루 예산 늘리기. 둘 중 한 번만, 승인하는 사람만.
+  extendPeriod(id: string): Promise<Tournament | null>;
+  raiseBudget(id: string): Promise<Tournament | null>;
   end(id: string): Promise<Tournament | null>;
   refillEnvelope(id: string, addBudget?: number): Promise<Tournament | null>;
   // ADR-053 복구 — 게재 실패로 멈춘 토너먼트(lastError)를 사람이 확인 후 재시도.
@@ -141,6 +144,13 @@ function demoClient(): TournamentClient {
       if (t) upsertTournament({ ...t, launchRequest: { status: "rejected", rejectReason: reason } });
       return snap(id);
     },
+    // 둘러보기에는 판정 불가가 없다 — 눌러도 바뀌는 것이 없다.
+    async extendPeriod(id) {
+      return snap(id);
+    },
+    async raiseBudget(id) {
+      return snap(id);
+    },
     async end(id) {
       endTournament(id);
       return snap(id);
@@ -185,9 +195,11 @@ function realClient(): TournamentClient {
     confirmChampion: (id, edited) => act(id, { action: "confirm-champion", variant: edited }),
     proposeChallenger: (id) => act(id, { action: "propose-challenger" }),
     setChallenger: (id, v) => act(id, { action: "set-challenger", variant: v }),
-    requestLaunch: (id) => act(id, { action: "request-launch" }),
+    requestLaunch: (id, aiLabelConfirmed) => act(id, { action: "request-launch", aiLabelConfirmed }),
     approveLaunch: (id) => act(id, { action: "approve-launch" }),
     rejectLaunch: (id, reason) => act(id, { action: "reject-launch", reason }),
+    extendPeriod: (id) => act(id, { action: "extend-period" }),
+    raiseBudget: (id) => act(id, { action: "raise-budget" }),
     async end(id) {
       await apiJson(`/api/tournaments/${id}`, { method: "DELETE" });
       return get(id);

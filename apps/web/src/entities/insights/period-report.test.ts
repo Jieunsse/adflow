@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPeriodReport, deltaPct, reportRanges } from "./period-report";
+import { buildPeriodReport, deltaPct, rangesFor, reportRanges } from "./period-report";
 
 const point = (date: string, spend: number, extra: Partial<{ impressions: number; clicks: number; lpv: number; revenue: number; purchases: number }> = {}) => ({
   date,
@@ -26,6 +26,21 @@ describe("reportRanges", () => {
     expect(reportRanges("monthly", "2026-01-15")).toEqual({
       current: { start: "2025-12-01", end: "2025-12-31" },
       previous: { start: "2025-11-01", end: "2025-11-30" },
+    });
+  });
+});
+
+describe("rangesFor", () => {
+  it("고른 날짜가 든 주(월~일)와 그 앞 주를 준다", () => {
+    expect(rangesFor("weekly", "2026-11-04")).toEqual({
+      current: { start: "2026-11-02", end: "2026-11-08" },
+      previous: { start: "2026-10-26", end: "2026-11-01" },
+    });
+  });
+  it("고른 달의 1일부터 말일까지와 그 앞 달을 준다", () => {
+    expect(rangesFor("monthly", "2026-03-15")).toEqual({
+      current: { start: "2026-03-01", end: "2026-03-31" },
+      previous: { start: "2026-02-01", end: "2026-02-28" },
     });
   });
 });

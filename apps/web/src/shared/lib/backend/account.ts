@@ -5,7 +5,7 @@ import { backendBaseUrl, internalSecret } from "./client";
 
 export type AccountCall = { ok: boolean; status: number; data: { error?: string } & Record<string, unknown> };
 
-export const ACCOUNT_ACTIONS = ["signup", "verify", "login", "reset-request", "reset", "client-check"] as const;
+export const ACCOUNT_ACTIONS = ["signup", "verify", "login", "reset-request", "reset", "client-check", "invite-info"] as const;
 export type AccountAction = (typeof ACCOUNT_ACTIONS)[number];
 
 export async function callAccount(action: AccountAction, body: unknown): Promise<AccountCall> {

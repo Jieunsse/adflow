@@ -21,6 +21,7 @@ interface Body {
   productDescription: string;
   variationIntensity?: "subtle" | "moderate" | "bold";
   prohibitedWords?: string[];
+  hint?: string; // 소재 화면의 다듬기 지시
 }
 
 export async function POST(req: NextRequest) {
@@ -36,6 +37,7 @@ export async function POST(req: NextRequest) {
     outcome: b.outcome as ObjectiveId,
     product: { name: b.productName, description: b.productDescription },
     variationIntensity: b.variationIntensity,
+    hint: b.hint,
     prohibitedWords: b.prohibitedWords, // ADR-054 — 금칙어는 생성 단계에서 구조로 배제
   });
 

@@ -16,6 +16,11 @@ import { useNotifSettings } from "@shared/lib/notifications";
 import { notifyScopedStorageChange } from "@shared/lib/storage/useScopedStorage";
 import { onboardedKey } from "@widgets/onboarding-guard";
 import { fetchWorkspaceTarget, workspaceKeys } from "@entities/workspace/api";
+import { creativeKeys, fetchReviewSettings, saveReviewSettings } from "@entities/ab-test/tournament/creative-api";
+import { useQueryClient } from "@tanstack/react-query";
+
+// shortcut: 고객 키 연결은 2차(기능명세 8)라 Gemini API 키 카드는 1차에서 화면에서 숨긴다. 코드는 지우지 않았다 — 2차에 켤 때 이 값만 true 로 바꾼다.
+const SHOW_GEMINI_KEY_CARD = false;
 
 export default function SettingsPage() {
   const { data: session } = useSession();
@@ -37,6 +42,11 @@ export default function SettingsPage() {
         <div className="flex flex-col gap-5"><NotifTab /><DangerTab /></div>
       </section>
 
+      <section className="flex flex-col gap-3">
+        <div><span className="w-overline text-[var(--w-fg-neutral)]">워크스페이스</span><h2 className="w-h3 m-0 mt-1 text-[var(--w-fg-strong)]">소재 만들기</h2></div>
+        <AiAndReviewCard isLeader={isLeader} browseMode={browseMode} />
+      </section>
+
       <section id="measurement" className="flex flex-col gap-3">
         <div><span className="w-overline text-[var(--w-fg-neutral)]">워크스페이스</span><h2 className="w-h3 m-0 mt-1 text-[var(--w-fg-strong)]">전환 측정</h2></div>
         <MeasureTab />
@@ -47,11 +57,49 @@ export default function SettingsPage() {
           <div><span className="w-overline text-[var(--w-fg-neutral)]">관리자</span><h2 className="w-h3 m-0 mt-1 text-[var(--w-fg-strong)]">서비스 자격증명</h2></div>
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <MetaAppCard previewMode={browseMode} />
-            <GeminiApiKeyCard previewMode={browseMode} />
+            {SHOW_GEMINI_KEY_CARD && <GeminiApiKeyCard previewMode={browseMode} />}
           </div>
         </section>
       )}
     </div>
+  );
+}
+
+// ── 기본 AI · 검수 ───────────────────────────────────────────────────────────
+function AiAndReviewCard({ isLeader, browseMode }: { isLeader: boolean; browseMode: boolean }) {
+  const showToast = useToast();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: creativeKeys.settings, queryFn: fetchReviewSettings, enabled: !browseMode });
+  const allowed = q.data?.selfReviewAllowed ?? true;
+
+  const change = async (next: boolean) => {
+    try {
+      const res = await saveReviewSettings(next);
+      qc.setQueryData(creativeKeys.settings, res);
+      showToast(next ? "본인 검수를 허용했어요." : "본인 검수를 껐어요.");
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : "바꾸지 못했어요. 잠시 뒤 다시 해 주세요.");
+    }
+  };
+
+  return (
+    <Card variant="lg" className="flex flex-col gap-4 max-w-[820px]">
+      <div>
+        <div className="font-semibold text-[13px] text-[var(--w-fg-neutral)]">기본 AI</div>
+        <div className="font-bold text-[17px] text-[var(--w-fg-strong)] mt-0.5">Gemini</div>
+        <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1 mb-0">소재를 만들 때 쓰는 AI예요. 만든 소재에는 어떤 AI로 만들었는지 남아요.</p>
+      </div>
+      <div className="flex items-center justify-between gap-4 pt-4 border-t border-[var(--w-line-alternative)]">
+        <div>
+          <div className="font-semibold text-[14px] text-[var(--w-fg-strong)]">본인 검수 허용</div>
+          <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-0.5 mb-0">
+            콘텐츠 마케터를 뽑기 전에는 담당 직원이 자기 소재를 직접 검수할 수 있어요. 콘텐츠 마케터가 들어오면 꺼 주세요. 누가 검수했는지는 기록돼요.
+            {!isLeader && " 팀장만 바꿀 수 있어요."}
+          </p>
+        </div>
+        {isLeader && !browseMode ? <Toggle on={allowed} onChange={change} /> : <Chip variant="neutral">{allowed ? "켜짐" : "꺼짐"}</Chip>}
+      </div>
+    </Card>
   );
 }
 

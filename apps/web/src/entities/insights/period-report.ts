@@ -22,25 +22,30 @@ const addDays = (s: string, n: number) => {
   return iso(d);
 };
 
-/** today(YYYY-MM-DD) 기준 리포트 기간과 비교 기간. */
-export function reportRanges(kind: ReportKind, today: string): { current: Range; previous: Range } {
+/** anchor(YYYY-MM-DD)가 들어 있는 주(월~일) 또는 달력 한 달과, 바로 앞 같은 길이 기간. 기간을 직접 고를 때 쓴다. */
+export function rangesFor(kind: ReportKind, anchor: string): { current: Range; previous: Range } {
   if (kind === "weekly") {
-    const dow = (day(today).getUTCDay() + 6) % 7; // 월=0
-    const thisMonday = addDays(today, -dow);
-    const start = addDays(thisMonday, -7);
+    const dow = (day(anchor).getUTCDay() + 6) % 7; // 월=0
+    const start = addDays(anchor, -dow);
     return {
       current: { start, end: addDays(start, 6) },
       previous: { start: addDays(start, -7), end: addDays(start, -1) },
     };
   }
-  const t = day(today);
-  const firstThis = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1));
-  const firstLast = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - 1, 1));
-  const firstPrev = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - 2, 1));
+  const t = day(anchor);
+  const first = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1));
+  const firstNext = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 1));
+  const firstPrev = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - 1, 1));
   return {
-    current: { start: iso(firstLast), end: addDays(iso(firstThis), -1) },
-    previous: { start: iso(firstPrev), end: addDays(iso(firstLast), -1) },
+    current: { start: iso(first), end: addDays(iso(firstNext), -1) },
+    previous: { start: iso(firstPrev), end: addDays(iso(first), -1) },
   };
+}
+
+/** today(YYYY-MM-DD) 기준 가장 최근에 끝난 리포트 기간(지난 주·지난 달)과 비교 기간. */
+export function reportRanges(kind: ReportKind, today: string): { current: Range; previous: Range } {
+  const t = day(today);
+  return rangesFor(kind, kind === "weekly" ? addDays(today, -7) : iso(new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - 1, 1))));
 }
 
 type Totals = { spend: number; impressions: number; clicks: number; lpv: number; revenue: number; purchases: number };

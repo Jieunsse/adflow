@@ -20,12 +20,14 @@ import StyleSection from "@features/brand-profile/ui/StyleSection";
 import Panel from "@features/brand-profile/ui/Panel";
 import StatTile from "@features/brand-profile/ui/StatTile";
 import LearningSection from "@features/brand-profile/ui/LearningSection";
+import BrandConnectionTab from "@features/brand-profile/ui/BrandConnectionTab";
+import BrandManagerTab from "@features/brand-profile/ui/BrandManagerTab";
 import { SegControl } from "@shared/ui/SegControl";
 import { readLedger } from "@entities/ab-test/tournament/ledger";
 import { seedDemoLedger } from "@features/brand-profile/model/seed-ledger";
 import type { Hypothesis } from "@entities/ab-test/tournament/tournament";
 
-type ProfileTab = "identity" | "policy" | "audience" | "learning";
+type ProfileTab = "identity" | "policy" | "audience" | "learning" | "connection" | "manager";
 
 export default function BrandProfileViewPage() {
   const params = useParams<{ id: string }>();
@@ -44,7 +46,13 @@ export default function BrandProfileViewPage() {
 
   const [loaded, setLoaded] = useState(false);
   const [tab, setTab] = useState<ProfileTab>(
-    searchParams.get("tab") === "learning" ? "learning" : "identity",
+    searchParams.get("tab") === "learning"
+      ? "learning"
+      : searchParams.get("tab") === "connection"
+        ? "connection"
+        : searchParams.get("tab") === "manager"
+          ? "manager"
+          : "identity",
   );
   const [ledger, setLedger] = useState<Hypothesis[]>([]);
   useEffect(() => {
@@ -89,7 +97,7 @@ export default function BrandProfileViewPage() {
         href="/brand-profile"
         className="inline-flex items-center gap-1.5 mb-4 font-medium text-[13px] leading-none text-[var(--w-fg-neutral)] hover:text-[var(--w-fg-strong)] transition-colors no-underline"
       >
-        <Icon name="arrow-left" size={14} /> 브랜드 프로필 목록
+        <Icon name="arrow-left" size={14} /> 브랜드 정보 목록
       </Link>
 
       {/* 헤더 */}
@@ -135,10 +143,12 @@ export default function BrandProfileViewPage() {
         value={tab}
         onChange={setTab}
         options={[
-          { value: "identity", label: "정체성" },
-          { value: "policy", label: "정책" },
+          { value: "identity", label: "정보" },
+          { value: "policy", label: "규칙" },
           { value: "audience", label: "타깃 · 제품" },
           { value: "learning", label: "학습" },
+          { value: "connection", label: "연결" },
+          { value: "manager", label: "담당" },
         ]}
         className="mb-4"
       />
@@ -202,6 +212,11 @@ export default function BrandProfileViewPage() {
           </Panel>
         </Panel>
       )}
+
+      {tab === "connection" && (
+        <BrandConnectionTab brandId={id} brandName={entry.name} nameOf={(b) => profiles.find((p) => p.id === b)?.name ?? "다른"} />
+      )}
+      {tab === "manager" && <BrandManagerTab brandId={id} isLead={session?.role === "팀장"} />}
 
       {/* 학습 — A/B 검증 가설 아카이브 (ADR-044/050) */}
       {tab === "learning" && <LearningSection entries={ledger} products={products} />}

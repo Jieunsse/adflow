@@ -1,6 +1,7 @@
 package ai.adflow.api.account;
 
 import ai.adflow.api.security.Role;
+import ai.adflow.api.workspace.Invites;
 import ai.adflow.api.workspace.MemberRepository;
 import jakarta.transaction.Transactional;
 import java.nio.charset.StandardCharsets;
@@ -56,6 +57,7 @@ public class AccountController {
   private final ClientAccountRepository accounts;
   private final EmailTokenRepository tokens;
   private final MemberRepository members;
+  private final Invites invites;
   private final Mailer mailer;
   private final Clock clock;
   private final String webBase;
@@ -65,12 +67,14 @@ public class AccountController {
       ClientAccountRepository accounts,
       EmailTokenRepository tokens,
       MemberRepository members,
+      Invites invites,
       Mailer mailer,
       Clock clock,
       @Value("${app.web-base-url:http://localhost:3000}") String webBase) {
     this.accounts = accounts;
     this.tokens = tokens;
     this.members = members;
+    this.invites = invites;
     this.mailer = mailer;
     this.clock = clock;
     this.webBase = webBase;
@@ -181,9 +185,24 @@ public class AccountController {
     return Map.of("ok", true);
   }
 
+  /** 초대 화면이 보여 줄 내용 (기능명세 11-0). 토큰이 틀리거나 만료돼도 오류가 아니라 상태로 답한다. */
+  @PostMapping("/invite-info")
+  public Map<String, Object> inviteInfo(@RequestBody TokenRequest body) {
+    Invites.Lookup l = invites.lookup(body.token());
+    Map<String, Object> out = new java.util.LinkedHashMap<>();
+    out.put("status", l.status().name().toLowerCase());
+    out.put("brandName", l.brandName());
+    out.put("inviterEmail", l.inviterEmail());
+    out.put("email", l.email());
+    out.put("maskedEmail", l.maskedEmail());
+    return out;
+  }
+
+  /** 직원이 고객으로 등록했거나, 7일 안의 초대를 받은 이메일이면 고객이다. */
   private void requireClient(String email) {
     boolean client =
-        members.findById(email).filter(m -> !m.isRemoved() && m.getRole() == Role.CLIENT).isPresent();
+        members.findById(email).filter(m -> !m.isRemoved() && m.getRole() == Role.CLIENT).isPresent()
+            || invites.hasOpen(email);
     if (!client) {
       throw new ResponseStatusException(
           HttpStatus.FORBIDDEN, "고객으로 등록되지 않은 이메일이에요. 담당자에게 이 이메일을 등록해 달라고 요청해 주세요.");

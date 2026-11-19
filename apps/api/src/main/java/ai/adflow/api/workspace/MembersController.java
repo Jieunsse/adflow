@@ -1,5 +1,6 @@
 package ai.adflow.api.workspace;
 
+import ai.adflow.api.account.Mailer;
 import ai.adflow.api.security.Role;
 import ai.adflow.api.store.brand.BrandProfileRepository;
 import jakarta.transaction.Transactional;
@@ -24,8 +25,9 @@ import org.springframework.web.server.ResponseStatusException;
  * 구성원 목록·추가·역할 바꾸기·내보내기 (정책서 5.3). 추가한 사람은 그 이메일로 다음에 로그인할 때 이
  * 워크스페이스에 들어온다.
  *
- * <p>shortcut: 초대 메일·7일 만료 링크 없이 이메일을 미리 등록하는 방식이다. 고객 초대(기능 11)를 만들 때
- * 초대 링크로 바꾼다.
+ * <p>직원은 이메일을 미리 등록하고 안내 메일을 보낸다. 직원은 Facebook 로그인이 곧 확인이라 초대 링크가 필요
+ * 없다. 고객 초대는 7일 링크로 한다 ({@link InvitesController}) — 여기서 고객을 바로 등록하는 길은 남아
+ * 있지만 화면은 쓰지 않는다.
  */
 @RestController
 @RequestMapping("/workspace/members")
@@ -43,9 +45,11 @@ public class MembersController {
   private final MemberRepository members;
   private final BrandProfileRepository profiles;
   private final Clock clock;
+  private final Mailer mailer;
 
   public MembersController(
-      Workspaces workspaces, MemberRepository members, BrandProfileRepository profiles, Clock clock) {
+      Workspaces workspaces, MemberRepository members, BrandProfileRepository profiles, Clock clock, Mailer mailer) {
+    this.mailer = mailer;
     this.workspaces = workspaces;
     this.profiles = profiles;
     this.members = members;
@@ -128,7 +132,13 @@ public class MembersController {
         inMyWorkspace ? target : new Member(email, me.getWorkspaceId(), role, clock.instant());
     saved.setRole(role);
     saved.setBrandProfileId(role == Role.CLIENT ? brandId : null);
-    return MemberView.of(members.save(saved));
+    Member result = members.save(saved);
+    if (!inMyWorkspace && role != Role.CLIENT) {
+      mailer.send(email, "[AdFlow] 워크스페이스에 초대받았어요",
+          me.getEmail() + "님이 AdFlow 워크스페이스에 " + role.displayName() + " 역할로 초대했어요.\n"
+              + "초대받은 이메일의 Facebook 계정으로 로그인하면 바로 들어올 수 있어요.");
+    }
+    return MemberView.of(result);
   }
 
   @DeleteMapping

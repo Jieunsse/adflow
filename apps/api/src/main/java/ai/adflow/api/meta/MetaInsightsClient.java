@@ -93,7 +93,7 @@ public class MetaInsightsClient {
         graph.get(
             "/" + campaignId + "/insights"
                 + "?level=ad"
-                + "&fields=ad_id,impressions,clicks,ctr,spend"
+                + "&fields=ad_id,impressions,clicks,ctr,spend,actions,action_values"
                 + "&filtering=" + filtering
                 + "&date_preset=maximum"
                 + "&access_token=" + token);
@@ -116,7 +116,19 @@ public class MetaInsightsClient {
         (int) Math.round(num(found, "impressions")),
         (int) Math.round(num(found, "clicks")),
         Math.round(num(found, "ctr") * 100) / 100.0,
-        Math.round(num(found, "spend")));
+        Math.round(num(found, "spend")),
+        (int) Math.round(purchase(found.get("actions"))),
+        Math.round(purchase(found.get("action_values"))));
+  }
+
+  /** actions · action_values 에서 구매 한 줄을 읽는다. 없으면 0. */
+  static double purchase(JsonNode list) {
+    if (list == null || !list.isArray()) return 0;
+    for (JsonNode a : list) {
+      String type = a.path("action_type").asString("");
+      if ("purchase".equals(type) || "omni_purchase".equals(type)) return num(a, "value");
+    }
+    return 0;
   }
 
   /* ─── 파싱 헬퍼 ─────────────────────────────────────────────── */

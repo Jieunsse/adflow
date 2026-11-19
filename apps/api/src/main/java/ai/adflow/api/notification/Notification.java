@@ -42,6 +42,14 @@ public class Notification {
   @Column(name = "read_at")
   private Instant readAt;
 
+  /** 알림이 가리키는 브랜드 이름. 기존 행·브랜드 없는 알림은 비어 있다. */
+  @Column(name = "brand_name")
+  private String brandName;
+
+  /** 밤 9시~아침 8시에 생겨 아침에 모아 보낼 이메일이 남아 있는지 (정책서 17.2). null 이면 없음. */
+  @Column(name = "email_pending")
+  private Boolean emailPending;
+
   protected Notification() {}
 
   public Notification(
@@ -63,4 +71,11 @@ public class Notification {
   public String getLink() { return link; }
   public Instant getCreatedAt() { return createdAt; }
   public Instant getReadAt() { return readAt; }
+  public String getBrandName() { return brandName; }
+  public void setBrandName(String v) { this.brandName = v; }
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public String getRecipientEmail() { return recipientEmail; }
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public Boolean getEmailPending() { return emailPending; }
+  public void setEmailPending(Boolean v) { this.emailPending = v; }
 }

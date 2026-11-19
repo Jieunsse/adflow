@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
 import Icon from "@shared/ui/Icon";
@@ -24,6 +24,8 @@ import {
 } from "@entities/insights/period-kpis";
 import {
   deriveActionQueue,
+  deriveConversionDropItem,
+  deriveFatigueItems,
   deriveHeroNarrative,
   fromServerDecisions,
   mergeDecisions,
@@ -41,13 +43,15 @@ import { billingQueryKey, fetchBilling } from "@entities/billing/api";
 import BillingAlertWidget from "@widgets/billing-alert";
 import { DashboardHero, DashboardHeroNoConversion, heroRangeLabel } from "@widgets/dashboard-hero";
 import { ActionQueue } from "@widgets/action-queue";
+import { BrandTable, type BrandRow } from "@widgets/action-queue/BrandTable";
 import type { CampaignSummary } from "@/lib/meta-ads";
 import { Dialog, DialogContent, DialogTitle } from "@shared/ui/Dialog";
 import { useToast } from "@shared/ui/Toast";
 
 type BrowseExample = "good" | "poor";
 const REPORT_PERIOD = "7d";
-const REPORT_TREND_DAYS = 14;
+// 60일 — 최근 7일과 직전 7일 비교, 지난 30일 평균(구매 전환율 카드)까지 한 번에 가져온다.
+const REPORT_TREND_DAYS = 60;
 const REPORT_STORY = "최근 7일 성과";
 const EMPTY_CAMPAIGNS: CampaignSummary[] = [];
 const EMPTY_DAILY: AccountDailyPoint[] = [];
@@ -88,7 +92,11 @@ export default function DashboardPage() {
   const browseMode = !!session?.browseMode;
   const [browseExample, setBrowseExample] = useState<BrowseExample>("good");
 
-  const { profile: brandProfile, profiles: brandProfiles, activeId: brandActiveId } = useBrandProfileStorage(!!session?.browseMode);
+  const { profile: brandProfile, profiles: brandProfiles, activeId: brandActiveId, setActiveId } = useBrandProfileStorage(!!session?.browseMode);
+  // 내 담당 브랜드 전체(기능명세 1.2) — 오늘의 결정과 브랜드 표를 담당 브랜드 모두 기준으로 본다. 성과 요약은 브랜드 하나일 때만.
+  const searchParams = useSearchParams();
+  const mine = searchParams.get("scope") === "mine";
+  const setScope = (next: "brand" | "mine") => router.replace(next === "mine" ? "/dashboard?scope=mine" : "/dashboard");
   const marginRate = brandProfile.marginRate ?? null;
   const saveMargin = useCallback(
     (rate: number | null) => {
@@ -160,23 +168,34 @@ export default function DashboardPage() {
 
   // 오늘의 결정 1·2순위 — 멈춘 실험·승인 대기·판정 불가·확정 안 된 기록·계획 없음·입금 지연 (기능 5).
   const decisionsQ = useQuery({
-    queryKey: ["today", brandActiveId],
+    queryKey: ["today", mine ? "mine" : brandActiveId],
     queryFn: async () => {
-      const res = await fetch(`/api/today${brandActiveId ? `?brandProfileId=${encodeURIComponent(brandActiveId)}` : ""}`);
+      const qs = mine ? "?scope=mine" : brandActiveId ? `?brandProfileId=${encodeURIComponent(brandActiveId)}` : "";
+      const res = await fetch(`/api/today${qs}`);
       return res.ok ? ((await res.json()) as { items: ServerDecision[] }).items : [];
+    },
+    enabled: !!session && !session.browseMode,
+  });
+
+  const brandsQ = useQuery({
+    queryKey: ["today", "brands"],
+    queryFn: async () => {
+      const res = await fetch("/api/today/brands?scope=mine");
+      return res.ok ? ((await res.json()) as { items: BrandRow[] }).items : [];
     },
     enabled: !!session && !session.browseMode,
   });
 
   // 성과에서 주목할 항목 (3순위 이하). 원인 확인은 상세 분석 화면으로 넘긴다.
   const ruleItems = useMemo(() => {
+    if (mine) return [];
     const items = deriveActionQueue({
         campaigns: allCampaigns,
         marginRate,
         totalSpend: periodKpis.spend.value,
         roasDeltaPct: revenueRoas.roasApprox,
       }).filter((item) => item.id.startsWith("pause-") || item.id.startsWith("bep-") || item.id === "coverage");
-    return items.map((item): ActionItem => {
+    const mapped = items.map((item): ActionItem => {
       const campaign = item.buttons.find((button) => button.target.kind === "campaign")?.target;
       return {
         ...item,
@@ -185,7 +204,9 @@ export default function DashboardPage() {
         buttons: [{ label: "상세 분석 보기", variant: "secondary", target: campaign?.kind === "campaign" ? campaign : { kind: "campaigns" } }],
       };
     });
-  }, [allCampaigns, marginRate, periodKpis.spend.value, revenueRoas.roasApprox]);
+    const drop = deriveConversionDropItem(dailyAll);
+    return [...mapped, ...(drop ? [drop] : []), ...deriveFatigueItems(allCampaigns)];
+  }, [mine, allCampaigns, dailyAll, marginRate, periodKpis.spend.value, revenueRoas.roasApprox]);
   const actionItems = useMemo(
     () => mergeDecisions(fromServerDecisions(decisionsQ.data ?? []), ruleItems),
     [decisionsQ.data, ruleItems],
@@ -240,7 +261,7 @@ export default function DashboardPage() {
     <div className="!mx-auto flex w-full !max-w-[1280px] flex-col gap-7 px-8 py-8 pb-12" data-screen-label="대시보드">
         <div className="flex justify-between items-center gap-4 min-h-11 flex-wrap">
           <div className="flex items-center gap-2.5 min-w-0">
-            <h1 className="w-h4 m-0">이번 주 광고 리포트</h1>
+            <h1 className="w-h4 m-0">오늘 할 일</h1>
             {browseMode && <Chip variant="neutral" size="sm">{browseExample === "good" ? "좋은 예시" : "나쁜 예시"}</Chip>}
           </div>
           <div className="flex items-center justify-end gap-2 shrink-0 flex-wrap">
@@ -249,6 +270,13 @@ export default function DashboardPage() {
                 value={browseExample}
                 onChange={setBrowseExample}
                 options={[{ value: "good", label: "좋은 예시" }, { value: "poor", label: "나쁜 예시" }]}
+              />
+            )}
+            {!browseMode && (
+              <SegControl
+                value={mine ? "mine" : "brand"}
+                onChange={setScope}
+                options={[{ value: "brand", label: "브랜드 하나" }, { value: "mine", label: "내 담당 브랜드 전체" }]}
               />
             )}
             <Button variant="secondary" type="button" onClick={() => setReportOpen(true)}>리포트 받기</Button>
@@ -290,34 +318,46 @@ export default function DashboardPage() {
 
         <BillingAlertWidget billing={billingQ.data} mode="top" />
 
-        {!loading && campaigns.length === 0 ? (
-          <NextStepSlot onCreate={goCreate} />
-        ) : (
-          <>
-            {narrative || loading ? (
-              <DashboardHero
-                loading={loading}
-                narrative={narrative}
-                rangeLabel={rangeLabel}
-                periodLabel={REPORT_STORY}
-                onSetMargin={() => setMarginOpen(true)}
-              />
-            ) : (
-              <DashboardHeroNoConversion
-                loading={loading}
-                spend={periodKpis.spend.value}
-                clicks={periodKpis.clicks.value}
-                impressions={periodKpis.impressions.value}
-                ctr={periodKpis.ctr.value}
-                cpc={periodKpis.cpc.value}
-                rangeLabel={rangeLabel}
-                periodLabel={REPORT_STORY}
-                onMeasure={goMeasurement}
-              />
-            )}
+        {/* 맨 위 오늘의 결정, 그 아래 담당 브랜드 표, 브랜드 하나를 골랐을 때만 성과 요약 (기능명세 5-1). */}
+        <ActionQueue
+          loading={mine ? decisionsQ.isLoading : loading}
+          items={actionItems}
+          onAction={onAction}
+          onViewAll={() => router.push("/analysis?period=7d")}
+        />
+        {!browseMode && (mine || (brandsQ.data?.length ?? 0) > 0) && (
+          <BrandTable
+            rows={brandsQ.data ?? []}
+            activeId={brandActiveId}
+            onSelect={(id) => {
+              setActiveId(id);
+              if (mine) setScope("brand");
+            }}
+          />
+        )}
 
-            <ActionQueue loading={loading} items={actionItems} onAction={onAction} onViewAll={() => router.push("/analysis?period=7d")} />
-          </>
+        {mine ? null : !loading && campaigns.length === 0 ? (
+          <NextStepSlot onCreate={goCreate} />
+        ) : narrative || loading ? (
+          <DashboardHero
+            loading={loading}
+            narrative={narrative}
+            rangeLabel={rangeLabel}
+            periodLabel={REPORT_STORY}
+            onSetMargin={() => setMarginOpen(true)}
+          />
+        ) : (
+          <DashboardHeroNoConversion
+            loading={loading}
+            spend={periodKpis.spend.value}
+            clicks={periodKpis.clicks.value}
+            impressions={periodKpis.impressions.value}
+            ctr={periodKpis.ctr.value}
+            cpc={periodKpis.cpc.value}
+            rangeLabel={rangeLabel}
+            periodLabel={REPORT_STORY}
+            onMeasure={goMeasurement}
+          />
         )}
     </div>
   );

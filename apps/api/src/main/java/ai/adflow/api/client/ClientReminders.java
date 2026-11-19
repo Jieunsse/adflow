@@ -51,7 +51,7 @@ public class ClientReminders {
       notifications.send(
           to(c), c.getOwnerKey(), "client-renewal",
           "'" + Notifications.name(c.getName()) + "' 계약이 " + c.getContractEnd() + "에 끝나요. 재계약을 이야기해 주세요.",
-          "/clients/" + c.getId(), "renewal:" + c.getId() + ":" + c.getContractEnd());
+          "/clients/" + c.getId(), "renewal:" + c.getId() + ":" + c.getContractEnd(), c.getBrandProfileId());
     }
     for (ClientBill b : bills.findByPaidDateIsNull()) {
       if (b.getDueDate() == null || !LocalDate.parse(b.getDueDate()).isBefore(today)) continue;
@@ -60,7 +60,7 @@ public class ClientReminders {
       notifications.send(
           to(c), c.getOwnerKey(), "client-overdue",
           "'" + Notifications.name(c.getName()) + "' " + b.getContractMonth() + "개월째 입금이 늦어지고 있어요.",
-          "/clients/" + c.getId(), "overdue:" + b.getId());
+          "/clients/" + c.getId(), "overdue:" + b.getId(), c.getBrandProfileId());
     }
   }
 

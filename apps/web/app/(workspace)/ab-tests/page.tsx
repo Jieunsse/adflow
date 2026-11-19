@@ -625,7 +625,7 @@ function TournamentDashboard({ tournaments, onOpen, onNew }: { tournaments: Tour
             <span className="w-[22px] h-[22px] rounded-md grid place-items-center bg-[var(--w-primary-soft)] text-[var(--w-primary-normal)]"><SwordsIcon size={13} /></span>
             A/B 테스트 · 토너먼트
           </span>
-          <h1 className="m-0 font-bold text-[31px] leading-[1.15] tracking-[-0.028em] text-[var(--w-fg-strong)]">이기는 광고 찾기</h1>
+          <h1 className="m-0 font-bold text-[31px] leading-[1.15] tracking-[-0.028em] text-[var(--w-fg-strong)]">광고 실험</h1>
           <p className="mt-2 mb-0 max-w-[600px] font-medium text-[15px] leading-[1.6] text-[var(--w-fg-neutral)] text-pretty">
             {headerSub(stopped.length, winner.length, running.length, completed.length, al)}
           </p>

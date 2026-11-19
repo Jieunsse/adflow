@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Icon from "@shared/ui/Icon";
 import { Button } from "@shared/ui/Button";
+import { takeInviteToken } from "@features/client-auth/inviteToken";
 
 const MAINTENANCE = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === "true";
 
@@ -40,7 +41,7 @@ function LoginContent() {
   const [clientEmail, setClientEmail] = useState("");
   const [clientPassword, setClientPassword] = useState("");
   const [clientError, setClientError] = useState<string | null>(null);
-  const [social, setSocial] = useState<{ google: boolean; kakao: boolean }>({ google: false, kakao: false });
+  const [social, setSocial] = useState<{ google: boolean; kakao: boolean; facebook: boolean }>({ google: false, kakao: false, facebook: false });
 
   async function handleClientLogin() {
     setLoading(true);
@@ -53,6 +54,13 @@ function LoginContent() {
     setLoading(false);
     setClientError(r?.error && r.error !== "CredentialsSignin" ? r.error : "이메일이나 비밀번호가 맞지 않아요. 다시 확인해 주세요.");
   }
+
+  // 초대 링크에서 소셜 로그인했는데 초대받은 이메일이 아니면 초대 화면에서 안내한다 (기능명세 11-0).
+  useEffect(() => {
+    if (errorCode !== "NotClient" && errorCode !== "EmailNotVerified") return;
+    const token = takeInviteToken();
+    if (token) router.replace(`/invite/${encodeURIComponent(token)}?error=mismatch`);
+  }, [errorCode, router]);
 
   useEffect(() => {
     const prev = document.documentElement.getAttribute("data-theme");
@@ -68,7 +76,7 @@ function LoginContent() {
       .then((providers: Record<string, unknown>) => {
         setFacebookAvailable(!!providers.facebook);
         // 카카오·구글은 키를 넣었을 때만 켜진다. 켜진 것만 버튼을 보여 준다.
-        setSocial({ google: !!providers.google, kakao: !!providers.kakao });
+        setSocial({ google: !!providers.google, kakao: !!providers.kakao, facebook: !!providers["facebook-client"] });
       })
       .catch(() => setFacebookAvailable(false));
   }, []);
@@ -215,6 +223,9 @@ function LoginContent() {
                   </Button>
                   {social.kakao && (
                     <Button variant="secondary" size="lg" block type="button" disabled={loading} onClick={() => signIn("kakao", { callbackUrl: "/portal" })}>카카오로 계속하기</Button>
+                  )}
+                  {social.facebook && (
+                    <Button variant="secondary" size="lg" block type="button" disabled={loading} onClick={() => signIn("facebook-client", { callbackUrl: "/portal" })}>페이스북으로 계속하기</Button>
                   )}
                   {social.google && (
                     <Button variant="secondary" size="lg" block type="button" disabled={loading} onClick={() => signIn("google", { callbackUrl: "/portal" })}>구글로 계속하기</Button>

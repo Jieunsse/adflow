@@ -9,7 +9,7 @@ import { exchangeForBackendToken } from "@shared/lib/backend/exchange"
 import { callAccount } from "@shared/lib/backend/account"
 
 // 고객 로그인 방법 (정책서 3.1). 직원은 Facebook 으로만 들어온다.
-const CLIENT_PROVIDERS = new Set(["client-email", "google", "kakao"])
+const CLIENT_PROVIDERS = new Set(["client-email", "google", "kakao", "facebook-client"])
 
 type Providers = NonNullable<AuthOptions["providers"]>
 
@@ -70,6 +70,18 @@ function buildCommonOptions(meta?: MetaCredentials): AuthOptions {
   }
 
   if (!browseOnly) {
+    // 고객용 페이스북 로그인. 직원 로그인과 달리 광고 권한 없이 이름·이메일만 받는다 (정책서 3.1).
+    // Meta 앱의 로그인 리디렉션 주소에 /api/auth/callback/facebook-client 도 넣어야 한다.
+    if (meta) {
+      providers.push(
+        FacebookProvider({
+          id: "facebook-client",
+          clientId: meta.clientId,
+          clientSecret: meta.clientSecret,
+          authorization: { url: "https://www.facebook.com/v20.0/dialog/oauth", params: { scope: "public_profile,email" } },
+        }),
+      )
+    }
     providers.push(
       CredentialsProvider({
         id: "client-email",
@@ -115,11 +127,17 @@ function buildCommonOptions(meta?: MetaCredentials): AuthOptions {
       signIn: "/login",
     },
     callbacks: {
-      // 카카오·구글은 그 서비스가 확인한 이메일이고, 직원이 고객으로 등록한 이메일일 때만 들어온다.
+      // 카카오·구글·페이스북(고객)은 그 서비스가 준 이메일이고, 직원이 고객으로 초대한 이메일일 때만 들어온다.
       async signIn({ account, profile, user }) {
-        if (account?.provider !== "google" && account?.provider !== "kakao") return true
+        if (account?.provider !== "google" && account?.provider !== "kakao" && account?.provider !== "facebook-client") return true
         const p = profile as { email_verified?: boolean; kakao_account?: { email?: string; is_email_verified?: boolean } } | undefined
-        const verified = account.provider === "google" ? p?.email_verified === true : p?.kakao_account?.is_email_verified === true
+        // shortcut: 페이스북은 이메일 확인 여부를 따로 주지 않는다. 이메일을 줬으면 확인된 것으로 본다. 계정 탈취 우려가 생기면 이메일 인증 메일을 한 번 더 보낸다.
+        const verified =
+          account.provider === "google"
+            ? p?.email_verified === true
+            : account.provider === "kakao"
+              ? p?.kakao_account?.is_email_verified === true
+              : !!user.email
         const email = user.email ?? p?.kakao_account?.email
         if (!verified || !email) return "/login?error=EmailNotVerified"
         const r = await callAccount("client-check", { email })
@@ -131,7 +149,8 @@ function buildCommonOptions(meta?: MetaCredentials): AuthOptions {
           if (!token.role) token.role = "팀장"
         }
         if (account && account.provider !== "guest") token.browseMode = false
-        if (account?.access_token && meta) {
+        // 고객 로그인의 토큰은 Meta 광고 권한이 없고 쓸 곳도 없다. 직원 토큰 자리에 넣지 않는다.
+        if (account?.access_token && meta && !CLIENT_PROVIDERS.has(account.provider)) {
           token.accessToken = await exchangeForLongLivedToken(
             account.access_token,
             meta.clientId,
@@ -145,6 +164,7 @@ function buildCommonOptions(meta?: MetaCredentials): AuthOptions {
             ownerKey: token.email,
             email: token.email,
             client: CLIENT_PROVIDERS.has(account.provider),
+            provider: account.provider,
             metaConnection: {
               accessToken: token.accessToken,
               igAccessToken: token.igAccessToken,

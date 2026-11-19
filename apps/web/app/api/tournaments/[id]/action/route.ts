@@ -29,6 +29,8 @@ type Action =
   | "approve-launch"
   | "reject-launch"
   | "refill-envelope"
+  | "extend-period"
+  | "raise-budget"
   | "resume";
 
 interface ActionBody {
@@ -36,6 +38,7 @@ interface ActionBody {
   variant?: TourVariant; // confirm-champion(edited) / set-challenger
   addBudget?: number; // refill-envelope
   reason?: string; // reject-launch
+  aiLabelConfirmed?: boolean; // request-launch — AI 생성 표시 확인 (정책서 11.1 의 12번)
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -80,8 +83,24 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           method: "POST",
           ...(b.action === "reject-launch"
             ? { body: JSON.stringify({ reason: b.reason ?? "" }), contentType: "application/json" }
-            : {}),
+            : b.action === "request-launch"
+              ? { body: JSON.stringify({ aiLabelConfirmed: !!b.aiLabelConfirmed }), contentType: "application/json" }
+              : {}),
         });
+        if (!call.ok) return NextResponse.json({ error: call.message }, { status: call.status });
+        if (!call.res.ok) {
+          const data = (await call.res.json().catch(() => ({}))) as { error?: string };
+          return NextResponse.json(
+            { error: data.error ?? "요청을 처리하지 못했어요. 잠시 뒤 다시 해 주세요." },
+            { status: call.res.status },
+          );
+        }
+        break;
+      }
+      case "extend-period":
+      case "raise-budget": {
+        // 판정 불가 실험의 제안 (기능 3). 승인하는 사람만 — 역할 검사와 한 번만 늘리기는 서버가 한다.
+        const call = await callBackend(req, `/stores/tournaments/${encodeURIComponent(id)}/${b.action}`, { method: "POST" });
         if (!call.ok) return NextResponse.json({ error: call.message }, { status: call.status });
         if (!call.res.ok) {
           const data = (await call.res.json().catch(() => ({}))) as { error?: string };

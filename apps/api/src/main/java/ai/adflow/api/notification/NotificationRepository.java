@@ -12,6 +12,8 @@ public interface NotificationRepository extends JpaRepository<Notification, Stri
   List<Notification> findTop100ByRecipientEmailAndCreatedAtAfterOrderByCreatedAtDesc(
       String recipientEmail, Instant after);
 
+  List<Notification> findByEmailPendingTrue();
+
   boolean existsByRecipientEmailAndDedupeKey(String recipientEmail, String dedupeKey);
 
   @Modifying

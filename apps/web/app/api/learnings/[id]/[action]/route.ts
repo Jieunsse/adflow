@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 
 type Ctx = { params: Promise<{ id: string; action: string }> };
 
-const ALLOWED: Record<string, string> = { PUT: "sentence", POST: "confirm|archive" };
+const ALLOWED: Record<string, string> = { GET: "edits", PUT: "sentence", POST: "confirm|archive" };
 
 async function handle(req: NextRequest, ctx: Ctx) {
   const { id, action } = await ctx.params;
@@ -18,5 +18,6 @@ async function handle(req: NextRequest, ctx: Ctx) {
   return proxy(req, `/learnings/${encodeURIComponent(id)}/${action}`);
 }
 
+export const GET = handle;
 export const PUT = handle;
 export const POST = handle;

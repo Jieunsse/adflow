@@ -108,4 +108,38 @@ class TodayTest {
         .perform(get("/today").with(as("td-other@example.com", "LEAD")))
         .andExpect(jsonPath("$.items").isEmpty());
   }
+
+  @Test
+  void 확정된_이긴_기록에서_다음_실험을_제안하고_담당_브랜드_표를_준다() throws Exception {
+    String ws = JsonPath.read(
+        mockMvc.perform(get("/me").with(as("td2@example.com", "LEAD"))).andReturn().getResponse().getContentAsString(),
+        "$.workspaceId");
+    Learning l = new Learning();
+    l.setId("t_td2_r1");
+    l.setOwnerKey(ws);
+    l.setUpdatedAt(Instant.now());
+    l.setBrandProfileId("bp_today2");
+    l.setTournamentId("t_td2");
+    l.setRoundIndex(1);
+    l.setAxis("headline");
+    l.setResult("challenger_won");
+    l.setStatus("confirmed");
+    l.setCreatedAt(Instant.now().toString());
+    learnings.save(l);
+
+    mockMvc
+        .perform(get("/today").with(as("td2@example.com", "LEAD")))
+        .andExpect(jsonPath("$.items[0].priority").value(4))
+        .andExpect(jsonPath("$.items[0].action").value("실험 만들기"))
+        .andExpect(jsonPath("$.items[0].link").value(org.hamcrest.Matchers.endsWith("&element=primary_text")));
+
+    // 담당으로 지정한 브랜드가 없으면 "내 담당 브랜드 전체"는 비어 있다.
+    mockMvc
+        .perform(get("/today").param("scope", "mine").with(as("td2@example.com", "LEAD")))
+        .andExpect(jsonPath("$.items").isEmpty());
+    mockMvc
+        .perform(get("/today/brands").param("scope", "mine").with(as("td2@example.com", "LEAD")))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.items").isEmpty());
+  }
 }

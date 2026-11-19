@@ -75,6 +75,69 @@ public class Learning extends OwnerScoped {
   @Column(name = "created_at", nullable = false)
   private String createdAt;
 
+  /** 판정 때 굳혀 둔 두 소재(기준 A, 도전 B)와 지표. 상세 화면이 실험을 다시 열지 않고 보여 준다 (화면 4-2). */
+  @Column(name = "champion_headline", length = 1000)
+  private String championHeadline;
+
+  @Column(name = "champion_text", length = 4000)
+  private String championText;
+
+  @Column(name = "champion_image", length = 2048)
+  private String championImage;
+
+  @Column(name = "challenger_headline", length = 1000)
+  private String challengerHeadline;
+
+  @Column(name = "challenger_text", length = 4000)
+  private String challengerText;
+
+  @Column(name = "challenger_image", length = 2048)
+  private String challengerImage;
+
+  @Column(name = "impressions_a")
+  private Integer impressionsA;
+
+  @Column(name = "impressions_b")
+  private Integer impressionsB;
+
+  @Column(name = "clicks_a")
+  private Integer clicksA;
+
+  @Column(name = "clicks_b")
+  private Integer clicksB;
+
+  @Column(name = "started_at")
+  private String startedAt;
+
+  /** 이 지식이 소재를 만드는 데 쓰인 횟수. 기존 행은 null(0 으로 본다). */
+  @Column(name = "used_count")
+  private Integer usedCount;
+
+  public String getChampionHeadline() { return championHeadline; }
+  public void setChampionHeadline(String v) { this.championHeadline = v; }
+  public String getChampionText() { return championText; }
+  public void setChampionText(String v) { this.championText = v; }
+  public String getChampionImage() { return championImage; }
+  public void setChampionImage(String v) { this.championImage = v; }
+  public String getChallengerHeadline() { return challengerHeadline; }
+  public void setChallengerHeadline(String v) { this.challengerHeadline = v; }
+  public String getChallengerText() { return challengerText; }
+  public void setChallengerText(String v) { this.challengerText = v; }
+  public String getChallengerImage() { return challengerImage; }
+  public void setChallengerImage(String v) { this.challengerImage = v; }
+  public Integer getImpressionsA() { return impressionsA; }
+  public void setImpressionsA(Integer v) { this.impressionsA = v; }
+  public Integer getImpressionsB() { return impressionsB; }
+  public void setImpressionsB(Integer v) { this.impressionsB = v; }
+  public Integer getClicksA() { return clicksA; }
+  public void setClicksA(Integer v) { this.clicksA = v; }
+  public Integer getClicksB() { return clicksB; }
+  public void setClicksB(Integer v) { this.clicksB = v; }
+  public String getStartedAt() { return startedAt; }
+  public void setStartedAt(String v) { this.startedAt = v; }
+  public Integer getUsedCount() { return usedCount; }
+  public void setUsedCount(Integer v) { this.usedCount = v; }
+
   public String getBrandProfileId() { return brandProfileId; }
   public void setBrandProfileId(String v) { this.brandProfileId = v; }
   public String getTournamentId() { return tournamentId; }

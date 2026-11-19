@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 // 로그인·고객 확인은 여기로 열지 않는다 — 비밀번호를 무작정 넣어 보는 통로가 되면 안 된다.
-const PUBLIC: AccountAction[] = ["signup", "verify", "reset-request", "reset"];
+const PUBLIC: AccountAction[] = ["signup", "verify", "reset-request", "reset", "invite-info"];
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ action: string }> }) {
   const { action } = await ctx.params;

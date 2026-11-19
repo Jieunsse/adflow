@@ -82,6 +82,7 @@ export type LaunchRequest = {
   decidedBy?: string;
   decidedAt?: string;
   rejectReason?: string;
+  aiConfirmedBy?: string; // AI 생성 표시를 확인한 사람
 };
 
 // ADR-054 — 완전 무인화: manual-n 폐기, auto 단일. 와이어 형태 동결이라 필드는 유지하되 값은 항상 auto
@@ -115,6 +116,24 @@ export type TournamentDelivery = {
   imageDataUrl?: string; // 공통 이미지 (axis≠image 라운드용)
 };
 
+// 실험 상태 (정책서 9.5). 새 화면이 만든 실험에만 있다 — 예전 실험은 undefined.
+export type ExperimentState =
+  | "drafting"
+  | "creative_prep"
+  | "in_review"
+  | "awaiting_approval"
+  | "rejected"
+  | "meta_review"
+  | "meta_rejected"
+  | "running"
+  | "paused"
+  | "decided"
+  | "undecidable"
+  | "cancelled";
+
+// 바꾸는 요소 (정책서 9.2). 1차는 형식·쇼츠 없음.
+export type ChangeElement = "headline" | "primary_text" | "image" | "cta";
+
 export type Tournament = {
   id: string;
   brandProfileId: string;
@@ -146,6 +165,20 @@ export type Tournament = {
   createdAt: string;
   delivery?: TournamentDelivery; // 실 게재 봉투 (ADR-038). 데모는 undefined — 시뮬 경로
   stopReason?: "spend_anomaly" | "monthly_cap"; // 광고비 자동 멈춤 이유 (정책서 12.1). 멈춘 동안 lastError 에 안내 문구
+  // 실험 (기능 1) — 새 실험 만들기 화면이 채운다.
+  hypothesisText?: string; // 가설 한 줄
+  changeElement?: ChangeElement; // 바꾸는 요소 하나
+  planMonth?: string; // 월간 계획의 달 YYYY-MM
+  bundleIndex?: number; // 그 계획 안 묶음 번호
+  experimentDays?: number; // 실험 기간(일)
+  experimentState?: ExperimentState;
+  periodExtended?: boolean; // 판정 불가 뒤 기간·예산을 한 번 늘렸는지
+  // 소재 (기능 2) — 도전 소재를 만든 AI, 사람이 고쳤는지, 검수 기록
+  creativeAi?: string;
+  creativeHumanEdited?: boolean;
+  creativeRequestedBy?: string;
+  creativeReviewedBy?: string;
+  creativeReviewedAt?: string;
   lastError?: string; // ADR-053 — cron 라운드 게재 실패의 한국어 메시지. 있으면 자동 진행 중단 + 상세 배너
 };
 

@@ -52,6 +52,8 @@ public class TournamentEditService {
   public Tournament setChallenger(String id, Variant challenger) {
     Tournament t = load(id);
     t.setPendingChallenger(entity(challenger));
+    t.clearReview();
+    t.setCreativeHumanEdited(true);
     return repository.save(t);
   }
 

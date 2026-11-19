@@ -29,7 +29,7 @@ import org.springframework.web.server.ResponseStatusException;
 /**
  * 고객사 영업·계약·청구 기록 (기능 14, 정책서 27절). 영업 기록은 직원 모두, 청구는 팀장만 본다.
  *
- * <p>shortcut: 연락처·메모 1년 뒤 삭제, 진단 데이터 30일 뒤 삭제는 아직 하지 않는다. 정리 작업을 만들 때 넣는다.
+ * <p>연락처·메모 1년 보관 정리는 ClientRetention, 진단 데이터 30일 삭제는 history/DiagnosisCleanup 이 한다.
  */
 @RestController
 @RequestMapping("/clients")

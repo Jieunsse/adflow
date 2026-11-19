@@ -1,7 +1,6 @@
 "use client";
 
-// 고객사 상세 (기능명세 14-2). 개요·상담 메모·계약·청구(팀장만) 탭.
-// shortcut: 진단 탭(지난 광고 가져오기·진단서 파일)은 기능 9 를 만들 때 붙인다.
+// 고객사 상세 (기능명세 14-2). 개요·상담 메모·진단·계약·청구(팀장만) 탭.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -25,8 +24,9 @@ import {
   type ClientView,
   type Settlement,
 } from "@entities/client/model";
+import { DiagnosisTab } from "./DiagnosisTab";
 
-type Tab = "overview" | "memos" | "contract" | "bills";
+type Tab = "overview" | "memos" | "diagnosis" | "contract" | "bills";
 
 const INPUT = "rounded-lg border border-[var(--w-line-normal)] p-2.5 text-[14px] font-medium text-[var(--w-fg-strong)] bg-[var(--w-bg-elevated)]";
 
@@ -76,6 +76,7 @@ export default function ClientDetailPage() {
   const tabs: { key: Tab; label: string }[] = [
     { key: "overview", label: "개요" },
     { key: "memos", label: "상담 메모" },
+    { key: "diagnosis", label: "진단" },
     { key: "contract", label: "계약" },
     ...(isLead ? [{ key: "bills" as Tab, label: "청구" }] : []),
   ];
@@ -115,6 +116,7 @@ export default function ClientDetailPage() {
       {tab === "contract" && <ClientForm key={c.id + "c"} c={c} fields="contract" onSave={(next) => run(clientsApi(`/${id}`, "PUT", next), "저장했어요")} />}
       {tab === "contract" && c.brandProfileId && <ClientLogins brandProfileId={c.brandProfileId} isLead={isLead} />}
       {tab === "memos" && <Memos id={id} />}
+      {tab === "diagnosis" && <DiagnosisTab clientId={id} />}
       {tab === "bills" && isLead && <Bills id={id} c={c} />}
     </div>
   );

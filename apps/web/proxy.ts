@@ -43,7 +43,7 @@ export default withAuth(
     // 고객은 광고 계정을 연결하지 않으니 아래 설치·계정 연결 가드를 타지 않는다.
     const isClient = token?.role === "고객"
     const portalPath = pathname === "/portal" || pathname.startsWith("/portal/") || pathname.startsWith("/api/portal")
-    const sharedPath = pathname.startsWith("/api/notifications")
+    const sharedPath = pathname.startsWith("/api/notifications") || pathname === "/api/me/login-methods"
     if (isClient) {
       if (portalPath || sharedPath) return NextResponse.next()
       if (pathname.startsWith("/api/")) {
@@ -107,8 +107,9 @@ export default withAuth(
 export const config = {
   matcher: [
     // install/auth/install-api/health, 정적 자원, 폰트, 로그인, 공개 약관 제외 (가드 발동 시 무한 루프 방지)
+    // invite = 고객 초대 링크(로그인 전 화면)
     // signup·verify-email·reset-password·api/client-auth = 고객 가입과 비밀번호 재설정(로그인 전 화면)
     // api/instagram/webhook = Meta 가 세션 없이 부르는 웹훅
-    "/((?!install|api/auth|api/install|api/health|api/client-auth|api/instagram/webhook$|_next/static|_next/image|favicon.ico|icon.svg|opengraph-image|fonts|login|signup|verify-email|reset-password|privacy|terms).*)",
+    "/((?!install|api/auth|api/install|api/health|api/client-auth|api/instagram/webhook$|_next/static|_next/image|favicon.ico|icon.svg|opengraph-image|fonts|login|invite|signup|verify-email|reset-password|privacy|terms).*)",
   ],
 }

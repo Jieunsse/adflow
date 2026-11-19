@@ -168,7 +168,7 @@
   },
   "src/widgets/tournament-setup/index.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 4
+      "count": 3
     }
   }
 }

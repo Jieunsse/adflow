@@ -6,6 +6,8 @@ export type ExchangeInput = {
   email: string;
   // 고객 로그인(이메일·카카오·구글). 서버는 고객으로 등록된 사람만 받고 새 워크스페이스를 만들지 않는다.
   client?: boolean;
+  // 로그인에 쓴 방법(NextAuth provider id). 고객이 설정에서 끊은 방법인지 서버가 확인한다.
+  provider?: string;
   metaConnection?: Record<string, string | undefined>;
 };
 

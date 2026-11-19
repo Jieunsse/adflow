@@ -3,9 +3,10 @@
 // 기존 파생값만 문장으로 엮는다. ADR-031 — 실측 수치만 인용하고, 근거가 없으면 그 카드를 아예 내지 않는다.
 
 import { isFakePerformance } from "./fake-performance";
+import type { AccountDailyPoint } from "./account-trend";
 import { deriveConversionSummary, type ConversionSummary } from "./period-kpis";
 import { contributionMargin, bepRoas } from "./profit";
-import { BUDGET_INCREASE_RATIO } from "./thresholds";
+import { BUDGET_INCREASE_RATIO, HIGH_FREQUENCY, MIN_IMPRESSIONS } from "./thresholds";
 import { campaignRunDays, fmt, fmtKRW } from "@shared/lib/format";
 import type { CampaignSummary } from "@/lib/meta-ads";
 
@@ -34,6 +35,8 @@ export type ActionItem = {
   body: string;
   stats: ActionStat[];
   buttons: ActionButton[];
+  /** 정책서 15.1 순서. 없으면 id 로 정한다(priorityOf). */
+  priority?: number;
 };
 
 export type ActionQueueInput = {
@@ -192,10 +195,58 @@ function coverageItem(campaigns: CampaignSummary[], conversion: ConversionSummar
   };
 }
 
-/** 서버가 준 오늘의 결정 1·2순위 (정책서 15.1). 1순위는 미룰 수 없다. */
+// 정책서 8.2 구매 전환율 = 구매 수 ÷ 랜딩 페이지 조회. 표본이 너무 적을 때는 말하지 않는다.
+const MIN_LANDING_VIEWS = 100;
+const RECENT_DAYS = 7;
+
+function purchaseRate(days: AccountDailyPoint[]): { rate: number; views: number } | null {
+  const views = days.reduce((a, d) => a + d.landingPageView, 0);
+  if (views <= 0) return null;
+  return { rate: days.reduce((a, d) => a + d.purchaseCount, 0) / views, views };
+}
+
+// ③ 랜딩 방문은 많은데 구매 전환율이 지난 30일 평균의 절반 미만 (정책서 15.1, 3순위). 계정 전체 기준이다.
+export function deriveConversionDropItem(daily: AccountDailyPoint[]): ActionItem | null {
+  const sorted = [...daily].sort((a, b) => a.date.localeCompare(b.date)).slice(-30);
+  const recent = purchaseRate(sorted.slice(-RECENT_DAYS));
+  const baseline = purchaseRate(sorted);
+  if (!recent || !baseline || recent.views < MIN_LANDING_VIEWS || baseline.rate <= 0) return null;
+  if (recent.rate >= baseline.rate / 2) return null;
+  const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+  return {
+    id: "conv-rate-drop",
+    priority: 3,
+    accent: "negative",
+    title: "구매 전환율이 평소의 절반이에요",
+    body:
+      `최근 7일 구매 전환율은 ${pct(recent.rate)}예요. 지난 30일 평균 ${pct(baseline.rate)}의 절반도 안 돼요. ` +
+      `광고는 사람들을 데려오는데 구매로 이어지지 않아요. 상세페이지를 확인해 보세요.`,
+    stats: [{ label: "구매 전환율", value: `${pct(baseline.rate)} → ${pct(recent.rate)}`, strong: true }],
+    buttons: [{ label: "상세 분석 보기", variant: "secondary", target: { kind: "campaigns" } }],
+  };
+}
+
+// ④ 소재가 지친 캠페인 — 빈도가 높아 같은 사람에게 같은 광고가 반복되는 경우 (정책서 8.2 빈도 경고). 쓴 금액이 큰 순.
+export function deriveFatigueItems(campaigns: CampaignSummary[]): ActionItem[] {
+  return campaigns
+    .filter((c) => c.status === "live" && c.impressions >= MIN_IMPRESSIONS && (c.frequency ?? 0) > HIGH_FREQUENCY)
+    .sort((a, b) => b.spend - a.spend)
+    .map((c) => ({
+      id: `fatigue-${c.id}`,
+      priority: 4,
+      accent: "primary" as const,
+      title: `${quoted(c.headline)} 소재가 지쳤어요`,
+      body: `한 사람이 평균 ${(c.frequency ?? 0).toFixed(1)}번 같은 광고를 봤어요. 새 소재를 시험해 볼까요?`,
+      stats: [{ label: "빈도", value: `${(c.frequency ?? 0).toFixed(1)}회`, strong: true }],
+      buttons: [{ label: "실험 만들기", variant: "primary" as const, target: { kind: "link" as const, href: "/ab-tests/new" } }],
+    }));
+}
+
+/** 서버가 준 오늘의 결정 (정책서 15.1). 1순위는 미룰 수 없다. */
 export type ServerDecision = {
   key: string;
   priority: number;
+  brandProfileId?: string;
   brandName: string;
   title: string;
   body: string;
@@ -206,6 +257,7 @@ export type ServerDecision = {
 export function fromServerDecisions(decisions: ServerDecision[]): ActionItem[] {
   return decisions.map((d) => ({
     id: `srv-${d.key}`,
+    priority: d.priority,
     accent: d.priority === 1 ? "negative" : "primary",
     title: `${d.brandName} · ${d.title}`,
     body: d.body,
@@ -217,9 +269,20 @@ export function fromServerDecisions(decisions: ServerDecision[]): ActionItem[] {
   }));
 }
 
-/** 사람이 해야 하는 일(서버)을 먼저 채우고, 성과 규칙 카드(3순위 이하)를 뒤에 붙여 3개까지. */
+function priorityOf(item: ActionItem): number {
+  if (item.priority != null) return item.priority;
+  if (item.id.startsWith("pause-")) return 3;
+  if (item.id.startsWith("conversion-") || item.id.startsWith("boost-") || item.id.startsWith("bep-")) return 5;
+  return 6;
+}
+
+/** 서버 카드와 성과 규칙 카드를 정책서 15.1 순서로 섞어 3개까지. 같은 순서 안에서는 서버 카드가 먼저다. */
 export function mergeDecisions(server: ActionItem[], rules: ActionItem[]): ActionItem[] {
-  return [...server, ...rules].slice(0, MAX_ITEMS);
+  return [...server, ...rules]
+    .map((item, i) => ({ item, i }))
+    .sort((a, b) => priorityOf(a.item) - priorityOf(b.item) || a.i - b.i)
+    .map((x) => x.item)
+    .slice(0, MAX_ITEMS);
 }
 
 export function deriveActionQueue(input: ActionQueueInput): ActionItem[] {

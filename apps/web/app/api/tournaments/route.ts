@@ -9,6 +9,7 @@ import { withRouteHandler, ValidationError } from "@/lib/route-handler";
 import { callBackend } from "@shared/lib/backend/call";
 import { getRealTournamentRunner, tournamentStore, ownerKeyFrom } from "@entities/ab-test/tournament/real";
 import { MIN_ROUND_DAYS, type TournamentDelivery, type TourEnvelope } from "@entities/ab-test/tournament/engine";
+import type { ChangeElement } from "@entities/ab-test/tournament/engine";
 import type { ServerTournamentSetup } from "@entities/ab-test/tournament/server-runner";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +71,8 @@ interface CreateBody {
   genders?: number[];
   imageDataUrl?: string;
   prohibitedWords?: string[];
+  // 새 실험 만들기 화면(기능 1) — 있으면 가설·요소·계획 묶음을 서버가 검사하고 "소재 준비 중"으로 저장한다.
+  experiment?: { hypothesis: string; element: ChangeElement; days: number; bundleIndex?: number };
 }
 
 export async function POST(req: NextRequest) {
@@ -78,7 +81,8 @@ export async function POST(req: NextRequest) {
   return withRouteHandler(true, "", async () => {
     const b = (await req.json()) as Partial<CreateBody>;
     if (!b.productName?.trim()) throw new ValidationError("제품명을 입력해주세요.");
-    if (!b.linkUrl?.trim()) throw new ValidationError("랜딩 URL 을 입력해주세요.");
+    // 새 실험은 도착 주소를 소재 단계에서 확인한다 — 게재 요청 때 https 인지 서버가 다시 검사한다.
+    if (!b.experiment && !b.linkUrl?.trim()) throw new ValidationError("랜딩 URL 을 입력해주세요.");
     if (!b.countries?.length) throw new ValidationError("타겟 지역(국가)을 최소 한 곳 선택해주세요.");
     if (!b.dailyBudget || b.dailyBudget <= 0) throw new ValidationError("일 예산을 입력해주세요.");
     if (!b.brandProfileId) throw new ValidationError("브랜드를 먼저 골라 주세요.");
@@ -97,19 +101,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // 계획에 없는 상품·목표, 빈 가설, 요소 둘 이상은 서버가 막는다 (정책서 9.3·11.4).
+    let planned: { month?: string | null; bundleIndex?: number | null } = {};
+    if (b.experiment) {
+      const check = await callBackend(req, "/experiments/check", {
+        method: "POST",
+        contentType: "application/json",
+        body: JSON.stringify({
+          brandProfileId: b.brandProfileId,
+          objective: b.objective,
+          productName: b.productName,
+          bundleIndex: b.experiment.bundleIndex ?? null,
+          hypothesis: b.experiment.hypothesis,
+          element: b.experiment.element,
+        }),
+      });
+      if (!check.ok) return NextResponse.json({ error: check.message }, { status: check.status });
+      const data = (await check.res.json().catch(() => ({}))) as { error?: string; month?: string; bundleIndex?: number };
+      if (!check.res.ok) {
+        return NextResponse.json({ error: data.error ?? "실험을 저장하지 못했어요." }, { status: check.res.status });
+      }
+      planned = { month: data.month, bundleIndex: data.bundleIndex };
+    }
+
     const delivery: TournamentDelivery = {
       accessToken: s.accessToken,
       adAccountId: conn.adAccountId,
       pageId: conn.pageId,
       ownerEmail: s.ownerKey,
       goalId: b.goalId,
-      linkUrl: b.linkUrl,
+      linkUrl: b.linkUrl ?? "",
       ctaType: b.ctaType || "LEARN_MORE",
       countries: b.countries,
       ageMin: b.ageMin ?? 18,
       ageMax: b.ageMax ?? 65,
       genders: b.genders,
-      roundDays: MIN_ROUND_DAYS,
+      roundDays: Math.max(MIN_ROUND_DAYS, b.experiment?.days ?? MIN_ROUND_DAYS),
       imageDataUrl: b.imageDataUrl,
     };
 
@@ -128,6 +155,16 @@ export async function POST(req: NextRequest) {
       startingChampion: b.startingChampion,
       championSourceName: b.championSourceName,
       prohibitedWords: b.prohibitedWords,
+      experiment: b.experiment
+        ? {
+            hypothesisText: b.experiment.hypothesis.trim(),
+            changeElement: b.experiment.element,
+            planMonth: planned.month ?? undefined,
+            bundleIndex: planned.bundleIndex ?? undefined,
+            experimentDays: Math.max(MIN_ROUND_DAYS, b.experiment.days),
+            experimentState: "creative_prep",
+          }
+        : undefined,
       delivery,
     };
 

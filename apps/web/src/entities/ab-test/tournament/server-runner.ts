@@ -73,6 +73,11 @@ export type ServerTournamentSetup = {
   startingChampion?: TourVariant;
   championSourceName?: string;
   prohibitedWords?: string[]; // ADR-054 — 브랜드 금칙어. 챌린저 생성 프롬프트에 구조 주입
+  // 실험 (기능 1) — 새 화면이 만든 실험이면 가설·요소·계획 묶음·소재 준비 중 상태가 같이 온다.
+  experiment?: Pick<
+    Tournament,
+    "hypothesisText" | "changeElement" | "planMonth" | "bundleIndex" | "experimentDays" | "experimentState"
+  >;
   delivery: TournamentDelivery; // 실 게재 봉투 — cron 이 세션 없이 게재·폴링하는 데 필수
 };
 
@@ -124,6 +129,7 @@ export function createServerRunner(deps: {
       status: "running",
       createdAt: new Date(now()).toISOString(),
       delivery: setup.delivery,
+      ...setup.experiment,
     };
     if (fromExisting) {
       draft.champion = setup.startingChampion!;

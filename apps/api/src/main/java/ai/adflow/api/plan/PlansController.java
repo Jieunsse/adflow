@@ -43,6 +43,7 @@ public class PlansController {
   private final MemberRepository members;
   private final Workspaces workspaces;
   private final Notifications notifications;
+  private final PlanSummaries summaries;
   private final ObjectMapper json;
   private final Clock clock;
 
@@ -52,6 +53,7 @@ public class PlansController {
       MemberRepository members,
       Workspaces workspaces,
       Notifications notifications,
+      PlanSummaries summaries,
       ObjectMapper json,
       Clock clock) {
     this.repository = repository;
@@ -59,6 +61,7 @@ public class PlansController {
     this.members = members;
     this.workspaces = workspaces;
     this.notifications = notifications;
+    this.summaries = summaries;
     this.json = json;
     this.clock = clock;
   }
@@ -80,6 +83,16 @@ public class PlansController {
   public MonthlyPlan get(
       @AuthenticationPrincipal Jwt jwt, @PathVariable String brandProfileId, @PathVariable String month) {
     return load(workspaces.current(jwt.getSubject()), brandProfileId, month);
+  }
+
+  /** 12-2 지난달 요약과 묶음 초안. 계획이 아직 없어도 부를 수 있다. */
+  @GetMapping("/{brandProfileId}/{month}/summary")
+  public PlanSummaries.Summary summary(
+      @AuthenticationPrincipal Jwt jwt, @PathVariable String brandProfileId, @PathVariable String month) {
+    Member me = workspaces.current(jwt.getSubject());
+    checkMonth(month);
+    requireBrand(me, brandProfileId);
+    return summaries.forPlanMonth(me.getWorkspaceId(), brandProfileId, YearMonth.parse(month));
   }
 
   /** 임시 저장. 계획이 아직 없으면 만든다. 요청한 뒤에는 고칠 수 없다. */
@@ -154,7 +167,8 @@ public class PlansController {
         "plan-requested",
         month + " 광고 계획을 확인해 주세요. 승인하시면 담당자가 그 안에서 광고를 올려요.",
         "/portal/plans/" + month,
-        "plan-requested:" + p.getId() + ":" + p.getRequestedAt());
+        "plan-requested:" + p.getId() + ":" + p.getRequestedAt(),
+        brandProfileId);
     return p;
   }
 

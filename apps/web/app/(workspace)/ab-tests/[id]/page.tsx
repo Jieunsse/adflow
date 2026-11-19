@@ -12,7 +12,6 @@ import Icon from "@shared/ui/Icon";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Chip } from "@shared/ui/Chip";
-import { Callout } from "@shared/ui/Callout";
 import { IgPostPreview } from "@shared/ui/IgPostPreview";
 import { useToast } from "@shared/ui/Toast";
 import {
@@ -38,6 +37,9 @@ import {
 } from "@entities/ab-test/tournament/ui/ledger-view";
 import Link from "next/link";
 import { tournamentClient } from "@entities/ab-test/tournament/client";
+import { creativeKeys, fetchApprovals, fetchLaunchCheck } from "@entities/ab-test/tournament/creative-api";
+import { ApprovalDetail, FailureNotice } from "@widgets/creative-review/ApprovalDetail";
+import { useQuery } from "@tanstack/react-query";
 import { buildRoundReport, type AdReport, type RoundReport } from "@entities/ab-test/tournament/report";
 import {
   tourMetricSpec,
@@ -47,6 +49,7 @@ import {
   type TourMetricSpec,
 } from "@entities/ab-test/tournament/objective-metric";
 import PresenterTournamentBar from "@widgets/presenter-fast-forward/tournament";
+import { DecisionResultBand, ExperimentInfo, StopBand, UnjudgeableBand } from "@widgets/experiment-bands";
 
 // ADR-054 — 비트는 엔진 deriveBeat 단일 소스 (완전 무인 / 예산 소진만 사람).
 
@@ -213,30 +216,18 @@ export default function AbTournamentDetailPage() {
       </div>
 
       {/* ADR-053 — 게재 실패로 자동 진행이 멈춘 토너먼트. cron 이 한국어 사유를 lastError 에 저장한다. */}
-      {t.lastError && (
-        <Callout
-          tone="negative"
-          icon="warn"
-          title={launchFailed ? "Meta에 올리지 못했어요" : t.stopReason ? "광고비 때문에 자동으로 멈췄어요" : "자동 진행이 멈췄어요"}
-          actions={
-            <Button
-              variant="secondary"
-              type="button"
-              disabled={busy}
-              onClick={() =>
-                launchFailed
-                  // 승인 뒤 전송 실패는 승인 없이 다시 시도한다 (정책서 11.2).
-                  ? act(client.approveLaunch(t.id), "Meta에 다시 올렸어요")
-                  : act(client.resume(t.id), t.stopReason ? "실험을 다시 시작했어요" : "자동 진행을 재개했어요 — 다음 라운드 게재를 다시 시도해요")
-              }
-            >
-              {busy ? <><Icon name="spinner" size={14} spin /> 재시도 중…</> : "다시 시도"}
-            </Button>
-          }
-        >
-          <span className="font-medium text-[13px] leading-[1.5] text-[var(--w-status-negative)]">{t.lastError}</span>
-        </Callout>
-      )}
+      <StopBand
+        t={t}
+        busy={busy}
+        launchFailed={launchFailed}
+        onRetry={() =>
+          launchFailed
+            // 승인 뒤 전송 실패는 승인 없이 다시 시도한다 (정책서 11.2).
+            ? act(client.approveLaunch(t.id), "Meta에 다시 올렸어요")
+            : act(client.resume(t.id), t.stopReason ? "실험을 다시 시작했어요" : "자동 진행을 재개했어요 — 다음 라운드 게재를 다시 시도해요")
+        }
+      />
+      <ExperimentInfo t={t} />
 
       {/* 현황 스트립 */}
       {t.rounds.length > 0 && (
@@ -271,9 +262,11 @@ export default function AbTournamentDetailPage() {
           isReal={isReal}
           busy={busy}
           canApprove={session?.role === "팀장" || session?.role === "팀원·게재"}
-          onRequest={() => act(client.requestLaunch(t.id), "게재를 요청했어요. 승인하면 Meta에 올라가요")}
+          onRequest={(aiConfirmed) => act(client.requestLaunch(t.id, aiConfirmed), "게재를 요청했어요. 승인하면 Meta에 올라가요")}
           onApprove={() => act(client.approveLaunch(t.id), "승인했어요. Meta 검토가 끝나면 광고가 나가요")}
           onReject={(reason) => act(client.rejectLaunch(t.id, reason), "반려했어요")}
+          onExtend={() => act(client.extendPeriod(t.id), "기간을 3일 늘렸어요. 다시 데이터를 모아요")}
+          onRaise={() => act(client.raiseBudget(t.id), "하루 예산과 기간을 늘렸어요. 다시 데이터를 모아요")}
         />
       )}
 
@@ -764,11 +757,10 @@ function SettledResult({ round, dailyBudget, spec, prohibited, isReal }: { round
   return (
     <div className="flex flex-col gap-3">
       {round.hypothesis && <HypothesisBanner h={round.hypothesis} />}
-      <AutoBanner
-        title={`라운드 ${round.index} 결산 — ${winnerIsB ? "챌린저(B) 우세" : "챔피언(A) 방어"}`}
-        desc={`${round.hypothesis ? leverLabel(round.hypothesis.lever) : AXIS_LABEL[round.axis]} 비교 · ${sig} · ${promo}`}
-      />
-      <VerdictStrip report={report} winnerIsB={winnerIsB} />
+      <DecisionResultBand round={round} />
+      <div className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
+        {round.hypothesis ? leverLabel(round.hypothesis.lever) : AXIS_LABEL[round.axis]} 비교 · {sig} · {promo}
+      </div>
       <div className="grid grid-cols-2 gap-4">
         <AdMetricCard label="A" tag="챔피언" variant={round.champion} ad={report.ads[0]} spec={spec} hasData accent={!winnerIsB} mark={winnerIsB ? undefined : "방어"} axis={round.axis} real={isReal} delta={primaryDelta(spec, pa, pb)} />
         <AdMetricCard label="B" tag="챌린저" variant={round.challenger} ad={report.ads[1]} spec={spec} hasData accent={winnerIsB} mark={winnerIsB ? "승격" : undefined} axis={round.axis} prohibited={prohibited} real={isReal} delta={primaryDelta(spec, pb, pa)} />
@@ -786,7 +778,7 @@ function waitingText(remainDays: number, shortfall?: number): string {
   return "Meta 결과를 기다리는 중 · 곧 판정해요";
 }
 
-function AutoBetweenPanel({ t, lastSettled, dailyBudget, spec, isReal, busy, canApprove, onRequest, onApprove, onReject }: {
+function AutoBetweenPanel({ t, lastSettled, dailyBudget, spec, isReal, busy, canApprove, onRequest, onApprove, onReject, onExtend, onRaise }: {
   t: Tournament;
   lastSettled: TourRound | null;
   dailyBudget: number;
@@ -794,17 +786,16 @@ function AutoBetweenPanel({ t, lastSettled, dailyBudget, spec, isReal, busy, can
   isReal: boolean;
   busy: boolean;
   canApprove: boolean;
-  onRequest: () => void;
+  onRequest: (aiConfirmed: boolean) => void;
   onApprove: () => void;
   onReject: (reason: string) => void;
+  onExtend: () => void;
+  onRaise: () => void;
 }) {
   const last = t.rounds.at(-1);
   if (isReal && last?.status === "unjudgeable") {
     return (
-      <DecisionBanner
-        title={`판정하지 못했어요 · 노출이 ${(last.impressionShortfall ?? 0).toLocaleString()}회 모자라요`}
-        desc="실험 기간이 끝났는데 소재마다 노출 1,000회를 채우지 못했어요. 기간을 늘리거나 하루 예산을 늘리면 다시 판정할 수 있어요. 팀장과 어느 쪽으로 할지 정해 주세요."
-      />
+      <UnjudgeableBand t={t} round={last} busy={busy} canDecide={canApprove} onExtend={onExtend} onRaise={onRaise} />
     );
   }
   if (isReal) {
@@ -820,6 +811,11 @@ function AutoBetweenPanel({ t, lastSettled, dailyBudget, spec, isReal, busy, can
             onApprove={onApprove}
             onReject={onReject}
           />
+        ) : t.experimentState === "creative_prep" || t.experimentState === "in_review" ? (
+          <div className="flex flex-col gap-3">
+            <DecisionBanner title="도전 소재를 만들어 주세요" desc="기준 소재와 나란히 보면서 바꾸는 요소만 고쳐요. 만든 뒤 검수를 거치면 게재를 요청할 수 있어요." />
+            <div className="flex justify-end"><CreativeLink id={t.id} label="소재 만들기" primary /></div>
+          </div>
         ) : (
           <AutoBanner title="다음 실험 초안을 만들고 있어요" desc="판정 결과를 바탕으로 다음 도전 소재를 준비해요. 준비되면 여기서 확인하고 게재할 수 있어요." />
         )}
@@ -839,93 +835,94 @@ function AutoBetweenPanel({ t, lastSettled, dailyBudget, spec, isReal, busy, can
   );
 }
 
+function CreativeLink({ id, label, primary }: { id: string; label: string; primary?: boolean }) {
+  return (
+    <Link
+      href={`/ab-tests/${id}/creative`}
+      className={
+        primary
+          ? "inline-flex items-center h-10 px-4 rounded-lg text-[14px] font-semibold bg-[var(--w-primary-normal)] text-white no-underline"
+          : "inline-flex items-center h-10 px-4 rounded-lg text-[14px] font-semibold border border-[var(--w-line-normal)] text-[var(--w-fg-strong)] no-underline"
+      }
+    >
+      {label}
+    </Link>
+  );
+}
+
 // 다음 실험 게재 요청과 승인 (기능 7). 요청과 승인은 따로 누르는 두 단계다 (정책서 11.2).
-// 승인 버튼은 화면 힌트일 뿐이고, 담당 직원 여부까지 서버가 다시 검사한다.
+// 승인 상세는 승인 화면(/approvals)과 같은 부품이다. 버튼은 화면 힌트일 뿐이고 역할·담당 검사는 서버가 다시 한다.
 function LaunchRequestPanel({ t, busy, canApprove, onRequest, onApprove, onReject }: {
   t: Tournament;
   busy: boolean;
   canApprove: boolean;
-  onRequest: () => void;
+  onRequest: (aiConfirmed: boolean) => void;
   onApprove: () => void;
   onReject: (reason: string) => void;
 }) {
-  const [rejecting, setRejecting] = useState(false);
-  const [reason, setReason] = useState("");
   const r = t.launchRequest;
-  const days = t.delivery?.roundDays ?? MIN_ROUND_DAYS;
-  const total = t.dailyBudget * days;
-  const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
+  const pending = r?.status === "pending";
+  const approvals = useQuery({
+    queryKey: creativeKeys.approvals("all"),
+    queryFn: () => fetchApprovals("all"),
+    enabled: pending && canApprove,
+  });
+  const entry = approvals.data?.toApprove.find((e) => e.tournament.id === t.id);
 
   if (r?.status === "launching" || r?.status === "failed") {
     // failed 는 위쪽 오류 안내의 "다시 시도"가 맡는다.
     return r.status === "launching" ? <AutoBanner title="Meta에 올리는 중이에요" desc="광고를 꺼진 상태로 만든 뒤, 모두 만들어지면 켜요." /> : null;
   }
 
-  if (r?.status !== "pending") {
-    return (
-      <div className="flex flex-col gap-3">
-        {r?.status === "rejected" ? (
-          <DecisionBanner
-            title="반려됐어요"
-            desc={`${r.rejectReason ?? ""} — 도전 소재를 고친 뒤 다시 요청해 주세요.`}
-          />
-        ) : (
-          <DecisionBanner
-            title="다음 실험 준비됐어요"
-            desc="위에서 기준 소재와 도전 소재를 확인하고 게재를 요청해 주세요. 승인하면 Meta 에 광고가 올라가요."
-          />
-        )}
-        <div className="flex justify-end">
-          <Button variant="primary" type="button" disabled={busy} onClick={onRequest}>
-            {r?.status === "rejected" ? "다시 요청하기" : "게재 요청하기"}
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  if (!pending) return <RequestBar t={t} busy={busy} onRequest={onRequest} />;
 
   return (
     <div className="flex flex-col gap-3">
       <DecisionBanner
         title="승인 대기"
-        desc={`${r.requestedBy ?? "팀원"}님이 게재를 요청했어요. 두 소재와 예상 비용을 확인하고 승인해 주세요.`}
+        desc={`${r?.requestedBy ?? "팀원"}님이 게재를 요청했어요. 두 소재와 예상 비용을 확인하고 승인해 주세요.`}
       />
-      <div className="flex items-center justify-between gap-3 py-3 px-4 rounded-xl border border-[var(--w-line-normal)]">
-        <span className="font-medium text-[13px] text-[var(--w-fg-neutral)]">
-          예상 총비용 · 하루 {won(t.dailyBudget)} × {days}일
-        </span>
-        <span className="font-bold text-[16px] text-[var(--w-fg-strong)]">{won(total)}</span>
-      </div>
-      {!canApprove ? (
-        <span className="self-end font-medium text-[13px] text-[var(--w-fg-neutral)]">이 브랜드의 담당 직원과 팀장이 승인해요.</span>
-      ) : rejecting ? (
-        <div className="flex flex-col gap-2">
-          <label htmlFor="reject-reason" className="font-semibold text-[13px] text-[var(--w-fg-strong)]">반려 이유 (10자 이상)</label>
-          <textarea
-            id="reject-reason"
-            value={reason}
-            onChange={(e) => setReason(e.target.value)}
-            rows={3}
-            className="w-full rounded-lg border border-[var(--w-line-normal)] p-3 text-[13px] text-[var(--w-fg-strong)] bg-[var(--w-bg-elevated)]"
-          />
-          <div className="flex justify-end gap-2">
-            <Button variant="secondary" type="button" onClick={() => setRejecting(false)}>취소</Button>
-            <Button
-              variant="primary"
-              type="button"
-              disabled={busy || reason.trim().length < 10}
-              onClick={() => onReject(reason.trim())}
-            >
-              반려하기
-            </Button>
-          </div>
-        </div>
+      {entry ? (
+        <ApprovalDetail entry={entry} busy={busy} onApprove={onApprove} onReject={onReject} />
       ) : (
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" type="button" disabled={busy} onClick={() => setRejecting(true)}>반려하기</Button>
-          <Button variant="primary" type="button" disabled={busy} onClick={onApprove}>승인하고 게재하기</Button>
-        </div>
+        <span className="self-end font-medium text-[13px] text-[var(--w-fg-neutral)]">
+          {canApprove ? "승인 내용을 불러오는 중이에요." : "이 브랜드의 담당 직원과 팀장이 승인해요."}
+        </span>
       )}
+      <div className="flex justify-end"><CreativeLink id={t.id} label="소재 보기" /></div>
+    </div>
+  );
+}
+
+// 게재 요청 전 검사 12가지 중 처음 걸린 하나를 안내와 바로가기로 보여 준다 (정책서 11.1).
+function RequestBar({ t, busy, onRequest }: { t: Tournament; busy: boolean; onRequest: (aiConfirmed: boolean) => void }) {
+  const r = t.launchRequest;
+  const [aiConfirmed, setAiConfirmed] = useState(false);
+  const check = useQuery({
+    queryKey: creativeKeys.launchCheck(t.id, aiConfirmed),
+    queryFn: () => fetchLaunchCheck(t.id, aiConfirmed),
+  });
+  const failure = check.data?.failure ?? null;
+  return (
+    <div className="flex flex-col gap-3">
+      {r?.status === "rejected" ? (
+        <DecisionBanner title="반려됐어요" desc={`${r.rejectReason ?? ""} — 도전 소재를 고친 뒤 다시 요청해 주세요.`} />
+      ) : (
+        <DecisionBanner title="다음 실험 준비됐어요" desc="기준 소재와 도전 소재를 확인하고 게재를 요청해 주세요. 승인하면 Meta 에 광고가 올라가요." />
+      )}
+      {failure && <FailureNotice failure={failure} />}
+      {t.creativeAi && (
+        <label className="inline-flex items-center gap-2 font-medium text-[13px] text-[var(--w-fg-strong)] cursor-pointer">
+          <input type="checkbox" checked={aiConfirmed} onChange={(e) => setAiConfirmed(e.target.checked)} />
+          AI로 만든 소재예요. 표시 여부를 확인했어요.
+        </label>
+      )}
+      <div className="flex justify-end gap-2">
+        <CreativeLink id={t.id} label="소재 보기" />
+        <Button variant="primary" type="button" disabled={busy || !!failure || check.isLoading} onClick={() => onRequest(aiConfirmed)}>
+          {r?.status === "rejected" ? "다시 요청하기" : "게재 요청하기"}
+        </Button>
+      </div>
     </div>
   );
 }

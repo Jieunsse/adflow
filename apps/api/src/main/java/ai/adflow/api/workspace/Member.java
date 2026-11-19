@@ -38,6 +38,10 @@ public class Member {
   @Column(name = "removed_at")
   private Instant removedAt;
 
+  /** 마지막으로 고른 브랜드(브랜드 프로필 id, 또는 "all" = 내 담당 브랜드 전체). 사람마다 기억한다 (기능명세 1.2). */
+  @Column(name = "active_brand_id")
+  private String activeBrandId;
+
   protected Member() {}
 
   public Member(String email, String workspaceId, Role role, Instant joinedAt) {
@@ -58,4 +62,6 @@ public class Member {
   public void setBrandProfileId(String v) { this.brandProfileId = v; }
   public Instant getRemovedAt() { return removedAt; }
   public void setRemovedAt(Instant v) { this.removedAt = v; }
+  public String getActiveBrandId() { return activeBrandId; }
+  public void setActiveBrandId(String v) { this.activeBrandId = v; }
 }

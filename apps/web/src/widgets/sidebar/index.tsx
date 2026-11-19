@@ -10,6 +10,7 @@ import { useTheme, type ThemeChoice } from "@shared/lib/useTheme";
 import { usePresenterConsole } from "@shared/lib/usePresenterConsole";
 import NotificationBell from "@shared/ui/NotificationBell";
 import TimeLogButton from "./TimeLogButton";
+import BrandSwitcher from "./BrandSwitcher";
 import LogoutButton from "@shared/ui/LogoutButton";
 import { campaignKeys, fetchCampaigns } from "@entities/campaign/api";
 import { fetchWorkspaceTarget, workspaceKeys } from "@entities/workspace/api";
@@ -26,95 +27,44 @@ interface NavItem {
   children?: NavItem[];
 }
 
+// 메뉴 이름과 순서는 기능명세 1.1 을 따른다. 인스타그램·페이스북·크리에이터·포트폴리오 대시보드는 메뉴에서만
+// 숨긴다(정책서 22절). 캠페인·소재 라이브러리·청구는 "더 보기" 아래에 둔다.
 const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: "메인",
     items: [
-      { href: "/dashboard", label: "대시보드", icon: "grid" },
-      { href: "/analysis", label: "상세 분석", icon: "chart" },
-      { href: "/goals", label: "목표", icon: "target" },
-      { href: "/create", label: "광고 만들기", icon: "sparkles", chip: "AI" },
-    ],
-  },
-  {
-    label: "운영",
-    items: [
-      {
-        href: "/campaigns",
-        label: "캠페인 관리",
-        icon: "message",
-        children: [
-          { href: "/campaigns", label: "캠페인", icon: "message", count: 12, countVariant: "primary" },
-          { href: "/ab-tests", label: "A/B 테스트", icon: "chart" },
-          { href: "/approvals", label: "승인 대기", icon: "clock", countVariant: "warn" },
-          { href: "/library", label: "소재 라이브러리", icon: "folder" },
-        ],
-      },
+      { href: "/dashboard", label: "오늘 할 일", icon: "grid" },
+      { href: "/ab-tests", label: "광고 실험", icon: "chart" },
+      { href: "/approvals", label: "광고 승인 대기", icon: "clock", countVariant: "warn" },
       { href: "/learnings", label: "광고 노하우", icon: "doc" },
       { href: "/reports", label: "성과 리포트", icon: "trend-up" },
       { href: "/plans", label: "이번 달 광고 계획", icon: "calendar" },
+      { href: "/goals", label: "성과 목표", icon: "target" },
+      { href: "/brand-profile", label: "브랜드 정보", icon: "asterisk" },
       { href: "/clients", label: "고객사 관리", icon: "users" },
     ],
   },
   {
-    label: "인플루언서",
-    items: [
-      {
-        href: "/creators",
-        label: "크리에이터",
-        icon: "user",
-        children: [
-          { href: "/creators", label: "크리에이터", icon: "user" },
-          { href: "/creators/campaigns", label: "협업 캠페인", icon: "megaphone" },
-          { href: "/instagram/partnerships", label: "파트너십 콘텐츠", icon: "hash" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "채널 관리",
-    items: [
-      {
-        href: "/instagram",
-        label: "Instagram",
-        icon: "instagram",
-        children: [
-          { href: "/instagram", label: "인사이트", icon: "chart" },
-          { href: "/instagram/posts", label: "콘텐츠", icon: "image", matchPaths: ["/instagram/stories", "/instagram/reels"] },
-          { href: "/instagram/messages", label: "DM", icon: "send" },
-        ],
-      },
-      {
-        href: "/facebook",
-        label: "Facebook",
-        icon: "facebook",
-        children: [
-          { href: "/facebook", label: "인사이트", icon: "chart" },
-          { href: "/facebook/posts", label: "게시물", icon: "image" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "브랜드 & 정책",
-    items: [
-      { href: "/brand-profile", label: "브랜드 프로필", icon: "asterisk" },
-    ],
-  },
-  {
-    label: "워크스페이스",
+    label: "설정",
     items: [
       {
         href: "/settings",
-        label: "워크스페이스",
+        label: "설정",
         icon: "settings",
         children: [
-          { href: "/members", label: "구성원 · 권한", icon: "users" },
-          { href: "/billing", label: "청구 및 결제", icon: "wallet" },
-          { href: "/connect", label: "연결", icon: "link" },
+          { href: "/members", label: "구성원", icon: "users" },
+          { href: "/connect", label: "계정 연결", icon: "link" },
           { href: "/settings", label: "설정", icon: "settings" },
         ],
       },
+    ],
+  },
+  {
+    label: "더 보기",
+    items: [
+      { href: "/campaigns", label: "캠페인", icon: "message" },
+      { href: "/library", label: "소재 라이브러리", icon: "folder" },
+      { href: "/billing", label: "청구 및 결제", icon: "wallet" },
     ],
   },
 ];
@@ -245,6 +195,8 @@ export default function Sidebar() {
           </div>
         </div>
       </Link>
+
+      {!!session && <BrandSwitcher />}
 
       <nav className="flex flex-col gap-0.5 flex-1 min-h-0 overflow-y-auto -mx-3.5 px-3.5">
         {NAV_GROUPS.map((group, gi) => (

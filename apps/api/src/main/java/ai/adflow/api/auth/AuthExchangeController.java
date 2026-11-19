@@ -1,9 +1,11 @@
 package ai.adflow.api.auth;
 
+import ai.adflow.api.account.LoginMethods;
 import ai.adflow.api.connection.MetaConnection;
 import ai.adflow.api.connection.MetaConnectionRepository;
 import ai.adflow.api.security.Role;
 import ai.adflow.api.security.TokenIssuer;
+import ai.adflow.api.workspace.Invites;
 import ai.adflow.api.workspace.Workspaces;
 import jakarta.validation.Valid;
 import java.time.Instant;
@@ -32,12 +34,20 @@ public class AuthExchangeController {
   private final MetaConnectionRepository repository;
   private final TokenIssuer tokenIssuer;
   private final Workspaces workspaces;
+  private final Invites invites;
+  private final LoginMethods loginMethods;
 
   public AuthExchangeController(
-      MetaConnectionRepository repository, TokenIssuer tokenIssuer, Workspaces workspaces) {
+      MetaConnectionRepository repository,
+      TokenIssuer tokenIssuer,
+      Workspaces workspaces,
+      Invites invites,
+      LoginMethods loginMethods) {
     this.repository = repository;
     this.tokenIssuer = tokenIssuer;
     this.workspaces = workspaces;
+    this.invites = invites;
+    this.loginMethods = loginMethods;
   }
 
   @PostMapping("/exchange")
@@ -50,9 +60,15 @@ public class AuthExchangeController {
 
     // 고객 로그인은 이미 고객으로 등록된 사람만 받는다. 소속이 없을 때 새 워크스페이스를 만들어 주면 아무 구글 계정이나
     // 팀장으로 들어온다.
-    if (Boolean.TRUE.equals(request.client())
-        && workspaces.find(request.email()).filter(m -> m.getRole() == Role.CLIENT).isEmpty()) {
-      throw new ResponseStatusException(HttpStatus.FORBIDDEN, "고객으로 등록되지 않은 이메일이에요.");
+    if (Boolean.TRUE.equals(request.client())) {
+      // 초대받은 이메일로 처음 로그인하면 이때 고객 구성원이 된다 (기능 11).
+      invites.activate(request.email());
+      if (workspaces.find(request.email()).filter(m -> m.getRole() == Role.CLIENT).isEmpty()) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN, "고객으로 등록되지 않은 이메일이에요.");
+      }
+      if (!loginMethods.recordLogin(request.email(), request.provider())) {
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN, "설정에서 연결을 끊은 로그인 방법이에요. 다른 방법으로 로그인해 주세요.");
+      }
     }
     // 역할은 요청이 아니라 소속에서 정한다. 요청의 역할을 믿으면 누구나 팀장으로 들어온다.
     Role role = workspaces.current(request.email()).getRole();

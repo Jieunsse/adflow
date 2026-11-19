@@ -14,6 +14,7 @@ export interface BrandConnection {
   pixelName?: string;
   igUserId?: string;
   igUsername?: string;
+  managerEmail?: string;
 }
 
 // 서버는 오류 문구를 응답에 싣지 않아서 상태 코드로 안내한다. 웹 라우트가 실은 문구(error)가 있으면 그것을 쓴다.

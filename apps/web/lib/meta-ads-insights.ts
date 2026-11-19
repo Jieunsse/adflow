@@ -49,6 +49,8 @@ export interface CampaignSummary {
   purchaseCount?: number
   purchaseValue?: number
   roas?: number
+  // 정책서 8.2 빈도 — 한 사람이 같은 광고를 본 평균 횟수. 오늘의 결정 "소재가 지쳤어요"가 쓴다.
+  frequency?: number
   issueReason: CampaignIssueReason | null  // /approvals 에서 노출. status='issue' 일 때만 채워지는 경향 (Meta 가 review 단계에서도 줄 수 있음)
   // PRD-ab-testing.md §4.4 — mock 시연 캠페인의 A/B 시드. live API 매핑은 채우지 않음.
   abTestEnabled?: boolean
@@ -163,7 +165,7 @@ interface RawCampaign {
     }
     ads?: { data?: Array<{ id: string }> }
   }> }
-  insights?: { data?: Array<{ impressions?: string; clicks?: string; ctr?: string; spend?: string; actions?: Array<{ action_type?: string; value?: string }>; action_values?: Array<{ action_type?: string; value?: string }>; purchase_roas?: Array<{ action_type?: string; value?: string }> }> }
+  insights?: { data?: Array<{ impressions?: string; clicks?: string; ctr?: string; spend?: string; frequency?: string; actions?: Array<{ action_type?: string; value?: string }>; action_values?: Array<{ action_type?: string; value?: string }>; purchase_roas?: Array<{ action_type?: string; value?: string }> }> }
   issues_info?: RawIssueInfo[]
 }
 
@@ -182,7 +184,7 @@ const CAMPAIGN_FIELDS = (period: InsightsPeriod) => [
   'id', 'name', 'effective_status', 'objective', 'start_time', 'stop_time', 'daily_budget',
   'issues_info',
   'adsets.limit(1){id,daily_budget,bid_strategy,bid_amount,targeting{age_min,age_max,genders,geo_locations,publisher_platforms,facebook_positions,instagram_positions},ads.limit(1){id}}',
-  `insights.date_preset(${presetFor(period)}){impressions,clicks,ctr,spend,actions,action_values,purchase_roas}`,
+  `insights.date_preset(${presetFor(period)}){impressions,clicks,ctr,spend,frequency,actions,action_values,purchase_roas}`,
 ].join(',')
 
 function pickIssueReason(issues: RawIssueInfo[] | undefined): CampaignIssueReason | null {
@@ -281,6 +283,7 @@ function mapRawCampaign(c: RawCampaign): CampaignSummary {
     impressions, clicks, ctr, spend,
     linkClick, landingPageView,
     purchaseCount, purchaseValue, roas,
+    frequency: ins?.frequency != null ? Math.round(parseFloat(ins.frequency) * 100) / 100 : undefined,
     issueReason: pickIssueReason(c.issues_info),
     ageMin: tgt?.age_min,
     ageMax: tgt?.age_max,

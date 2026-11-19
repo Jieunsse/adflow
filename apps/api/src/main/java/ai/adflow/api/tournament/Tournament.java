@@ -102,6 +102,13 @@ public class Tournament extends OwnerScoped {
     @Column(name = "launch_reject_reason", length = 1000)
     private String rejectReason;
 
+    /** AI 로 만든 소재의 "AI 생성 표시" 확인 (정책서 11.1 의 12번). 확인한 사람. */
+    @Column(name = "launch_ai_confirmed_by")
+    private String aiConfirmedBy;
+
+    public String getAiConfirmedBy() { return aiConfirmedBy; }
+    public void setAiConfirmedBy(String v) { this.aiConfirmedBy = v; }
+
     public String getStatus() { return status; }
     public void setStatus(String v) { this.status = v; }
     public String getRequestedBy() { return requestedBy; }
@@ -262,6 +269,52 @@ public class Tournament extends OwnerScoped {
   @Column(name = "stop_reason")
   private String stopReason;
 
+  /* 실험 (기능 1, 정책서 9). 아래 일곱 칸은 새 화면이 만든 실험에만 있다 — 예전 행은 전부 null 이다. */
+
+  /** 가설 한 줄 (10~120자). */
+  @Column(name = "hypothesis_text", length = 400)
+  private String hypothesisText;
+
+  /** 바꾸는 요소 하나: headline · primary_text(첫 문장) · image · cta. */
+  @Column(name = "change_element")
+  private String changeElement;
+
+  /** 이 실험이 속한 월간 계획의 달(YYYY-MM)과 그 계획 안 묶음 번호(0부터). 계획이 없는 브랜드는 null. */
+  @Column(name = "plan_month")
+  private String planMonth;
+
+  @Column(name = "bundle_index")
+  private Integer bundleIndex;
+
+  /** 실험 기간(일). 기본 7. */
+  @Column(name = "experiment_days")
+  private Integer experimentDays;
+
+  /** 정책서 9.5 의 실험 상태. 값 목록과 바꾸는 규칙은 ExperimentStates. */
+  @Column(name = "experiment_state")
+  private String experimentState;
+
+  /** 판정 불가 뒤 기간·예산을 늘린 적이 있는지. 한 번만 늘릴 수 있다 (정책서 9.6). */
+  @Column(name = "period_extended")
+  private Boolean periodExtended;
+
+  /* 소재 (기능 2). 도전 소재를 만든 AI, 사람이 고쳤는지, 검수 기록. */
+
+  @Column(name = "creative_ai")
+  private String creativeAi;
+
+  @Column(name = "creative_human_edited")
+  private Boolean creativeHumanEdited;
+
+  @Column(name = "creative_requested_by")
+  private String creativeRequestedBy;
+
+  @Column(name = "creative_reviewed_by")
+  private String creativeReviewedBy;
+
+  @Column(name = "creative_reviewed_at")
+  private String creativeReviewedAt;
+
   /**
    * 낙관적 락 (설계 §6). 폴러와 화면이 같은 토너먼트를 동시에 고칠 수 있다 — 6시간마다 무인으로 도는
    * 쪽과 사람이 누르는 쪽이라 겹치는 순간이 실제로 온다.
@@ -326,6 +379,23 @@ public class Tournament extends OwnerScoped {
     this.pendingChallenger = v;
     this.launchRequest = null;
   }
+
+  /** 검수 완료 뒤 소재를 고치면 검수 기록이 사라지고 다시 검수를 받아야 한다 (정책서 9.6). */
+  public void clearReview() {
+    this.creativeRequestedBy = null;
+    this.creativeReviewedBy = null;
+    this.creativeReviewedAt = null;
+  }
+  public String getCreativeAi() { return creativeAi; }
+  public void setCreativeAi(String v) { this.creativeAi = v; }
+  public Boolean getCreativeHumanEdited() { return creativeHumanEdited; }
+  public void setCreativeHumanEdited(Boolean v) { this.creativeHumanEdited = v; }
+  public String getCreativeRequestedBy() { return creativeRequestedBy; }
+  public void setCreativeRequestedBy(String v) { this.creativeRequestedBy = v; }
+  public String getCreativeReviewedBy() { return creativeReviewedBy; }
+  public void setCreativeReviewedBy(String v) { this.creativeReviewedBy = v; }
+  public String getCreativeReviewedAt() { return creativeReviewedAt; }
+  public void setCreativeReviewedAt(String v) { this.creativeReviewedAt = v; }
   public LaunchRequest getLaunchRequest() { return launchRequest; }
   public void setLaunchRequest(LaunchRequest v) { this.launchRequest = v; }
   public TourRound.HypothesisData getPendingHypothesis() { return TourRound.nullIfEmpty(pendingHypothesis); }
@@ -386,6 +456,28 @@ public class Tournament extends OwnerScoped {
   public void setCreatedAt(String v) { this.createdAt = v; }
   public TournamentDelivery getDelivery() { return delivery; }
   public void setDelivery(TournamentDelivery v) { this.delivery = v; }
+  public String getHypothesisText() { return hypothesisText; }
+  public void setHypothesisText(String v) { this.hypothesisText = v; }
+  public String getChangeElement() { return changeElement; }
+  public void setChangeElement(String v) { this.changeElement = v; }
+  public String getPlanMonth() { return planMonth; }
+  public void setPlanMonth(String v) { this.planMonth = v; }
+  public Integer getBundleIndex() { return bundleIndex; }
+  public void setBundleIndex(Integer v) { this.bundleIndex = v; }
+  public Integer getExperimentDays() { return experimentDays; }
+  public void setExperimentDays(Integer v) { this.experimentDays = v; }
+  public Boolean getPeriodExtended() { return periodExtended; }
+  public void setPeriodExtended(Boolean v) { this.periodExtended = v; }
+
+  /**
+   * 게재 요청·반려는 LaunchRequest 가 먼저 안다 — 거기서 승인 대기·반려됨을 읽는다. 그래서 요청을 처리하는
+   * 코드는 이 상태를 따로 고치지 않아도 된다.
+   */
+  public String getExperimentState() {
+    return ExperimentStates.shown(experimentState, launchRequest == null ? null : launchRequest.getStatus());
+  }
+
+  public void setExperimentState(String v) { this.experimentState = v; }
   public String getStopReason() { return stopReason; }
   public void setStopReason(String v) { this.stopReason = v; }
   public String getLastError() { return lastError; }

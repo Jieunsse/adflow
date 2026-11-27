@@ -345,7 +345,7 @@ export default function BrandProfilePage() {
         <Card variant="lg">
           <div className="flex flex-col items-center justify-center gap-4 py-8 text-center">
             <div className="w-10 h-10 rounded-xl bg-[var(--w-bg-alternative)] flex items-center justify-center">
-              <Icon name="sparkles" size={20} style={{ color: "var(--w-fg-alternative)" }} />
+              <Icon name="folder" size={20} style={{ color: "var(--w-fg-alternative)" }} />
             </div>
             <div>
               <p className="m-0 font-semibold text-[15px] text-[var(--w-fg-strong)]">

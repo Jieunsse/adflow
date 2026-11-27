@@ -136,7 +136,7 @@ export default function PerformanceStep({ onRestart }: { onRestart: () => void }
             <Icon name="message" size={14} /> 캠페인 페이지에서 보기
           </Button>
         )}
-        <Button variant="primary" onClick={onRestart}><Icon name="sparkles" size={14} /> 새 소재로 다시 만들기</Button>
+        <Button variant="primary" onClick={onRestart}>새 소재로 다시 만들기</Button>
       </div>
     </div>
   );

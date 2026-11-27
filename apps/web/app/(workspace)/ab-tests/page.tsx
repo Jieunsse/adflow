@@ -371,7 +371,7 @@ function WinnerCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
       <div className="flex flex-col gap-2 items-stretch shrink-0">
         <button type="button" onClick={(e) => { e.stopPropagation(); onOpen(); }}
           className="inline-flex items-center justify-center gap-[7px] h-10 px-[18px] rounded-lg font-bold text-[14px] text-white border-none cursor-pointer transition-colors bg-[var(--w-primary-normal)] hover:bg-[var(--w-primary-hover)]">
-          <Icon name="sparkles" size={15} /> {isChampionReview ? "출발 광고 확인" : "승자 선택"}
+          {isChampionReview ? "출발 광고 확인" : "승자 선택"}
         </button>
         <span className="text-[12px] font-semibold text-center text-[var(--w-primary-press)]">{isChampionReview ? "확인 · 수정 · 다시 생성 중 선택" : "승격 · 리필 · 종료 중 선택"}</span>
       </div>

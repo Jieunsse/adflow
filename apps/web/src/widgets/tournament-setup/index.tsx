@@ -373,7 +373,7 @@ export default function ExperimentSetup({ real = false }: { real?: boolean }) {
           <Section title="가설" hint="무엇을 바꾸면 무엇이 달라질지 한 줄로 적어요.">
             <div>
               <Button variant="secondary" size="sm" type="button" disabled={!productName.trim() || draftsM.isPending} onClick={() => draftsM.mutate()}>
-                <Icon name="sparkles" size={14} /> {draftsM.isPending ? "만드는 중…" : "AI 초안 받기"}
+                {draftsM.isPending ? "만드는 중…" : "AI 초안 받기"}
               </Button>
             </div>
             {draftsM.isError && (

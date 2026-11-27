@@ -36,7 +36,7 @@ export default function DailyTrend({ data, labels, clicks, ctrs, exampleMode }: 
             <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1 mb-0">최근 {data.daily.length}일 클릭수와 CTR 변화</p>
           </div>
           <div className="flex gap-3">
-            <ChartLegend color="var(--w-primary-normal)" label="클릭수" type="bar" />
+            <ChartLegend color="var(--w-data-muted)" label="클릭수" type="bar" />
             <ChartLegend color="var(--w-accent-violet)" label="CTR" type="line" />
           </div>
         </div>

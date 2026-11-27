@@ -367,7 +367,7 @@ function NextStepSlot({ onCreate }: { onCreate: () => void }) {
   return (
     <Card className="flex flex-col items-center text-center gap-3 py-14 rounded-[20px]">
       <span className="grid place-items-center w-[72px] h-[72px] rounded-full bg-[var(--w-primary-soft)] text-[var(--w-primary-press)]">
-        <Icon name="sparkles" size={32} />
+        <Icon name="megaphone" size={32} />
       </span>
       <h3 className="w-display-editorial mt-1">첫 광고를 만들어 보세요</h3>
       <p className="w-body text-[var(--w-fg-neutral)] max-w-[420px]">

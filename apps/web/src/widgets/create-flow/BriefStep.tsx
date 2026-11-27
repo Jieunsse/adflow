@@ -319,7 +319,7 @@ export default function BriefStep(p: Props) {
             {(briefStage === 3 || (p.mode === "quick" && briefStage === 2)) ? (
               <>
                 <Button variant="primary" size="lg" type="button" className="w-full" onClick={p.onGenerate}>
-                  <Icon name="sparkles" size={15} /> 소재 3안 만들기
+                  소재 3안 만들기
                 </Button>
                 <p className="m-0 mt-2 text-center text-[11px] leading-[1.45] text-[var(--w-fg-neutral)]">선택한 목표를 바탕으로 서로 다른 3안을 만들어요.</p>
               </>

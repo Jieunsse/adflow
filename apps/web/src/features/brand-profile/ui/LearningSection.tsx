@@ -165,7 +165,7 @@ export default function LearningSection({
   return (
     <Panel
       title="학습"
-      icon="sparkles"
+      icon="chart"
       count={aggs.length}
       desc="A/B 테스트로 검증해 이 브랜드에 쌓인 방식이에요. 카피를 만들 때 추천 훅에도 반영돼요."
       bodyClassName="flex flex-col gap-5"
@@ -186,8 +186,7 @@ export default function LearningSection({
                 aria-expanded={openHeadline}
                 className="w-full text-left flex items-start gap-2.5 py-3.5 px-4 rounded-xl bg-[var(--w-primary-soft)] border border-[var(--w-line-normal)] hover:border-[var(--w-primary-normal)] transition-colors"
               >
-                <span className="text-[16px] leading-none mt-0.5">💡</span>
-                <p className="flex-1 m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
+                                <p className="flex-1 m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
                   {headline}
                 </p>
                 <Icon
@@ -198,8 +197,7 @@ export default function LearningSection({
               </button>
             ) : (
               <div className="flex items-start gap-2.5 py-3.5 px-4 rounded-xl bg-[var(--w-primary-soft)] border border-[var(--w-line-normal)]">
-                <span className="text-[16px] leading-none mt-0.5">💡</span>
-                <p className="m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
+                                <p className="m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
                   {headline}
                 </p>
               </div>

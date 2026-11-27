@@ -725,7 +725,7 @@ function CreateFlow() {
       {!launched && <CreateFlowProgress current={reviewing ? 3 : step as 0 | 1 | 2} />}
       {prefillBanner && (
         <div className="flex items-center gap-3 p-[14px] bg-[var(--w-primary-soft)] rounded-xl">
-          <Icon name="sparkles" size={16} />
+          <Icon name="info" size={16} />
           <p style={{ flex: 1, font: "500 13px/1.5 var(--w-font-sans)", color: "var(--w-fg-strong)", margin: 0 }}>
             {prefillBanner}
           </p>

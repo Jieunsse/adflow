@@ -144,7 +144,7 @@ function PhaseHeader({
     <div>
       <SetupSteps total={totalInPhase} filled={step} />
       <span
-        className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-primary-normal)] block"
+        className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
         style={{ marginTop: 14, letterSpacing: "0.1em" }}
       >
         STEP {step}
@@ -413,7 +413,7 @@ function PhaseADone({ appName, onStartPhaseB, onLogin }: { appName: string; onSt
       <div>
         <SetupSteps total={3} filled={3} />
         <span
-          className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-primary-normal)] block"
+          className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
           style={{ marginTop: 14, letterSpacing: "0.1em" }}
         >
           Phase A 완료
@@ -452,7 +452,7 @@ function AllDone({ onGo }: { onGo: () => void }) {
       <div>
         <SetupSteps total={3} filled={3} />
         <span
-          className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-primary-normal)] block"
+          className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
           style={{ marginTop: 14, letterSpacing: "0.1em" }}
         >
           모든 셋업 완료
@@ -550,12 +550,12 @@ function InstallPageInner() {
       style={{ colorScheme: "light" }}
     >
       <div
-        className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] [background:radial-gradient(ellipse_720px_380px_at_50%_-8%,rgba(0,102,255,0.07),transparent_70%),radial-gradient(ellipse_520px_320px_at_88%_112%,rgba(101,65,242,0.06),transparent_70%),var(--w-bg-normal)]"
+        className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] bg-[var(--w-bg-normal)]"
         data-screen-label="AdFlow 설치"
       >
         <div className="w-full max-w-[640px] bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-[20px] shadow-[var(--w-shadow-card)] px-8 pt-8 pb-[26px] flex flex-col gap-[22px]">
           <div className="flex items-center gap-2.5">
-            <div className="w-[34px] h-[34px] rounded-[10px] [background:linear-gradient(135deg,var(--w-primary-normal),var(--w-accent-violet))] text-white grid place-items-center font-[800] text-[16px] leading-none [font-family:var(--w-font-display)] tracking-[-0.03em]">A</div>
+            <div className="w-[34px] h-[34px] rounded-[10px] bg-[var(--w-primary-normal)] text-white grid place-items-center font-[800] text-[16px] leading-none [font-family:var(--w-font-display)] tracking-[-0.03em]">A</div>
             <span className="font-[800] text-[17px] leading-none [font-family:var(--w-font-display)] text-[var(--w-fg-strong)] tracking-[-0.022em]">AdFlow</span>
           </div>
 
@@ -604,7 +604,7 @@ export default function InstallPage() {
           style={{ colorScheme: "light" }}
         >
           <div
-            className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] [background:radial-gradient(ellipse_720px_380px_at_50%_-8%,rgba(0,102,255,0.07),transparent_70%),radial-gradient(ellipse_520px_320px_at_88%_112%,rgba(101,65,242,0.06),transparent_70%),var(--w-bg-normal)]"
+            className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] bg-[var(--w-bg-normal)]"
             data-screen-label="AdFlow 설치"
           >
             <div className="w-full max-w-[640px] bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-[20px] shadow-[var(--w-shadow-card)] px-8 pt-8 pb-[26px] flex flex-col gap-[22px]">

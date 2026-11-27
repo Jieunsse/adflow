@@ -183,16 +183,11 @@ export default function Sidebar() {
         href="/dashboard"
         className="flex items-center gap-2.5 pt-1 px-2 pb-2 no-underline text-inherit"
       >
-        <div className="w-8 h-8 rounded-lg bg-[linear-gradient(135deg,#0066ff_0%,#6541f2_55%,#00bdde_100%)] grid place-items-center text-white font-extrabold text-[17px] leading-none tracking-[-0.02em]">
+        <div className="w-8 h-8 rounded-lg bg-[var(--w-primary-normal)] grid place-items-center text-white font-extrabold text-[17px] leading-none tracking-[-0.02em]">
           A
         </div>
-        <div>
-          <div className="[font-family:var(--w-font-display)] font-extrabold text-[18px] leading-none tracking-[-0.022em] text-[var(--w-fg-strong)]">
-            AdFlow
-          </div>
-          <div className="font-medium text-[11px] leading-[1.2] tracking-[0.012em] text-[var(--w-fg-neutral)] mt-0.5">
-            Marketing AI Studio
-          </div>
+        <div className="[font-family:var(--w-font-display)] font-extrabold text-[18px] leading-none tracking-[-0.022em] text-[var(--w-fg-strong)]">
+          AdFlow
         </div>
       </Link>
 
@@ -203,7 +198,7 @@ export default function Sidebar() {
           <div key={group.label}>
             <div
               className={cn(
-                "font-semibold text-[10.5px] leading-none uppercase tracking-[0.08em] text-[var(--w-fg-alternative)] px-3 pb-1.5",
+                "font-semibold text-xs leading-none text-[var(--w-fg-alternative)] px-3 pb-1.5",
                 gi === 0 ? "pt-3.5" : "pt-[18px]"
               )}
             >
@@ -297,7 +292,7 @@ export default function Sidebar() {
 
       <div className="flex flex-col gap-2 pt-3 border-t border-[var(--w-line-alternative)]">
         <div className="px-3 py-2.5 rounded-[10px] bg-[var(--w-bg-alternative)]">
-          <div className="font-semibold text-[10.5px] leading-none uppercase tracking-[0.08em] text-[var(--w-fg-alternative)] mb-2">
+          <div className="font-semibold text-xs leading-none text-[var(--w-fg-alternative)] mb-2">
             연결 상태
           </div>
           {browseMode ? (
@@ -389,7 +384,7 @@ export default function Sidebar() {
             href="/settings"
             className="flex items-center gap-2 flex-1 min-w-0 no-underline"
           >
-            <div className="w-8 h-8 rounded-full bg-[linear-gradient(135deg,#0066ff,#6541f2)] text-white grid place-items-center font-bold text-xs leading-none shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] border border-[var(--w-line-normal)] grid place-items-center font-bold text-xs leading-none shrink-0">
               {userInitial}
             </div>
             <div className="flex-1 min-w-0">

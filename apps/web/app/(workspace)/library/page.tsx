@@ -98,7 +98,7 @@ export default function LibraryPage() {
           <p className="font-medium text-[14px] leading-[1.5] tracking-[0.004em] text-[var(--w-fg-neutral)] mt-1.5 mb-0">AI로 생성하고 저장한 광고 소재를 한 곳에서 살펴보고 다시 활용하세요.</p>
         </div>
         <div style={{ display: "inline-flex", gap: 8 }}>
-          <Button variant="primary" onClick={goCreate}><Icon name="sparkles" size={14} /> 새 소재 만들기</Button>
+          <Button variant="primary" onClick={goCreate}>새 소재 만들기</Button>
         </div>
       </div>
 
@@ -147,7 +147,7 @@ export default function LibraryPage() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 12 }}>
         <SummaryStat label="저장된 소재" value={fmt(list.length)} icon="folder" />
-        <SummaryStat label="이번 주 저장" value={fmt(list.filter((x) => Date.now() - x.savedAt < 7 * 86400000).length)} icon="sparkles" accent="violet" />
+        <SummaryStat label="이번 주 저장" value={fmt(list.filter((x) => Date.now() - x.savedAt < 7 * 86400000).length)} icon="calendar" />
       </div>
 
       {filtered.length === 0 ? (
@@ -158,7 +158,7 @@ export default function LibraryPage() {
             ? "광고 만들기에서 AI 생성 결과가 마음에 들면 '소재 라이브러리에 저장' 버튼을 눌러보세요."
             : "검색어나 필터를 바꿔서 다시 시도해 보세요."}
           action={list.length === 0
-            ? <Button variant="primary" onClick={goCreate}><Icon name="sparkles" size={14} /> 광고 만들기로 이동</Button>
+            ? <Button variant="primary" onClick={goCreate}>광고 만들기로 이동</Button>
             : <Button variant="secondary" onClick={() => { setQuery(""); setToneFilter("all"); }}>필터 초기화</Button>}
         />
       ) : view === "grid" ? (
@@ -208,7 +208,7 @@ function CreativeCard({ item, onPreview, onDelete }: { item: LibraryItem; onPrev
     >
       <div style={{ position: "relative", aspectRatio: "16 / 10", background: item.gradient, backgroundImage: item.image ? `linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%), url(${item.image})` : undefined, backgroundSize: "cover", backgroundPosition: "center", display: "flex", alignItems: "flex-end", padding: 16, color: "#fff" }}>
         <div style={{ position: "absolute", top: 12, left: 12, display: "inline-flex", gap: 6 }}>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-xs leading-none tracking-[0.006em] whitespace-nowrap" style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}><Icon name="sparkles" size={12} /> {item.tag || "AI 생성"}</span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-xs leading-none tracking-[0.006em] whitespace-nowrap" style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}>{item.tag || "AI 생성"}</span>
         </div>
         <div style={{ letterSpacing: "-0.014em", textShadow: "0 2px 8px rgba(0,0,0,0.18)", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }} className="font-bold text-[16px] leading-[1.35] [font-family:var(--w-font-display)]">{item.headline}</div>
       </div>
@@ -261,7 +261,7 @@ function PreviewModal({ item, onClose, onDelete, onCopy, onUse }: { item: Librar
         <div style={{ position: "relative", padding: "28px 32px 36px", background: item.gradient, backgroundImage: item.image ? `linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.05) 70%), url(${item.image})` : undefined, backgroundSize: "cover", backgroundPosition: "center", color: "#fff" }}>
           <button type="button" onClick={onClose} title="닫기" style={{ position: "absolute", top: 14, right: 14, width: 34, height: 34, borderRadius: 10, border: "1px solid rgba(255,255,255,0.25)", background: "rgba(0,0,0,0.18)", color: "#fff", cursor: "pointer", display: "grid", placeItems: "center" }}><Icon name="x" size={16} /></button>
           <div style={{ display: "inline-flex", gap: 6, marginBottom: 14 }}>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-xs leading-none tracking-[0.006em] whitespace-nowrap" style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}><Icon name="sparkles" size={12} /> {item.tag || "AI 생성"}</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-xs leading-none tracking-[0.006em] whitespace-nowrap" style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}>{item.tag || "AI 생성"}</span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-xs leading-none tracking-[0.006em] whitespace-nowrap" style={{ background: "rgba(255,255,255,0.18)", color: "#fff" }}><Icon name="clock" size={12} /> {timeAgo(item.savedAt)}</span>
           </div>
           {item.brand && <div style={{ opacity: 0.86, marginBottom: 8 }} className="font-medium text-[13px] leading-none">{item.brand}</div>}

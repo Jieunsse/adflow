@@ -432,7 +432,7 @@ function RowMenu({
       <MenuItem icon="arrow-right" onClick={onDetail}>상세 보기</MenuItem>
       <MenuItem icon={paused ? "play" : "pause"} onClick={onPauseResume} disabled={busy}>{busy ? "처리 중…" : paused ? "재개" : "일시정지"}</MenuItem>
       <MenuItem icon="wallet" onClick={() => setBudgetOpen(true)}>일일예산 조정</MenuItem>
-      <MenuItem icon="sparkles" onClick={onRemake}>새 소재로 다시 만들기</MenuItem>
+      <MenuItem icon="refresh" onClick={onRemake}>새 소재로 다시 만들기</MenuItem>
       <div className="h-px bg-[var(--w-line-alternative)] mx-1 my-0.5" />
       <MenuItem icon="folder" disabled soon>보관</MenuItem>
       <MenuItem icon="copy" disabled soon>복제</MenuItem>

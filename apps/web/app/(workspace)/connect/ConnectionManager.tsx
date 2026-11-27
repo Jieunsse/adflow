@@ -197,7 +197,7 @@ export function ConnectionManager({ embedded = false }: { embedded?: boolean }) 
     <div className={embedded ? "flex flex-col gap-7" : "px-12 py-9 pb-16 max-w-[1280px] w-full mx-auto flex flex-col gap-7"} data-screen-label="연결 관리">
       {!embedded && <div className="flex justify-between items-end gap-6">
         <div>
-          <span className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">워크스페이스 · 계정 연결</span>
+          <span className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]">워크스페이스 · 계정 연결</span>
           <h1 className="m-0 font-bold text-[28px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]" style={{ marginTop: 4 }}>Meta 광고 계정 연결</h1>
           <p className="font-medium text-[14px] leading-[1.5] tracking-[0.004em] text-[var(--w-fg-neutral)] mt-1.5 mb-0">AdFlow가 어떤 Meta 광고 계정·페이스북 페이지에 연결돼 있는지 보고, 바꾸고, 끊을 수 있어요.</p>
         </div>
@@ -259,7 +259,7 @@ export function ConnectionManager({ embedded = false }: { embedded?: boolean }) 
 
       <div className="flex flex-col gap-3 mt-2">
         <div>
-          <span className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">콘텐츠 소스</span>
+          <span className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]">콘텐츠 소스</span>
           <h2 className="m-0 font-bold text-[18px] leading-[1.3] tracking-[-0.016em] text-[var(--w-fg-strong)]" style={{ marginTop: 4 }}>외부 자료 연결</h2>
         </div>
         <NotionCard browseMode={browseMode} editable={isLeader} onBrowseBlock={() => showToast(BROWSE_BLOCK_MSG)} />
@@ -338,7 +338,7 @@ function AdAccountCard({ name, id, currency, status, disabled, onChange }: {
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-4">
           <div style={{ minWidth: 0 }}>
-            <div className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>광고 계정</div>
+            <div className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>광고 계정</div>
             <div className="font-bold text-[17px] leading-[1.35] [font-family:var(--w-font-display)] tracking-[-0.012em]" style={{ color: disabled ? "var(--w-fg-neutral)" : "var(--w-fg-strong)" }}>{name}</div>
             {currency !== "—" && (
               <div className="flex items-center gap-2 flex-wrap mt-2">
@@ -386,11 +386,11 @@ function AdAccountCard({ name, id, currency, status, disabled, onChange }: {
 function PixelCard({ name, id, disabled, onChange }: { name: string | null; id: string | null; disabled: boolean; onChange: () => void }) {
   return (
     <div className={connCardClass(disabled ? "muted" : "neutral")}>
-      <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[rgba(101,65,242,0.14)] text-[var(--w-accent-violet)] dark:bg-[rgba(101,65,242,0.22)] dark:text-[#b9a4ff]"><Icon name="chart" size={20} /></div>
+      <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] dark:text-[#b9a4ff]"><Icon name="chart" size={20} /></div>
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-4">
           <div style={{ minWidth: 0 }}>
-            <div className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>
+            <div className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>
               Facebook Pixel <span style={{ font: "500 11px/1 var(--w-font-sans)", color: "var(--w-fg-neutral)", verticalAlign: "middle" }}>(선택)</span>
             </div>
             <div className="font-bold text-[17px] leading-[1.35] [font-family:var(--w-font-display)] tracking-[-0.012em]" style={{ color: disabled ? "var(--w-fg-neutral)" : "var(--w-fg-strong)" }}>{name ?? "선택 안 됨"}</div>
@@ -429,12 +429,12 @@ function PageCard({ name, id, picture, disabled, onChange }: { name: string; id:
         // eslint-disable-next-line @next/next/no-img-element
         <img src={picture} alt="" className="w-12 h-12 rounded-xl flex-none" style={{ objectFit: "cover", background: "var(--w-bg-alternative)" }} />
       ) : (
-        <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[rgba(101,65,242,0.14)] text-[var(--w-accent-violet)] dark:bg-[rgba(101,65,242,0.22)] dark:text-[#b9a4ff]"><Icon name="doc" size={20} /></div>
+        <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] dark:text-[#b9a4ff]"><Icon name="doc" size={20} /></div>
       )}
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-4">
           <div style={{ minWidth: 0 }}>
-            <div className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>페이스북 페이지</div>
+            <div className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>페이스북 페이지</div>
             <div className="font-bold text-[17px] leading-[1.35] [font-family:var(--w-font-display)] tracking-[-0.012em]" style={{ color: disabled ? "var(--w-fg-neutral)" : "var(--w-fg-strong)" }}>{name}</div>
             <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]" style={{ marginTop: 6 }}>광고가 이 페이지 명의로 게재돼요.</div>
             <div className="mt-4 mb-1.5">
@@ -488,12 +488,12 @@ function InstagramCard({ username, id, picture, pageId, igAccessToken, disabled,
         // eslint-disable-next-line @next/next/no-img-element
         <img src={picture} alt="" className="w-12 h-12 rounded-xl flex-none" style={{ objectFit: "cover", background: "var(--w-bg-alternative)" }} />
       ) : (
-        <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[rgba(101,65,242,0.14)] text-[var(--w-accent-violet)] dark:bg-[rgba(101,65,242,0.22)] dark:text-[#b9a4ff]"><Icon name="image" size={20} /></div>
+        <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] dark:text-[#b9a4ff]"><Icon name="image" size={20} /></div>
       )}
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-4">
           <div style={{ minWidth: 0 }}>
-            <div className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>
+            <div className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>
               Instagram 비즈니스 계정
             </div>
             <div className="font-bold text-[17px] leading-[1.35] [font-family:var(--w-font-display)] tracking-[-0.012em]" style={{ color: disabled ? "var(--w-fg-neutral)" : "var(--w-fg-strong)" }}>{linked ? `@${username}` : "연결되지 않음"}</div>
@@ -599,11 +599,11 @@ function NotionCard({ browseMode, editable, onBrowseBlock }: { browseMode: boole
 
   return (
     <div className={connCardClass(connected ? "neutral" : "warn")}>
-      <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[rgba(101,65,242,0.14)] text-[var(--w-accent-violet)] dark:bg-[rgba(101,65,242,0.22)] dark:text-[#b9a4ff]"><Icon name="doc" size={20} /></div>
+      <div className="w-12 h-12 rounded-xl grid place-items-center flex-none bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] dark:text-[#b9a4ff]"><Icon name="doc" size={20} /></div>
       <div className="flex-1 min-w-0">
         <div className="flex justify-between items-start gap-4">
           <div style={{ minWidth: 0 }}>
-            <div className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>
+            <div className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]" style={{ color: "var(--w-fg-alternative)", marginBottom: 6 }}>
               Notion 워크스페이스
             </div>
             <div className="font-bold text-[17px] leading-[1.35] [font-family:var(--w-font-display)] tracking-[-0.012em]" style={{ color: "var(--w-fg-strong)" }}>
@@ -681,21 +681,21 @@ function PermissionsDisclosure({ open, onToggle }: { open: boolean; onToggle: ()
 
 function UnconnectedCTA({ editable, onConnect }: { editable: boolean; onConnect: () => void }) {
   return (
-    <div className="relative overflow-hidden bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-[18px] p-[48px_48px_40px] text-center before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[220px] before:bg-[radial-gradient(circle_at_50%_0%,rgba(0,102,255,0.08),transparent_60%)] dark:before:bg-[radial-gradient(circle_at_50%_0%,rgba(0,102,255,0.18),transparent_60%)] before:pointer-events-none">
+    <div className="relative overflow-hidden bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-[18px] p-[48px_48px_40px] text-center before:pointer-events-none">
       <div className="relative inline-flex items-center justify-center gap-3.5 mb-[22px] z-[1]">
-        <div className="w-16 h-16 rounded-[18px] grid place-items-center shadow-[0_6px_16px_rgba(0,0,0,0.08)] bg-[var(--w-fg-strong)] text-[var(--w-bg-elevated)] font-extrabold text-[30px] leading-none [font-family:var(--w-font-display)]">A</div>
+        <div className="w-16 h-16 rounded-[18px] grid place-items-center bg-[var(--w-fg-strong)] text-[var(--w-bg-elevated)] font-extrabold text-[30px] leading-none [font-family:var(--w-font-display)]">A</div>
         <div className="w-7 h-7 rounded-lg bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] text-[var(--w-fg-neutral)] grid place-items-center"><Icon name="link" size={18} /></div>
-        <div className="w-16 h-16 rounded-[18px] grid place-items-center shadow-[0_6px_16px_rgba(0,0,0,0.08)] bg-[#1877F2] text-white"><Icon name="facebook" size={32} /></div>
+        <div className="w-16 h-16 rounded-[18px] grid place-items-center bg-[#1877F2] text-white"><Icon name="facebook" size={32} /></div>
       </div>
       <h2 className="font-extrabold text-[26px] leading-[1.25] [font-family:var(--w-font-display)] text-[var(--w-fg-strong)] tracking-[-0.022em] m-0 mb-2.5 relative z-[1]">AdFlow를 Meta 광고 계정에 연결하세요</h2>
       <p className="font-medium text-[15px] leading-[1.6] text-[var(--w-fg-neutral)] max-w-[480px] mx-auto mb-[30px] relative z-[1]">연결하면 AdFlow가 광고를 자동으로 게재하고, 성과를 추적하고, 최적화 제안을 만들어줘요.</p>
       <div className="grid grid-cols-3 gap-3.5 max-w-[680px] mx-auto mb-7 relative z-[1]">
         <CtaFeature icon="megaphone" title="광고 게재" desc="이 자리에서 바로 광고를 만들고 Meta에 올려요." />
         <CtaFeature icon="chart" title="성과 추적" desc="노출·클릭·CTR을 자동으로 가져와 보여줘요." />
-        <CtaFeature icon="sparkles" title="최적화 제안" desc="실적이 낮은 소재·타겟에 대한 개선안을 받아요." />
+        <CtaFeature icon="trend-up" title="최적화 제안" desc="실적이 낮은 소재·타겟에 대한 개선안을 받아요." />
       </div>
       <div className="flex flex-col w-max max-w-full text-left p-[20px_28px] bg-[var(--w-bg-alternative)] rounded-[14px] mx-auto mb-7 relative z-[1]">
-        <div className="font-semibold text-[12px] leading-none [font-family:var(--w-font-sans)] text-[var(--w-fg-alternative)] tracking-[0.06em] uppercase mb-3.5">필요한 것</div>
+        <div className="font-semibold text-[12px] leading-none [font-family:var(--w-font-sans)] text-[var(--w-fg-alternative)] mb-3.5">필요한 것</div>
         <ul className="list-none p-0 m-0 flex flex-col gap-2.5">
           <li className="flex items-center gap-2.5 font-medium text-[14px] leading-[1.45] text-[var(--w-fg-strong)] [&_svg]:text-[var(--w-fg-neutral)]"><Icon name="wallet" size={15} /> Meta Business 광고 계정 1개</li>
           <li className="flex items-center gap-2.5 font-medium text-[14px] leading-[1.45] text-[var(--w-fg-strong)] [&_svg]:text-[var(--w-fg-neutral)]"><Icon name="doc" size={15} /> 관리 중인 페이스북 페이지 1개</li>
@@ -795,7 +795,7 @@ function PickerModal({ kind, title, subtitle, currentId, adAccountId, onClose, o
                     <div className={cn(
                       "w-8 h-8 rounded-[9px] grid place-items-center flex-none",
                       kind === "account" && "bg-[var(--w-primary-soft)] text-[var(--w-primary-press)] dark:bg-[rgba(0,102,255,0.18)] dark:text-[#6ea7ff]",
-                      kind === "page" && "bg-[rgba(101,65,242,0.14)] text-[var(--w-accent-violet)] dark:bg-[rgba(101,65,242,0.22)] dark:text-[#b9a4ff]",
+                      kind === "page" && "bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] dark:text-[#b9a4ff]",
                       kind === "pixel" && "bg-[var(--w-bg-alternative)] text-[var(--w-fg-neutral)]"
                     )}><Icon name={kind === "account" ? "wallet" : kind === "pixel" ? "chart" : "doc"} size={16} /></div>
                     <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>

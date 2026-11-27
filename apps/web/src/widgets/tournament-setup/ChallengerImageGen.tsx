@@ -213,7 +213,7 @@ export default function ChallengerImageGen({
           onClick={handleSuggest}
           className="border border-[var(--w-line-normal)]"
         >
-          <Icon name="sparkles" size={13} /> {suggest.isPending ? "컨셉 제안 중…" : "AI 컨셉 제안받기"}
+          {suggest.isPending ? "컨셉 제안 중…" : "AI 컨셉 제안받기"}
         </Button>
         <Button
           variant="secondary"

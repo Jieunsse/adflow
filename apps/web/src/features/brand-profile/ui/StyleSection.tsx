@@ -37,7 +37,7 @@ export default function StyleSection({ entry }: { entry: BrandProfileEntry }) {
   return (
     <Panel
       title="브랜드 정체성"
-      icon="sparkles"
+      icon="doc"
       desc="광고 카피와 이미지의 톤이 되는 정체성·근거·레퍼런스예요."
       bodyClassName="grid grid-cols-2 gap-4 items-stretch"
     >

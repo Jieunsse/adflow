@@ -603,7 +603,7 @@ function ChampionReview({ t, busy, onRegenerate, onConfirm }: {
       ) : (
         <div className="flex gap-2.5">
           <Button variant="secondary" type="button" disabled={busy} onClick={onRegenerate}>
-            {busy ? <><Icon name="spinner" size={14} spin /> 생성 중…</> : <><Icon name="sparkles" size={14} /> 다시 생성</>}
+            {busy ? <><Icon name="spinner" size={14} spin /> 생성 중…</> : <>다시 생성</>}
           </Button>
           <Button variant="secondary" type="button" disabled={busy} onClick={() => { setDraft(t.champion); setEditing(true); }}>직접 수정</Button>
           <Button variant="primary" type="button" disabled={busy} className="ml-auto" onClick={() => onConfirm()}>
@@ -951,7 +951,7 @@ function WinnerHandlingPanel({ t, onPromote, onRefill, onArchive }: {
       </div>
       <div className="flex flex-wrap gap-2.5">
         <Button variant="primary" type="button" onClick={onPromote}>
-          <Icon name="sparkles" size={14} /> 실제 캠페인으로 승격
+          실제 캠페인으로 승격
         </Button>
         <Button variant="secondary" type="button" onClick={onRefill}>예산 리필해서 계속</Button>
         <Button variant="secondary" type="button" className="ml-auto" onClick={onArchive}>종료하고 보관</Button>
@@ -996,7 +996,7 @@ function DonePanel({ t, onCreate }: { t: Tournament; onCreate: () => void }) {
         </div>
       </div>
       <Button variant="primary" type="button" onClick={onCreate} className="w-fit">
-        <Icon name="sparkles" size={14} /> 이 챔피언으로 광고 만들기
+        이 챔피언으로 광고 만들기
       </Button>
     </div>
   );

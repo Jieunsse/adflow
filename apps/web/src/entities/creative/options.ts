@@ -124,7 +124,7 @@ export const OBJECTIVES_PHASE1 = [
   },
   {
     id: 'engagement' as const,
-    iconName: 'sparkles' as const,
+    iconName: 'heart' as const,
     metaObjective: 'OUTCOME_ENGAGEMENT' as const,
     optimizationGoal: 'POST_ENGAGEMENT' as const,
     destinationType: null,

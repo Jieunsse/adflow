@@ -372,7 +372,7 @@ function GeminiApiKeyCard({ previewMode = false }: { previewMode?: boolean }) {
     <Card variant="lg" className="flex flex-col gap-0">
       <div className="flex items-center gap-[14px]">
         <div className="w-12 h-12 rounded-xl bg-[var(--w-primary-soft)] text-[var(--w-primary-press)] grid place-items-center flex-none">
-          <Icon name="sparkles" size={22} />
+          <Icon name="lock" size={22} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">

@@ -9,7 +9,7 @@ import Icon, { type IconName } from "@shared/ui/Icon";
 import { COUNTRIES } from "@shared/lib/geo-options";
 import { KpiCard } from "@shared/ui/primitives";
 import DualChart, { ChartLegend } from "@shared/ui/DualChart";
-import { fmt, fmtKRW, shortDate, campaignDateInfo, campaignRunDays, campaignGradient } from "@shared/lib/format";
+import { fmt, fmtKRW, shortDate, campaignDateInfo, campaignRunDays } from "@shared/lib/format";
 import { useApiMutation } from "@shared/lib/api/useApiMutation";
 import { useToast } from "@shared/ui/Toast";
 import { suggestOptimizations, assessAutomationReadiness, deriveVerdict, type AutomationReadiness, type Verdict } from "@entities/insights/optimization";
@@ -295,7 +295,7 @@ function CampaignDetailFlow() {
         <>
           <Card className="flex items-center justify-between gap-4 mb-4 flex-wrap">
             <div style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0, flex: "1 1 360px" }}>
-              <div style={{ width: 44, height: 44, borderRadius: 10, background: campaignGradient(id), flex: "0 0 auto" }} />
+              <div style={{ width: 44, height: 44, borderRadius: 10, background: "var(--w-bg-alternative)", flex: "0 0 auto" }} />
               <div style={{ minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
                   {c ? (
@@ -422,7 +422,7 @@ function DetailBody({
         <Callout tone="cautionary" icon="pause" title="이 광고는 일시정지 상태예요"
           actions={<>
             <Button variant="secondary" type="button" disabled={busy || !c.adSetId} onClick={() => onApply({ adSetId: c.adSetId ?? undefined, adId: c.adId ?? undefined, action: "resume" }, "광고를 재개했어요")}><Icon name="play" size={14} /> {busy ? "처리 중…" : "광고 재개"}</Button>
-            <Button variant="primary" type="button" onClick={onRemake}><Icon name="sparkles" size={14} /> 새 소재로 다시 만들기</Button>
+            <Button variant="primary" type="button" onClick={onRemake}>새 소재로 다시 만들기</Button>
           </>}>
           <span className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]">재개하거나 새 소재로 다시 만들어볼 수 있어요. Meta 광고 관리자에서 외부로 상태가 바뀌었다면 새로고침 후 다시 확인해주세요.</span>
         </Callout>
@@ -472,7 +472,7 @@ function DetailBody({
             <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1">최근 {data.daily.length}일 클릭수와 CTR 변화</p>
           </div>
           <div style={{ display: "flex", gap: 12 }}>
-            <ChartLegend color="var(--w-primary-normal)" label="클릭수" type="bar" />
+            <ChartLegend color="var(--w-data-muted)" label="클릭수" type="bar" />
             <ChartLegend color="var(--w-accent-violet)" label="CTR" type="line" />
           </div>
         </div>
@@ -1003,7 +1003,7 @@ function CampaignConfigurationTab({ c, isLoading, campaignId, onRefetch, isAbCam
           </>
         ) : (
         <div style={{ display: "flex", gap: 20, alignItems: "flex-start" }}>
-          <div style={{ width: 112, height: 112, borderRadius: 12, background: campaignGradient(campaignId), flex: "0 0 auto", overflow: "hidden" }}>
+          <div style={{ width: 112, height: 112, borderRadius: 12, background: "var(--w-bg-alternative)", flex: "0 0 auto", overflow: "hidden" }}>
             <img src={c.imageUrl || DEMO_AD_IMAGES[campaignId.length % DEMO_AD_IMAGES.length]} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
           <div style={{ flex: 1, display: "grid", gridTemplateColumns: "auto 1fr", gap: "12px 24px", alignItems: "start" }}>

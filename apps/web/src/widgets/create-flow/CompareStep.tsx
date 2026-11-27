@@ -75,7 +75,7 @@ export default function CompareStep(p: Props) {
     <div className="bg-[var(--w-bg-alternative)] rounded-[var(--w-radius-16)] overflow-hidden">
       <StepHeaderBar title="소재 3안 비교" savedLabel={p.savedLabel}>
         <Button variant="secondary" size="sm" type="button" onClick={p.onRegenerate} disabled={p.regenerating}>
-          <Icon name="sparkles" size={13} /> 3안 다시 생성
+          3안 다시 생성
         </Button>
         <Button variant="primary" size="sm" type="button" onClick={p.onNext}>
           선택한 안으로 진행 →
@@ -142,17 +142,17 @@ export default function CompareStep(p: Props) {
 
       {p.addedLabel ? (
         <div className="flex items-center gap-2.5 mx-6 mb-3 px-3.5 py-3 rounded-[var(--w-radius-12)] bg-[var(--w-primary-soft)] border border-[var(--w-primary-normal)]">
-          <Icon name="sparkles" size={15} className="text-[var(--w-primary-normal)] shrink-0" />
+          <Icon name="check-circle" size={15} className="text-[var(--w-primary-normal)] shrink-0" />
           <p className="m-0 flex-1 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-strong)]">
             {p.addedLabel} 추가됨 — 다시 생성하면 카피에 반영돼요.
           </p>
           <Button variant="primary" size="sm" type="button" onClick={p.onRegenerateAfterAdd}>
-            <Icon name="sparkles" size={12} /> 추가하고 다시 생성
+            추가하고 다시 생성
           </Button>
         </div>
       ) : p.nudge ? (
         <div className="flex items-center gap-2.5 mx-6 mb-3 px-3.5 py-3 rounded-[var(--w-radius-12)] bg-[var(--w-accent-violet-soft)]">
-          <Icon name="sparkles" size={15} className="text-[var(--w-accent-violet)] shrink-0" />
+          <Icon name="info" size={15} className="text-[var(--w-fg-neutral)] shrink-0" />
           <p className="m-0 flex-1 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-normal)]">{p.nudge.reason}</p>
           <Button variant="secondary" size="sm" type="button" onClick={p.onNudgeAdd}>
             추가하기

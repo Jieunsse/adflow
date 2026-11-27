@@ -128,7 +128,7 @@ export default function ConfirmStep({
             Ad Creative · Ad 단계를 건너뛰고 <strong>캠페인 + 광고 세트까지만</strong> 만들어요. PAUSED 상태로 고정돼요.
             <br />
             <span style={{ color: "var(--w-fg-neutral)" }}>
-              💡 전체 플로우 검증은 <code>NEXT_PUBLIC_META_TEST_AD_ACCOUNT_ID</code> 셋팅으로 가능해요.
+              전체 플로우 검증은 <code>NEXT_PUBLIC_META_TEST_AD_ACCOUNT_ID</code> 셋팅으로 가능해요.
             </span>
           </p>
           <Button variant="secondary" size="sm" type="button" disabled={!canSkipLaunch} onClick={onSkipLaunch}>

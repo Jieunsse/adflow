@@ -296,7 +296,7 @@ export default function ImageConceptStep(p: Props) {
                 disabled={busy}
                 onClick={() => void suggestAndGenerate(mood)}
               >
-                <Icon name="sparkles" size={13} /> 3컷 다시 만들기
+                3컷 다시 만들기
               </Button>
             </div>
             <p className="m-0 mt-2 text-center font-normal text-[11px] leading-[1.5] text-[var(--w-fg-neutral)]">

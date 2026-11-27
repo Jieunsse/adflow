@@ -24,7 +24,7 @@ function SourceBadge({ source }: { source: "persona" | "ai" }) {
       color: persona ? "var(--w-fg-neutral)" : "var(--w-primary-press)",
       font: "600 11px/1 var(--w-font-sans)", padding: "3px 8px", borderRadius: 20,
     }}>
-      <Icon name={persona ? "users" : "sparkles"} size={10} /> {persona ? "페르소나" : "AI 추천"}
+      <Icon name={persona ? "users" : "target"} size={10} /> {persona ? "페르소나" : "AI 추천"}
     </span>
   );
 }

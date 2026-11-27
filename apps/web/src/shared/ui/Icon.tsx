@@ -5,7 +5,6 @@ export type IconName =
   | "monitor"
   | "spinner"
   | "grid"
-  | "sparkles"
   | "settings"
   | "sun"
   | "moon"
@@ -108,12 +107,6 @@ export default function Icon({
           <rect x="14" y="3" width="7" height="7" rx="1.5" />
           <rect x="3" y="14" width="7" height="7" rx="1.5" />
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
-        </svg>
-      );
-    case "sparkles":
-      return (
-        <svg {...props}>
-          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" />
         </svg>
       );
     case "settings":

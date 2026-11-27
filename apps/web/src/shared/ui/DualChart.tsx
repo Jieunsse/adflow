@@ -66,8 +66,7 @@ export default function DualChart({
             width={barW}
             height={Math.max(0, bh)}
             rx="3"
-            fill="var(--w-primary-normal)"
-            opacity="0.85"
+            fill="var(--w-data-muted)"
           />
         );
       })}

@@ -93,7 +93,7 @@ export const DEMO_SUGGESTIONS: {
   },
   {
     objectiveId: "engagement",
-    iconName: "sparkles",
+    iconName: "heart",
     outcomeLabel: "반응·댓글·공유 키우기",
     title: "사용 후기 참여 캠페인",
     reason: "팔로워 대비 댓글·저장 반응이 활발해요. 참여형 광고로 같은 관심을 더 키우면 자연 도달도 함께 올라가요.",

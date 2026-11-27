@@ -15,11 +15,11 @@ function timeAgo(ts: number): string {
 
 const TYPE_ICON: Record<string, IconName> = {
   launch: "megaphone",
-  opt: "sparkles",
+  opt: "trend-up",
   perf: "message",
   weekly: "doc",
   "ad-status": "bell",
-  "auto-relaunch-ready": "sparkles",
+  "auto-relaunch-ready": "refresh",
   server: "bell",
 };
 

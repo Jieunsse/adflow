@@ -448,18 +448,6 @@ body {
   color: var(--text-muted);
 }
 
-/* ---------- Subtle ambient glow on body for depth ---------- */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 600px 300px at 50% -10%, var(--accent-glow), transparent 70%),
-    radial-gradient(ellipse 400px 200px at 90% 100%, var(--ai-purple-glow), transparent 70%);
-  z-index: 0;
-}
-
 .app-header,
 .app-main {
   position: relative;

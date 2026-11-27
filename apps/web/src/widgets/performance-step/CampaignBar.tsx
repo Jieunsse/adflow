@@ -47,7 +47,7 @@ export default function CampaignBar({ exampleMode, launched, headline, objective
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             {exampleMode
               ? <Chip variant="violet">예시</Chip>
-              : launched!.status === "PAUSED" ? <Chip variant="warn" dot>일시정지</Chip> : <Chip variant="success" dot live>게재 중(또는 검토 중)</Chip>}
+              : launched!.status === "PAUSED" ? <Chip variant="warn">일시정지</Chip> : <Chip variant="success">게재 중(또는 검토 중)</Chip>}
             <Chip variant="violet">{badgeLabel(launched, objective)}</Chip>
             <span className="font-medium text-[12px] leading-none font-mono text-[var(--w-fg-alternative)]">{launched ? launched.campaignId : "120207641834"}</span>
           </div>

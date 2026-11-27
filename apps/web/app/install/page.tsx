@@ -286,8 +286,8 @@ function Step3Credentials({ onSaved, onBack, preview = false }: { onSaved: (appN
           />
         </label>
         {error && (
-          <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-transparent bg-[rgba(255,146,0,0.10)] border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]">
-            <Icon name="warn" size={16} />
+          <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]">
+            <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-cautionary)]" />
             <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>{error}</div>
           </div>
         )}

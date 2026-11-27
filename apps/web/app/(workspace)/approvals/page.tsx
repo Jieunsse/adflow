@@ -207,7 +207,7 @@ function StatusChip({ status }: { status: string }) {
     issue: { label: "이슈", variant: "issue" },
   };
   const d = def[status] ?? { label: status, variant: "neutral" as ChipVariant };
-  return <Chip variant={d.variant} dot>{d.label}</Chip>;
+  return <Chip variant={d.variant}>{d.label}</Chip>;
 }
 
 const OBJECTIVE_VARIANT: Record<string, ChipVariant> = {
@@ -237,7 +237,7 @@ function IssueReasonModal({ campaignName, reason, onClose }: { campaignName: str
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ padding: "26px 26px 8px" }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,66,66,0.10)", color: "var(--w-status-negative)", display: "grid", placeItems: "center", marginBottom: 14 }}>
+          <div style={{ width: 44, height: 44, borderRadius: 12, color: "var(--w-status-negative)", display: "grid", placeItems: "center", marginBottom: 14 }}>
             <Icon name="warn" size={20} />
           </div>
           <h3 style={{ font: "700 17px/1.35 var(--w-font-display)", color: "var(--w-fg-strong)", letterSpacing: "-0.01em", margin: 0 }}>

@@ -312,13 +312,13 @@ function FacebookCard({ memberName, memberImage, tokenExpired, reauthing, onReau
           </div>
           <div className="flex flex-col gap-2.5 items-end flex-none">
             {tokenExpired
-              ? <span className="inline-flex items-center gap-[5px] px-2.5 py-1 rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-negative)] bg-[rgba(255,66,66,0.12)]"><Icon name="warn" size={12} /> 인증 만료</span>
+              ? <span className="inline-flex items-center gap-[5px] font-semibold text-[12px] leading-none text-[var(--w-status-negative)]"><Icon name="warn" size={12} /> 인증 만료</span>
               : <span className="inline-flex items-center gap-[5px] px-[9px] py-[3px] rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-positive)] bg-[rgba(0,191,64,0.10)] dark:bg-[rgba(73,229,125,0.14)] dark:text-[#49e57d]"><span className="w-1.5 h-1.5 rounded-full bg-[var(--w-status-positive)] dark:bg-[#49e57d]" /> 정상</span>}
           </div>
         </div>
         {tokenExpired && (
-          <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "bg-[rgba(255,66,66,0.08)] border border-[rgba(255,66,66,0.22)] text-[var(--w-status-negative)]")}>
-            <Icon name="warn" size={14} />
+          <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]")}>
+            <Icon name="warn" size={14} className="shrink-0 text-[var(--w-status-negative)]" />
             <span style={{ flex: 1 }}><strong>Meta 인증이 만료됐어요.</strong> 재인증해야 광고 집행과 성과 조회를 다시 할 수 있어요.</span>
             <Button variant="danger" size="sm" type="button" onClick={onReauth} disabled={reauthing}><Icon name="refresh" size={13} /> {reauthing ? "이동 중…" : "재인증"}</Button>
           </div>
@@ -355,15 +355,15 @@ function AdAccountCard({ name, id, currency, status, disabled, onChange }: {
           </div>
           <div className="flex flex-col gap-2.5 items-end flex-none">
             {status === "disabled"
-              ? <span className="inline-flex items-center gap-[5px] px-2.5 py-1 rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)] bg-[rgba(255,146,0,0.12)]"><Icon name="warn" size={12} /> 비활성·정지</span>
+              ? <span className="inline-flex items-center gap-[5px] font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)]"><Icon name="warn" size={12} /> 비활성·정지</span>
               : status === "active"
                 ? <span className="inline-flex items-center gap-[5px] px-[9px] py-[3px] rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-positive)] bg-[rgba(0,191,64,0.10)] dark:bg-[rgba(73,229,125,0.14)] dark:text-[#49e57d]"><span className="w-1.5 h-1.5 rounded-full bg-[var(--w-status-positive)] dark:bg-[#49e57d]" /> 활성</span>
                 : null}
           </div>
         </div>
         {status === "disabled" && (
-          <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "bg-[rgba(255,146,0,0.10)] border border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]")}>
-            <Icon name="warn" size={14} />
+          <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]")}>
+            <Icon name="warn" size={14} className="shrink-0 text-[var(--w-status-cautionary)]" />
             <span>이 광고 계정이 <strong>비활성/정지</strong> 상태예요. Meta 광고 관리자에서 결제·정책 위반 등을 확인해 주세요.</span>
           </div>
         )}
@@ -523,7 +523,7 @@ function InstagramCard({ username, id, picture, pageId, igAccessToken, disabled,
           <div className="flex flex-col gap-2.5 items-end flex-none">
             {linked
               ? <span className="inline-flex items-center gap-[5px] px-[9px] py-[3px] rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-positive)] bg-[rgba(0,191,64,0.10)] dark:bg-[rgba(73,229,125,0.14)] dark:text-[#49e57d]"><span className="w-1.5 h-1.5 rounded-full bg-[var(--w-status-positive)] dark:bg-[#49e57d]" /> 연결됨</span>
-              : <span className="inline-flex items-center gap-[5px] px-2.5 py-1 rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)] bg-[rgba(255,146,0,0.12)]"><Icon name="warn" size={12} /> 미연결</span>}
+              : <span className="inline-flex items-center gap-[5px] font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)]"><Icon name="warn" size={12} /> 미연결</span>}
             {linked && !disabled && (
               browseMode ? (
                 <Button variant="ghost" size="sm" type="button" onClick={onBrowseBlock}>
@@ -559,8 +559,8 @@ function InstagramCard({ username, id, picture, pageId, igAccessToken, disabled,
           </div>
         )}
         {linked && !publishAuthorized && !disabled && (
-          <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "bg-[rgba(255,146,0,0.10)] border border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]")}>
-            <Icon name="warn" size={14} />
+          <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]")}>
+            <Icon name="warn" size={14} className="shrink-0 text-[var(--w-status-cautionary)]" />
             <span style={{ flex: 1 }}>게시 권한 토큰이 없어요. <strong>재연결</strong> 후에도 해결 안 되면 <strong>수동 토큰 적용</strong>을 눌러보세요.</span>
             <Button variant="ghost" size="sm" type="button" onClick={onApplyToken} disabled={applyingToken}>
               <Icon name="refresh" size={13} /> {applyingToken ? "적용 중…" : "수동 토큰 적용"}
@@ -619,7 +619,7 @@ function NotionCard({ browseMode, editable, onBrowseBlock }: { browseMode: boole
           <div className="flex flex-col gap-2.5 items-end flex-none">
             {connected
               ? <span className="inline-flex items-center gap-[5px] px-[9px] py-[3px] rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-positive)] bg-[rgba(0,191,64,0.10)] dark:bg-[rgba(73,229,125,0.14)] dark:text-[#49e57d]"><span className="w-1.5 h-1.5 rounded-full bg-[var(--w-status-positive)] dark:bg-[#49e57d]" /> 연결됨</span>
-              : <span className="inline-flex items-center gap-[5px] px-2.5 py-1 rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)] bg-[rgba(255,146,0,0.12)]"><Icon name="warn" size={12} /> 미연결</span>}
+              : <span className="inline-flex items-center gap-[5px] font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)]"><Icon name="warn" size={12} /> 미연결</span>}
             {connected && editable ? (
               <Button variant="ghost" size="sm" type="button" onClick={handleDisconnect} disabled={disconnecting}>
                 <Icon name="link" size={13} /> {disconnecting ? "해제 중…" : "연결 해제"}
@@ -801,7 +801,7 @@ function PickerModal({ kind, title, subtitle, currentId, adAccountId, onClose, o
                     <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
                       <div className="flex items-center gap-2 font-semibold text-[14px] leading-[1.3] text-[var(--w-fg-strong)]">
                         {it.name}
-                        {it.status === "disabled" && <span className="font-semibold text-[10px] leading-none [font-family:var(--w-font-mono)] bg-[rgba(255,146,0,0.12)] text-[var(--w-status-cautionary)] px-1.5 py-[3px] rounded-[4px] tracking-[0.04em]">비활성</span>}
+                        {it.status === "disabled" && <span className="font-semibold text-[10px] leading-none [font-family:var(--w-font-mono)] text-[var(--w-status-cautionary)] tracking-[0.04em]">비활성</span>}
                       </div>
                       <div className="flex items-center gap-1.5 flex-wrap font-medium text-[12px] leading-[1.3] [font-family:var(--w-font-mono)] text-[var(--w-fg-neutral)] mt-1">
                         <span>{maskId(it.id)}</span>

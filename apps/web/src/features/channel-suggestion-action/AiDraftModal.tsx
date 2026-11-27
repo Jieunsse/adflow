@@ -182,7 +182,7 @@ function DraftField({ label, value, hint, onCopy }: { label: string; value: stri
           className="font-semibold text-[12px] text-[var(--w-primary-press)] bg-transparent border-0 cursor-pointer hover:underline"
         >복사</button>
       </div>
-      <div className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-strong)] whitespace-pre-wrap rounded-[10px] border border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)] p-3">
+      <div className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-strong)] whitespace-pre-wrap rounded-[10px] border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] p-3">
         {value}
       </div>
       {hint && <div className="font-medium text-[12px] text-[var(--w-fg-neutral)] mt-1.5">{hint}</div>}

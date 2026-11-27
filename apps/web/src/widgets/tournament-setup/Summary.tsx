@@ -49,7 +49,7 @@ function Lines({ draft, cost, remaining, over }: Pick<Props, "draft" | "cost" | 
         </div>
       )}
       {over && (
-        <div className="flex items-start gap-2 py-2.5 px-3 rounded-lg bg-[var(--w-status-cautionary-soft)] border border-[var(--w-status-cautionary-line)]">
+        <div className="flex items-start gap-2 py-2.5 px-3 rounded-lg border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)]">
           <Icon name="warn" size={14} style={{ color: "var(--w-status-cautionary)", flex: "0 0 auto", marginTop: 1 }} />
           <span className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-strong)]">
             예상 총비용이 남은 금액을 넘어요. 저장은 되지만 게재를 요청할 때 막혀요. 월간 계획의 상한을 먼저 늘려 주세요.

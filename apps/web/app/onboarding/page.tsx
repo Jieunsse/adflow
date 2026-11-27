@@ -90,8 +90,8 @@ function Step1({ onNext, onSkip }: { onNext: () => void; onSkip: () => void }) {
       {status === "authenticated" && !connected && (
         <div className="flex flex-col gap-3">
           {browseMode && (
-            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] bg-[rgba(255,146,0,0.10)] border border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]">
-              <Icon name="warn" size={16} />
+            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]">
+              <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-cautionary)]" />
               <span style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
                 둘러보기 모드예요. 실제 광고 집행을 위해 계정을 연결해주세요.
               </span>

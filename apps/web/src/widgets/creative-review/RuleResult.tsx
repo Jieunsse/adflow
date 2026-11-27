@@ -10,8 +10,8 @@ export function RuleResult({ check, stale }: { check: RuleCheck; stale?: boolean
     <section className="flex flex-col gap-2" aria-label="브랜드 규칙 검사 결과">
       <div className="flex items-center gap-2 flex-wrap">
         <h2 className="m-0 font-bold text-[15px] text-[var(--w-fg-strong)]">브랜드 규칙 검사</h2>
-        <Chip variant={check.blocks > 0 ? "issue" : "live"} dot>{check.blocks > 0 ? `막기 ${check.blocks}개` : "막기 없음"}</Chip>
-        {check.warns > 0 && <Chip variant="paused" dot>경고 {check.warns}개</Chip>}
+        <Chip variant={check.blocks > 0 ? "issue" : "live"}>{check.blocks > 0 ? `막기 ${check.blocks}개` : "막기 없음"}</Chip>
+        {check.warns > 0 && <Chip variant="paused">경고 {check.warns}개</Chip>}
         {stale && <span className="w-caption text-[var(--w-fg-alternative)]">저장하면 새 내용으로 다시 검사해요.</span>}
       </div>
       {check.violations.length === 0 ? (

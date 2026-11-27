@@ -305,7 +305,7 @@ function StoppedCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
       className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] items-center gap-4 rounded-xl cursor-pointer bg-[var(--w-bg-elevated)] border border-[var(--w-status-negative-line)] p-4 outline-none focus-visible:shadow-[0_0_0_3px_var(--w-focus-ring)]"
       style={{ borderLeft: "3px solid var(--w-status-negative)" }}
     >
-      <div className="grid place-items-center shrink-0 rounded-xl w-[50px] h-[50px] text-[var(--w-status-negative)] bg-[var(--w-status-negative-soft)] border border-[var(--w-status-negative-line)]">
+      <div className="grid place-items-center shrink-0 rounded-xl w-[50px] h-[50px] text-[var(--w-status-negative)]">
         <PlugOffIcon size={24} />
       </div>
       <div className="min-w-0 flex flex-col gap-1.5">
@@ -399,7 +399,7 @@ function RunningCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
 
       <div className="min-w-0 flex flex-col gap-2.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <Chip variant="live" dot>자동 진화 중</Chip>
+          <Chip variant="live">자동 진화 중</Chip>
           <span className={`${FONT_MONO} text-[12px] font-bold text-[var(--w-fg-neutral)]`}>{roundsSoFar(t)}라운드째</span>
         </div>
         <div className="font-bold text-[17px] tracking-[-0.01em] text-[var(--w-fg-strong)] truncate">{t.productName}</div>
@@ -450,7 +450,7 @@ function CompletedCard({ t, onOpen, best }: { t: Tournament; onOpen: () => void;
       className="flex flex-col gap-[13px] rounded-2xl cursor-pointer bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] p-[18px] transition-[border-color,box-shadow] duration-150 outline-none hover:border-[rgba(0,102,255,0.35)] hover:shadow-[var(--w-shadow-card)] focus-visible:shadow-[0_0_0_3px_var(--w-focus-ring)]"
     >
       <div className="flex items-center justify-between gap-2.5">
-        <Chip variant={converged ? "live" : "ended"} dot={converged}>{converged ? "수렴 종료" : "완료"}</Chip>
+        <Chip variant={converged ? "live" : "ended"}>{converged ? "수렴 종료" : "완료"}</Chip>
         {best ? (
           <span className="inline-flex items-center gap-1.5 font-bold text-[11px] leading-none tracking-[0.02em] px-[9px] py-[5px] rounded-md text-[#a9740a] bg-[rgba(255,176,38,0.16)] dark:text-[#ffcf6b]"><TrophyIcon size={12} /> 최고 우승작</span>
         ) : (

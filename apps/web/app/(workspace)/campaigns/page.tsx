@@ -37,7 +37,7 @@ const STATUS_DEF: Record<StatusFilter, { label: string; chip: string }> = {
 
 function CampaignStatusChip({ status }: { status: string }) {
   const def = STATUS_DEF[status as StatusFilter] ?? { label: status, chip: "neutral" };
-  return <Chip variant={def.chip as ChipVariant} dot>{def.label}</Chip>;
+  return <Chip variant={def.chip as ChipVariant}>{def.label}</Chip>;
 }
 
 // ADR-030 — 상태칩과 별개의 직교 신호. "의심" 을 항상 포함.

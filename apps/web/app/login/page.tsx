@@ -137,8 +137,8 @@ function LoginContent() {
             </p>
 
             {visibleError && (
-              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-transparent bg-[rgba(255,66,66,0.08)] border-[rgba(255,66,66,0.20)] text-[var(--w-status-negative)]" style={{ marginBottom: 16 }}>
-                <Icon name="warn" size={16} />
+              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]" style={{ marginBottom: 16 }}>
+                <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-negative)]" />
                 <div>
                   <div style={{ font: "700 13px/1.4 var(--w-font-sans)" }}>로그인할 수 없어요</div>
                   <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)", marginTop: 2 }}>{visibleError}</div>
@@ -148,8 +148,8 @@ function LoginContent() {
             )}
 
             {MAINTENANCE ? (
-              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-transparent bg-[rgba(255,146,0,0.10)] border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]">
-                <Icon name="warn" size={16} />
+              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]">
+                <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-cautionary)]" />
                 <div>
                   <div style={{ font: "700 13px/1.4 var(--w-font-sans)" }}>현재 서비스 점검 중</div>
                   <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)", marginTop: 2 }}>Meta 연동 관련 작업이 진행 중이에요. 완료 후 다시 로그인할 수 있어요.</div>
@@ -158,7 +158,7 @@ function LoginContent() {
             ) : (
               <>
                 {facebookAvailable === false ? (
-                  <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)] text-[var(--w-fg-neutral)]">
+                  <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] text-[var(--w-fg-neutral)]">
                     <Icon name="info" size={16} />
                     <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>현재 Facebook 로그인을 사용할 수 없어요. 관리자에게 Meta 앱 설정을 확인해주세요.</div>
                   </div>

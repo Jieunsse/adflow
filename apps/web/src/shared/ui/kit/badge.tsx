@@ -3,17 +3,17 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@shared/lib/cn"
 
-// 상태 배지 (피그마 Status Badge). 색만으로 알리지 않도록 글자를 항상 넣는다.
+// 상태 배지 (피그마 Status Badge). 바탕·테두리 없이 글자만 쓴다. 색만으로 알리지 않도록 글자를 항상 넣는다.
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium",
+  "inline-flex items-center gap-1 text-xs font-semibold",
   {
     variants: {
       variant: {
-        blocked: "border-status-blocked-line bg-status-blocked-bg text-status-blocked-fg",
-        waiting: "border-status-waiting-line bg-status-waiting-bg text-status-waiting-fg",
-        progress: "border-status-progress-line bg-status-progress-bg text-status-progress-fg",
-        done: "border-status-done-line bg-status-done-bg text-status-done-fg",
-        quiet: "border-status-quiet-line bg-status-quiet-bg text-status-quiet-fg",
+        blocked: "text-status-blocked-fg",
+        waiting: "text-status-waiting-fg",
+        progress: "text-status-progress-fg",
+        done: "text-status-done-fg",
+        quiet: "text-status-quiet-fg",
       },
     },
     defaultVariants: {

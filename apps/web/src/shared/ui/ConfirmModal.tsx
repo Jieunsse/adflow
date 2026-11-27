@@ -35,10 +35,6 @@ export default function ConfirmModal({
               width: 44,
               height: 44,
               borderRadius: 12,
-              background:
-                tone === "danger"
-                  ? "rgba(255,66,66,0.10)"
-                  : "var(--w-primary-soft)",
               color:
                 tone === "danger"
                   ? "var(--w-status-negative)"

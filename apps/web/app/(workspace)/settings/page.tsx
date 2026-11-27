@@ -159,7 +159,7 @@ function MeasureTab() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h2 className="m-0 font-bold text-[17px] leading-[1.3] tracking-[-0.012em] text-[var(--w-fg-strong)]">전환 측정</h2>
-              {pixelId ? <Chip variant="success" size="sm" dot>연결됨</Chip> : <Chip variant="warn" size="sm">미설정</Chip>}
+              {pixelId ? <Chip variant="success" size="sm">연결됨</Chip> : <Chip variant="warn" size="sm">미설정</Chip>}
             </div>
             <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1 mb-0">
               구매가 어디서 일어났는지 알아야 ROAS와 손익을 계산할 수 있어요. 연결에서 고른 워크스페이스 Pixel로 코드를 만들어요.
@@ -377,7 +377,7 @@ function GeminiApiKeyCard({ previewMode = false }: { previewMode?: boolean }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="m-0 font-bold text-[17px] leading-[1.3] tracking-[-0.012em] text-[var(--w-fg-strong)]">Gemini API 키</h2>
-            <Chip variant={state?.configured ? "success" : "warn"} size="sm" dot={!!state?.configured}>
+            <Chip variant={state?.configured ? "success" : "warn"} size="sm">
               {state?.configured ? "설정됨" : "미설정"}
             </Chip>
           </div>
@@ -517,7 +517,7 @@ function DangerTab() {
           </div>
           <button
             type="button"
-            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 text-[13px] rounded-lg font-semibold leading-none cursor-pointer border border-transparent bg-[rgba(255,66,66,0.10)] text-[var(--w-status-negative)]"
+            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 text-[13px] rounded-lg font-semibold leading-none cursor-pointer border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-status-negative)]"
             onClick={() => setConfirmClear(true)}
           >
             데이터 삭제
@@ -536,7 +536,7 @@ function DangerTab() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ padding: "26px 26px 8px" }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,66,66,0.10)", color: "var(--w-status-negative)", display: "grid", placeItems: "center", marginBottom: 14 }}><Icon name="warn" size={20} /></div>
+              <div style={{ width: 44, height: 44, borderRadius: 12, color: "var(--w-status-negative)", display: "grid", placeItems: "center", marginBottom: 14 }}><Icon name="warn" size={20} /></div>
               <h3 style={{ font: "700 17px/1.35 var(--w-font-display)", color: "var(--w-fg-strong)", letterSpacing: "-0.01em", margin: 0 }}>로컬 데이터를 삭제할까요?</h3>
               <p style={{ font: "500 13.5px/1.6 var(--w-font-sans)", color: "var(--w-fg-neutral)", margin: "10px 0 0" }}>소재 라이브러리에 저장한 소재도 모두 지워지고 되돌릴 수 없어요. Meta에 집행된 광고는 영향받지 않아요.</p>
             </div>

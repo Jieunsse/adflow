@@ -184,7 +184,7 @@ export function EmptyState({
   return (
     <Card className="text-center py-12 px-8 flex flex-col items-center gap-3">
       {icon && (
-        <div className="w-14 h-14 rounded-full bg-[var(--w-bg-alternative)] grid place-items-center text-[var(--w-fg-neutral)]">
+        <div className="grid place-items-center text-[var(--w-fg-neutral)]">
           {icon}
         </div>
       )}

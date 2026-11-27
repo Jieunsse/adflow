@@ -40,7 +40,7 @@ export default function LaunchStatusPanel({ mutation, onNext }: Props) {
   if (mutation.isError) {
     return (
       <Card className="border-[var(--w-status-negative)] flex flex-col items-center gap-3 p-[28px_20px] text-center">
-        <div className="w-10 h-10 rounded-full bg-[rgba(255,66,66,0.10)] text-[var(--w-status-negative)] grid place-items-center">
+        <div className="w-10 h-10 rounded-full text-[var(--w-status-negative)] grid place-items-center">
           <Icon name="x" size={20} />
         </div>
         <div className="font-bold text-[15px] leading-[1.3] text-[var(--w-fg-strong)]">집행 중 오류가 발생했어요</div>

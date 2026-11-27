@@ -67,7 +67,7 @@ export default function GoalProgressBadge({ top, totalCount, loading }: GoalProg
   return (
     <Card variant="quiet" className="flex items-center justify-between gap-4">
       <div className="flex items-center gap-2.5 min-w-0">
-        <Chip variant={STATUS_CHIP[progress.status]} dot size="sm">
+        <Chip variant={STATUS_CHIP[progress.status]} size="sm">
           {STATUS_LABEL[progress.status]}
         </Chip>
         <span className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] truncate">

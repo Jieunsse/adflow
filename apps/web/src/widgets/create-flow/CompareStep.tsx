@@ -126,7 +126,7 @@ export default function CompareStep(p: Props) {
       </div>
 
       {p.beforeAfter && (
-        <div className="flex items-start gap-2.5 mx-6 mb-3 px-3.5 py-3 rounded-[var(--w-radius-12)] bg-[var(--w-status-positive-soft)] border border-[var(--w-status-positive-line)]">
+        <div className="flex items-start gap-2.5 mx-6 mb-3 px-3.5 py-3 rounded-[var(--w-radius-12)] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)]">
           <Icon name="check" size={15} className="text-[var(--w-status-positive)] mt-0.5 shrink-0" />
           <div className="flex-1 min-w-0">
             <div className="font-semibold text-[13px] leading-[1.4] text-[var(--w-fg-strong)]">

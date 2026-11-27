@@ -90,8 +90,8 @@ export default function ConfirmStep({
         </div>
       )}
       {mutation.isError && (
-        <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[rgba(255,66,66,0.08)] border-[rgba(255,66,66,0.20)] text-[var(--w-status-negative)]" style={{ marginBottom: 12 }}>
-          <Icon name="warn" size={16} />
+        <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]" style={{ marginBottom: 12 }}>
+          <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-negative)]" />
           <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>{mutation.error?.message}</div>
         </div>
       )}

@@ -299,7 +299,7 @@ function CampaignDetailFlow() {
               <div style={{ minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6, flexWrap: "wrap" }}>
                   {c ? (
-                    <Chip variant={(CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.chip ?? "neutral") as ChipVariant} dot>{CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.label ?? c.status}</Chip>
+                    <Chip variant={(CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.chip ?? "neutral") as ChipVariant}>{CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.label ?? c.status}</Chip>
                   ) : (
                     <Skeleton className="h-[22px] w-[70px] rounded-full" />
                   )}
@@ -566,7 +566,7 @@ function AutomationReadinessCard({ readiness, autoPilot, lowPerformance }: { rea
   if (autoPilot?.on) {
     return (
       <Callout tone="positive">
-        <Chip variant="live" dot>자동 운영 중</Chip>
+        <Chip variant="live">자동 운영 중</Chip>
         <div className="font-bold text-[16px] leading-[1.3] text-[var(--w-fg-strong)]" style={{ marginTop: 10 }}>AI가 광고를 자동 운영하고 있어요</div>
         <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]" style={{ margin: "8px 0 12px" }}>성과를 지켜보다 예산·게재를 자동으로 조정해요. 모든 조치는 알림으로 알려드려요.</p>
         {autoPilot.actions.length === 0 ? (
@@ -588,7 +588,7 @@ function AutomationReadinessCard({ readiness, autoPilot, lowPerformance }: { rea
   if (readiness.ready) {
     return (
       <Callout tone="positive">
-        <Chip variant="live" dot>자동화 준비 완료</Chip>
+        <Chip variant="live">자동화 준비 완료</Chip>
         <div className="font-bold text-[16px] leading-[1.3] text-[var(--w-fg-strong)]" style={{ marginTop: 10 }}>AI 자동 운영을 켤 수 있어요</div>
         <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]" style={{ margin: "8px 0 14px" }}>{readiness.reason}</p>
         {autoPilot ? (
@@ -1025,7 +1025,7 @@ function CampaignConfigurationTab({ c, isLoading, campaignId, onRefetch, isAbCam
 
         <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "12px 24px", alignItems: "center" }}>
           <ConfigRow label="캠페인 목표" value={c.goal} />
-          <ConfigRow label="상태" value={<Chip variant={(CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.chip ?? "neutral") as ChipVariant} dot>{CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.label ?? c.status}</Chip>} />
+          <ConfigRow label="상태" value={<Chip variant={(CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.chip ?? "neutral") as ChipVariant}>{CAMPAIGN_STATUS_MAP[c.status as keyof typeof CAMPAIGN_STATUS_MAP]?.label ?? c.status}</Chip>} />
           <ConfigRow label="Campaign ID" value={<span className="font-medium text-[12px] leading-none [font-family:var(--w-font-mono)] text-[var(--w-fg-alternative)]">{campaignId.slice(-10)}</span>} />
         </div>
 

@@ -83,7 +83,7 @@ export default function PlaceholderScreen({ route }: { route: RouteKey }) {
             {m.desc}
           </div>
         </div>
-        <Chip variant="neutral" dot style={{ marginTop: 4 }}>
+        <Chip variant="neutral" style={{ marginTop: 4 }}>
           준비 중
         </Chip>
       </div>

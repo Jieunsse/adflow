@@ -196,7 +196,7 @@ export default function AbTournamentDetailPage() {
           <div className="flex items-center gap-2 mb-1.5">
             <Chip
               variant={beat === "winner-handling" ? "paused" : beat === "done" ? "ended" : "live"}
-              dot
+             
             >
               {beat === "done"
                 ? "완료"

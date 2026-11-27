@@ -45,7 +45,7 @@ export function GoalListCard({
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-bold text-[16px] leading-tight text-[var(--w-fg-strong)] truncate">{goal.name}</span>
             {pace.ahead != null && (
-              <Chip variant={pace.ahead ? "success" : "warn"} dot size="sm">
+              <Chip variant={pace.ahead ? "success" : "warn"} size="sm">
                 {pace.ahead ? "경로보다 앞서요" : "경로보다 뒤처져요"}
               </Chip>
             )}

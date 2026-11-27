@@ -80,9 +80,9 @@ export default function SummaryCard() {
         {browseMode ? (
           <Chip variant="violet">둘러보기 데모</Chip>
         ) : accountConnected ? (
-          <Chip variant="success" dot live>연결됨</Chip>
+          <Chip variant="success">연결됨</Chip>
         ) : (
-          <Chip variant="warn" dot>미연결</Chip>
+          <Chip variant="warn">미연결</Chip>
         )}
       </div>
       <div className="flex flex-col gap-2.5">

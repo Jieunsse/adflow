@@ -149,8 +149,8 @@ function Editor({ id, view }: { id: string; view: CreativeView }) {
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2">
-          {state && <Chip variant={state === "in_review" ? "review" : "neutral"} dot>{EXPERIMENT_STATE_LABEL[state]}</Chip>}
-          {t.creativeReviewedBy && <Chip variant="live" dot>검수 완료</Chip>}
+          {state && <Chip variant={state === "in_review" ? "review" : "neutral"}>{EXPERIMENT_STATE_LABEL[state]}</Chip>}
+          {t.creativeReviewedBy && <Chip variant="live">검수 완료</Chip>}
         </div>
         <h1 className="m-0 font-bold text-[26px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]">소재 만들기 · {t.productName}</h1>
         <p className="m-0 font-medium text-[14px] leading-[1.5] text-[var(--w-fg-neutral)]">

@@ -278,8 +278,8 @@ export default function BoostPostFlow({ onNext }: Props) {
               </div>
             </div>
             {boostMutation.isError && (
-              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[rgba(255,66,66,0.08)] border-[rgba(255,66,66,0.20)] text-[var(--w-status-negative)] mb-3" style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
-                <Icon name="warn" size={16} />{boostMutation.error?.message}
+              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)] mb-3" style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
+                <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-negative)]" />{boostMutation.error?.message}
               </div>
             )}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>

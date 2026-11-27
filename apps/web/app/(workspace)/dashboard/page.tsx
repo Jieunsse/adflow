@@ -306,7 +306,7 @@ export default function DashboardPage() {
         />
 
         {!accountConnected && !browseMode && (
-          <Card className="flex items-center gap-4 border-[var(--w-status-cautionary-line)] bg-[var(--w-status-cautionary-soft)]">
+          <Card className="flex items-center gap-4">
             <Icon name="warn" size={20} className="shrink-0 text-[var(--w-status-cautionary)]" />
             <div className="flex-1">
               <div className="w-h4">광고 계정이 아직 연결되지 않았어요</div>

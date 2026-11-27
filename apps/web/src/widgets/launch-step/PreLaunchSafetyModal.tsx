@@ -53,9 +53,7 @@ export default function PreLaunchSafetyModal({ issues, onClose, onConfirm }: Pro
           <div
             className={cn(
               "w-11 h-11 rounded-xl grid place-items-center mb-3.5",
-              hasBlock
-                ? "bg-[rgba(255,66,66,0.10)] text-[var(--w-status-negative)]"
-                : "bg-[rgba(255,176,32,0.12)] text-[var(--w-status-cautionary)]"
+              hasBlock ? "text-[var(--w-status-negative)]" : "text-[var(--w-status-cautionary)]"
             )}
           >
             <Icon name="warn" size={20} />
@@ -115,12 +113,9 @@ function IssueCard({ issue, onAction }: { issue: ValidationIssue; onAction: (i: 
   const isBlock = issue.severity === "block";
   return (
     <div className={cn(
-      "flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border",
-      isBlock
-        ? "bg-[rgba(255,66,66,0.08)] border-[rgba(255,66,66,0.20)] text-[var(--w-status-negative)]"
-        : "bg-[rgba(255,146,0,0.10)] border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]"
+      "flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)]",
     )}>
-      <Icon name={isBlock ? "warn" : "info"} size={16} />
+      <Icon name={isBlock ? "warn" : "info"} size={16} className={cn("shrink-0", isBlock ? "text-[var(--w-status-negative)]" : "text-[var(--w-status-cautionary)]")} />
       <div className="flex-1">
         <div className="font-semibold text-[14px] leading-[1.4] text-[var(--w-fg-strong)] mb-1">
           {issue.title}

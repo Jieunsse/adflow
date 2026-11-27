@@ -57,7 +57,7 @@ function PickRow({
         <div className="flex items-center gap-2 font-semibold text-[14px] leading-[1.3] text-[var(--w-fg-strong)]">
           {title}
           {badge && (
-            <span className="font-semibold text-[10px] leading-none [font-family:var(--w-font-mono)] bg-[rgba(255,146,0,0.12)] text-[var(--w-status-cautionary)] px-1.5 py-[3px] rounded-[4px] tracking-[0.04em]">
+            <span className="font-semibold text-[10px] leading-none [font-family:var(--w-font-mono)] text-[var(--w-status-cautionary)] tracking-[0.04em]">
               {badge}
             </span>
           )}
@@ -234,8 +234,8 @@ function SetupFlow() {
           )}
 
           {error && (
-            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-transparent bg-[rgba(255,146,0,0.10)] border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]">
-              <Icon name="warn" size={16} />
+            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]">
+              <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-cautionary)]" />
               <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>{error}</div>
             </div>
           )}

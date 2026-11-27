@@ -315,7 +315,7 @@ export default function BriefStep(p: Props) {
             <SummaryField label="우선 고객">{audienceSummary}</SummaryField>
             <SummaryField label="사용할 근거" last>{proofPoints.length ? proofPoints.slice(0, 3).join(" · ") : "저장된 근거 없음"}</SummaryField>
           </div>
-          <div className="mt-auto border-t border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)] p-3.5">
+          <div className="mt-auto border-t border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] p-3.5">
             {(briefStage === 3 || (p.mode === "quick" && briefStage === 2)) ? (
               <>
                 <Button variant="primary" size="lg" type="button" className="w-full" onClick={p.onGenerate}>

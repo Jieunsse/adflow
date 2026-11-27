@@ -392,7 +392,7 @@ function PostsFlow() {
                   </div>
                   <dl className="grid gap-2.5 sm:grid-cols-2">
                     {contextItems.map((item) => (
-                      <div key={item.label} className="min-w-0 rounded-[var(--w-radius-8)] border border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)] px-3.5 py-3">
+                      <div key={item.label} className="min-w-0 rounded-[var(--w-radius-8)] border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] px-3.5 py-3">
                         <dt className="w-overline">{item.label}</dt>
                         <dd className="w-caption mt-1.5 line-clamp-2 !text-[var(--w-fg-normal)]">{item.content}</dd>
                       </div>

@@ -115,7 +115,7 @@ export function GoalTracker({
               {metric === "cpa" ? " 이하로" : "까지"}
             </h1>
             {pace.ahead != null && (
-              <Chip variant={pace.ahead ? "success" : "warn"} dot size="sm">
+              <Chip variant={pace.ahead ? "success" : "warn"} size="sm">
                 {pace.ahead ? "경로보다 앞서요" : "경로보다 뒤처져요"}
               </Chip>
             )}

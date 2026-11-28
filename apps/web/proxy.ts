@@ -110,6 +110,7 @@ export const config = {
     // invite = 고객 초대 링크(로그인 전 화면)
     // signup·verify-email·reset-password·api/client-auth = 고객 가입과 비밀번호 재설정(로그인 전 화면)
     // api/instagram/webhook = Meta 가 세션 없이 부르는 웹훅
-    "/((?!install|api/auth|api/install|api/health|api/client-auth|api/instagram/webhook$|_next/static|_next/image|favicon.ico|icon.svg|opengraph-image|fonts|login|invite|signup|verify-email|reset-password|privacy|terms).*)",
+    // ui-kit = 부품 모아보기(개발 서버에서만 열림, 운영에서는 404)
+    "/((?!install|api/auth|api/install|api/health|api/client-auth|api/instagram/webhook$|_next/static|_next/image|favicon.ico|icon.svg|opengraph-image|fonts|login|invite|signup|verify-email|reset-password|privacy|terms|ui-kit).*)",
   ],
 }

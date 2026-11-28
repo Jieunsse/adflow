@@ -1,6 +1,6 @@
 /* shadcn/ui 색 변수 — 새 디자인 시스템(docs/planning/DesignSystem-adflow.md) 값.
    shadcn 이름(--border, --accent 등)이 레거시 :root 변수와 겹치므로 .adflow 안에만 둔다.
-   Radix 포털도 .adflow 안에 붙인다 (src/shared/ui/Dialog.tsx 의 adflowContainer). */
+   Radix 포털도 .adflow 안에 붙인다 (src/shared/lib/adflow-container.ts). */
 .adflow {
   --background: 0 0% 100%; /* bg/surface #FFFFFF */
   --foreground: 232.5 7.8% 20%; /* fg/default #2F3037 */

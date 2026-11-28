@@ -10,6 +10,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Chip } from "@shared/ui/Chip";
+import { Select } from "@shared/ui/Select";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { useToast } from "@shared/ui/Toast";
 import {
@@ -94,13 +95,11 @@ export default function ClientDetailPage() {
           </div>
         </div>
         <Field label="단계 바꾸기">
-          <select
+          <Select
             value={c.stage}
-            className={INPUT}
-            onChange={(e) => run(clientsApi(`/${id}/stage`, "POST", { stage: e.target.value }), "단계를 바꿨어요")}
-          >
-            {STAGES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-          </select>
+            onChange={(v) => run(clientsApi(`/${id}/stage`, "POST", { stage: v }), "단계를 바꿨어요")}
+            options={STAGES.map((s) => ({ value: s.key, label: s.label }))}
+          />
         </Field>
       </div>
 
@@ -144,10 +143,11 @@ function ClientForm({ c, fields, onSave }: { c: Client; fields: "overview" | "co
           {text("contact", "연락처")}
           {text("industry", "업종")}
           <Field label="문의 경로">
-            <select value={v.inquirySource ?? ""} onChange={(e) => set("inquirySource", e.target.value || undefined)} className={INPUT}>
-              <option value="">고르지 않음</option>
-              {INQUIRY_SOURCES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-            </select>
+            <Select
+              value={v.inquirySource ?? ""}
+              onChange={(val) => set("inquirySource", val || undefined)}
+              options={[{ value: "", label: "고르지 않음" }, ...INQUIRY_SOURCES.map((s) => ({ value: s.key, label: s.label }))]}
+            />
           </Field>
           {text("managerEmail", "담당 직원 이메일")}
           {text("nextAction", "다음 할 일")}
@@ -160,18 +160,18 @@ function ClientForm({ c, fields, onSave }: { c: Client; fields: "overview" | "co
       ) : (
         <>
           <Field label="상품">
-            <select value={v.product ?? ""} onChange={(e) => set("product", (e.target.value || undefined) as Client["product"])} className={INPUT}>
-              <option value="">고르지 않음</option>
-              <option value="light">라이트</option>
-              <option value="standard">스탠다드</option>
-            </select>
+            <Select
+              value={v.product ?? ""}
+              onChange={(val) => set("product", (val || undefined) as Client["product"])}
+              options={[{ value: "", label: "고르지 않음" }, { value: "light", label: "라이트" }, { value: "standard", label: "스탠다드" }]}
+            />
           </Field>
           <Field label="청구 방식">
-            <select value={v.billingType ?? ""} onChange={(e) => set("billingType", (e.target.value || undefined) as Client["billingType"])} className={INPUT}>
-              <option value="">고르지 않음</option>
-              <option value="prepaid">선불</option>
-              <option value="postpaid">후불</option>
-            </select>
+            <Select
+              value={v.billingType ?? ""}
+              onChange={(val) => set("billingType", (val || undefined) as Client["billingType"])}
+              options={[{ value: "", label: "고르지 않음" }, { value: "prepaid", label: "선불" }, { value: "postpaid", label: "후불" }]}
+            />
           </Field>
           {text("monthlyPrice", "월 정가 (원)", "number")}
           {text("contractStart", "시작일", "date")}

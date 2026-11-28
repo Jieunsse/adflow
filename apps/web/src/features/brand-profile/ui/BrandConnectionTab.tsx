@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@shared/ui/Button";
+import { Select } from "@shared/ui/Select";
 import { useToast } from "@shared/ui/Toast";
 import { cn } from "@shared/lib/cn";
 import { fetchPickerList, workspaceKeys, type PickerItem } from "@entities/workspace/api";
@@ -144,16 +145,19 @@ export default function BrandConnectionTab({ brandId, brandName, nameOf }: { bra
             <div className="flex flex-col gap-3 pt-3 border-t border-[var(--w-line-normal)]">
               <p className="m-0 text-[13px] font-semibold">고른 계정: {account.name} <span className="font-medium text-[var(--w-fg-neutral)]">{account.id}</span></p>
               <label className="flex flex-col gap-1 text-[13px] font-semibold">페이지
-                <select className={input} value={pageId} onChange={(e) => setPageId(e.target.value)}>
-                  <option value="">페이지를 골라 주세요</option>
-                  {(pagesQ.data ?? []).map((p: PickerItem) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                </select>
+                <Select
+                  value={pageId}
+                  onChange={setPageId}
+                  placeholder="페이지를 골라 주세요"
+                  options={(pagesQ.data ?? []).map((p: PickerItem) => ({ value: p.id, label: p.name }))}
+                />
               </label>
               <label className="flex flex-col gap-1 text-[13px] font-semibold">픽셀 (선택)
-                <select className={input} value={pixelId} onChange={(e) => setPixelId(e.target.value)}>
-                  <option value="">나중에 고르기</option>
-                  {(pixelsQ.data ?? []).map((p: PickerItem) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                </select>
+                <Select
+                  value={pixelId}
+                  onChange={setPixelId}
+                  options={[{ value: "", label: "나중에 고르기" }, ...(pixelsQ.data ?? []).map((p: PickerItem) => ({ value: p.id, label: p.name }))]}
+                />
               </label>
               {error && <p role="alert" className="m-0 text-[13px] text-[var(--w-status-negative)]">{error}</p>}
               <div className="flex gap-2">

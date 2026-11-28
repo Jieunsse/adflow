@@ -8,6 +8,7 @@ import Icon from "@shared/ui/Icon";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Chip } from "@shared/ui/Chip";
+import { Select } from "@shared/ui/Select";
 import { ChartLegend } from "@shared/ui/DualChart";
 import { fmtKRW, shortDate, campaignRunDays } from "@shared/lib/format";
 import { campaignKeys, fetchCampaigns } from "@entities/campaign/api";
@@ -201,7 +202,7 @@ export default function AnalysisPage() {
 }
 
 function SelectControl({ label, icon, value, options, onChange }: { label: string; icon: "calendar" | "target" | "monitor"; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void }) {
-  return <label className="inline-flex h-9 max-w-[260px] items-center rounded-[var(--w-radius-8)] border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] px-3 text-[var(--w-fg-normal)]"><Icon name={icon} size={14} className="mr-1.5 shrink-0" /><select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="w-label min-w-0 flex-1 appearance-none truncate bg-transparent pr-1 outline-none">{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select><Icon name="chev-down" size={13} className="shrink-0" /></label>;
+  return <div className="max-w-[260px]"><Select size="sm" icon={icon} aria-label={label} value={value} onChange={onChange} options={options} /></div>;
 }
 
 function SortableHeader({ label, column, active, dir, onClick }: { label: string; column: SortKey; active: SortKey; dir: SortDir; onClick: (column: SortKey) => void }) {

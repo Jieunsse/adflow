@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@shared/ui/Button";
+import { Select } from "@shared/ui/Select";
 import { useToast } from "@shared/ui/Toast";
 import { fetchBrandConnection } from "../model/brandConnection";
 import { brandOverviewKey, personName } from "../model/brandOverview";
@@ -49,10 +50,14 @@ export default function BrandManagerTab({ brandId, isLead }: { brandId: string; 
       <div className={card}>
         <h2 className="m-0 font-bold text-[16px] text-[var(--w-fg-strong)]">담당 직원</h2>
         {isLead ? (
-          <select aria-label="담당 직원" className={input} value={connQ.data?.managerEmail ?? ""} disabled={manager.isPending} onChange={(e) => e.target.value && manager.mutate(e.target.value)}>
-            <option value="">담당 직원을 골라 주세요</option>
-            {staff.map((m) => <option key={m.email} value={m.email}>{m.email} ({m.role})</option>)}
-          </select>
+          <Select
+            aria-label="담당 직원"
+            value={connQ.data?.managerEmail ?? ""}
+            disabled={manager.isPending}
+            onChange={(v) => manager.mutate(v)}
+            placeholder="담당 직원을 골라 주세요"
+            options={staff.map((m) => ({ value: m.email, label: `${m.email} (${m.role})` }))}
+          />
         ) : (
           <>
             <p className="m-0 text-[14px] font-semibold">{personName(connQ.data?.managerEmail)}</p>

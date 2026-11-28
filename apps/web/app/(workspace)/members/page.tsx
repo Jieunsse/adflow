@@ -9,6 +9,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Icon from "@shared/ui/Icon";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
+import { Select } from "@shared/ui/Select";
 import { useToast } from "@shared/ui/Toast";
 import { cn } from "@shared/lib/cn";
 import { fetchMembers, membersKey, removeMember, type MemberRow } from "@features/brand-profile/model/brandMembers";
@@ -65,10 +66,12 @@ export default function MembersPage() {
           <div className="flex flex-wrap gap-2">
             <label className="sr-only" htmlFor="staff-email">직원 이메일</label>
             <input id="staff-email" type="email" className={cn(input, "flex-1 min-w-[240px]")} placeholder="직원 이메일" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <label className="sr-only" htmlFor="staff-role">역할</label>
-            <select id="staff-role" className={input} value={role} onChange={(e) => setRole(e.target.value)}>
-              {STAFF_ROLES.filter((r) => r !== "팀장").map((r) => <option key={r} value={r}>{r}</option>)}
-            </select>
+            <Select
+              aria-label="역할"
+              value={role}
+              onChange={setRole}
+              options={STAFF_ROLES.filter((r) => r !== "팀장").map((r) => ({ value: r, label: r }))}
+            />
             <Button variant="primary" type="button" disabled={!email || save.isPending} onClick={() => save.mutate({ e: email, r: role }, { onSuccess: () => setEmail("") })}>추가하기</Button>
           </div>
           <p className="m-0 text-[12px] text-[var(--w-fg-neutral)]">추가한 이메일로 안내 메일을 보내요. 그 이메일의 Facebook 계정으로 로그인하면 들어올 수 있어요.</p>
@@ -97,10 +100,14 @@ export default function MembersPage() {
                   </td>
                   <td className="px-4 py-3 border-b border-[var(--w-line-alternative)]">
                     {editable ? (
-                      <select aria-label={`${m.email} 역할`} className={cn(input, "py-1.5")} value={m.role} disabled={save.isPending}
-                        onChange={(e) => save.mutate({ e: m.email, r: e.target.value })}>
-                        {STAFF_ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
-                      </select>
+                      <Select
+                        size="sm"
+                        aria-label={`${m.email} 역할`}
+                        value={m.role}
+                        disabled={save.isPending}
+                        onChange={(r) => save.mutate({ e: m.email, r })}
+                        options={STAFF_ROLES.map((r) => ({ value: r, label: r }))}
+                      />
                     ) : (
                       <span className="font-semibold text-[13px]">{m.role}</span>
                     )}

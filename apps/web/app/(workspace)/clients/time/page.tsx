@@ -10,6 +10,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Chip } from "@shared/ui/Chip";
+import { Select } from "@shared/ui/Select";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { useToast } from "@shared/ui/Toast";
 import { useBrandProfileStorage } from "@features/brand-profile/model/useBrandProfileStorage";
@@ -94,30 +95,27 @@ export default function TimePage() {
             editingId === e.id ? (
               <div key={e.id} className="flex items-center gap-3 font-medium text-[13px] border-b border-[var(--w-line-normal)] pb-2 flex-wrap">
                 <span className="w-24">{e.workDate}</span>
-                <select
+                <Select
+                  size="sm"
                   aria-label="브랜드"
                   value={draft.brandProfileId}
-                  onChange={(ev) => setDraft({ ...draft, brandProfileId: ev.target.value })}
-                  className="rounded-lg border border-[var(--w-line-normal)] p-2 text-[13px]"
-                >
-                  {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                </select>
-                <select
+                  onChange={(v) => setDraft({ ...draft, brandProfileId: v })}
+                  options={profiles.map((p) => ({ value: p.id, label: p.name ?? "이름 없는 브랜드" }))}
+                />
+                <Select
+                  size="sm"
                   aria-label="작업 단계"
                   value={draft.stage}
-                  onChange={(ev) => setDraft({ ...draft, stage: ev.target.value })}
-                  className="rounded-lg border border-[var(--w-line-normal)] p-2 text-[13px]"
-                >
-                  {TIME_STAGES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-                </select>
-                <select
+                  onChange={(v) => setDraft({ ...draft, stage: v })}
+                  options={TIME_STAGES.map((s) => ({ value: s.key, label: s.label }))}
+                />
+                <Select
+                  size="sm"
                   aria-label="시간"
-                  value={draft.minutes}
-                  onChange={(ev) => setDraft({ ...draft, minutes: Number(ev.target.value) })}
-                  className="rounded-lg border border-[var(--w-line-normal)] p-2 text-[13px]"
-                >
-                  {ALL_MINUTES.map((m) => <option key={m} value={m}>{hours(m)}</option>)}
-                </select>
+                  value={String(draft.minutes)}
+                  onChange={(v) => setDraft({ ...draft, minutes: Number(v) })}
+                  options={ALL_MINUTES.map((m) => ({ value: String(m), label: hours(m) }))}
+                />
                 <span className="ml-auto flex gap-2">
                   <Button variant="secondary" type="button" onClick={() => setEditingId(null)}>취소</Button>
                   <Button variant="primary" type="button" onClick={saveEdit}>저장하기</Button>

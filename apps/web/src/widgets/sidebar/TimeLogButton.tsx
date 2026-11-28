@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import Icon from "@shared/ui/Icon";
+import { Select } from "@shared/ui/Select";
 import { useToast } from "@shared/ui/Toast";
 import { useBrandProfileStorage } from "@features/brand-profile/model/useBrandProfileStorage";
 import { QUICK_MINUTES, TIME_STAGES, hours, timeApi } from "@entities/time-entry/model";
@@ -47,13 +48,13 @@ export default function TimeLogButton() {
         <div className="absolute bottom-10 left-0 z-50 w-[280px] p-3 rounded-xl bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] shadow-[var(--w-shadow-emphasize)] flex flex-col gap-2.5">
           <label className="flex flex-col gap-1 font-semibold text-[12px] text-[var(--w-fg-neutral)]">
             브랜드
-            <select
+            <Select
+              size="sm"
               value={brand ?? ""}
-              onChange={(e) => setBrandId(e.target.value)}
-              className="rounded-lg border border-[var(--w-line-normal)] p-2 text-[13px] font-medium text-[var(--w-fg-strong)]"
-            >
-              {profiles.map((p) => <option key={p.id} value={p.id}>{p.name ?? "이름 없는 브랜드"}</option>)}
-            </select>
+              onChange={setBrandId}
+              placeholder="브랜드를 골라 주세요"
+              options={profiles.map((p) => ({ value: p.id, label: p.name ?? "이름 없는 브랜드" }))}
+            />
           </label>
           <div className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">무엇을 했나요</div>
           <div className="flex flex-wrap gap-1.5">

@@ -11,6 +11,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Chip } from "@shared/ui/Chip";
+import { Select } from "@shared/ui/Select";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { useToast } from "@shared/ui/Toast";
 import { useBrandProfileStorage } from "@features/brand-profile/model/useBrandProfileStorage";
@@ -37,7 +38,6 @@ const TABS: { key: Tab; label: string }[] = [
 ];
 
 const STALE_MS = 7 * 24 * 60 * 60 * 1000;
-const SELECT = "rounded-lg border border-[var(--w-line-normal)] p-2 text-[13px] font-medium text-[var(--w-fg-strong)] bg-[var(--w-bg-elevated)]";
 
 async function send(url: string, method: "PUT" | "POST", body?: object): Promise<void> {
   const res = await fetch(url, {
@@ -134,26 +134,41 @@ export default function LearningsPage() {
 
       {tab !== "history" && (
         <div className="flex gap-2 flex-wrap items-center">
-          <label className="sr-only" htmlFor="f-axis">바꾼 요소</label>
-          <select id="f-axis" className={SELECT} value={filters.axis} onChange={(e) => setFilters({ ...filters, axis: e.target.value as Filters["axis"] })}>
-            <option value="all">바꾼 요소 전체</option>
-            <option value="headline">헤드라인</option>
-            <option value="primary_text">본문</option>
-          </select>
-          <label className="sr-only" htmlFor="f-result">결과</label>
-          <select id="f-result" className={SELECT} value={filters.result} onChange={(e) => setFilters({ ...filters, result: e.target.value as Filters["result"] })}>
-            <option value="all">결과 전체</option>
-            <option value="won">이김</option>
-            <option value="no_difference">차이 없음</option>
-            <option value="unjudgeable">판정 불가</option>
-          </select>
-          <label className="sr-only" htmlFor="f-period">기간</label>
-          <select id="f-period" className={SELECT} value={filters.period} onChange={(e) => setFilters({ ...filters, period: e.target.value as Filters["period"] })}>
-            <option value="all">기간 전체</option>
-            <option value="30">최근 30일</option>
-            <option value="90">최근 90일</option>
-            <option value="365">최근 1년</option>
-          </select>
+          <Select
+            size="sm"
+            aria-label="바꾼 요소"
+            value={filters.axis}
+            onChange={(v) => setFilters({ ...filters, axis: v as Filters["axis"] })}
+            options={[
+              { value: "all", label: "바꾼 요소 전체" },
+              { value: "headline", label: "헤드라인" },
+              { value: "primary_text", label: "본문" },
+            ]}
+          />
+          <Select
+            size="sm"
+            aria-label="결과"
+            value={filters.result}
+            onChange={(v) => setFilters({ ...filters, result: v as Filters["result"] })}
+            options={[
+              { value: "all", label: "결과 전체" },
+              { value: "won", label: "이김" },
+              { value: "no_difference", label: "차이 없음" },
+              { value: "unjudgeable", label: "판정 불가" },
+            ]}
+          />
+          <Select
+            size="sm"
+            aria-label="기간"
+            value={filters.period}
+            onChange={(v) => setFilters({ ...filters, period: v as Filters["period"] })}
+            options={[
+              { value: "all", label: "기간 전체" },
+              { value: "30", label: "최근 30일" },
+              { value: "90", label: "최근 90일" },
+              { value: "365", label: "최근 1년" },
+            ]}
+          />
         </div>
       )}
 

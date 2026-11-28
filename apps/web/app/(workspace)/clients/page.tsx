@@ -12,6 +12,7 @@ import { SegControl } from "@shared/ui/SegControl";
 import { Button } from "@shared/ui/Button";
 import { Card } from "@shared/ui/Card";
 import { Chip } from "@shared/ui/Chip";
+import { Select } from "@shared/ui/Select";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { useToast } from "@shared/ui/Toast";
 import { INQUIRY_SOURCES, STAGES, clientsApi, stageLabel, type Client, type ClientStage, type ClientView } from "@entities/client/model";
@@ -86,9 +87,7 @@ export default function ClientsPage() {
           </label>
           <label className="flex flex-col gap-1 font-semibold text-[13px] text-[var(--w-fg-strong)]">
             문의 경로
-            <select value={source} onChange={(e) => setSource(e.target.value)} className="rounded-lg border border-[var(--w-line-normal)] p-2.5 text-[14px] font-medium">
-              {INQUIRY_SOURCES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-            </select>
+            <Select value={source} onChange={setSource} options={INQUIRY_SOURCES.map((s) => ({ value: s.key, label: s.label }))} />
           </label>
           <Button variant="secondary" type="button" onClick={() => setAdding(false)}>취소</Button>
           <Button variant="primary" type="button" disabled={!name.trim()} onClick={add}>추가하기</Button>

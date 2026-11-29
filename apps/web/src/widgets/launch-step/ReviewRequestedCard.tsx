@@ -125,7 +125,7 @@ export default function ReviewRequestedCard({ onRestart }: { onRestart: () => vo
               {creative.state.headline}
             </div>
             <div className="font-normal text-[12px] leading-[1.6] text-[var(--w-fg-neutral)]">
-              {channels.join(" · ")} · 하루 {fmt(budget)}원 · {shortDate(start)}–{shortDate(end)}
+              {channels.join(", ")}에 하루 {fmt(budget)}원, {shortDate(start)}–{shortDate(end)}
             </div>
           </div>
         </div>

@@ -11,7 +11,7 @@ describe("mergePersonaTargeting", () => {
     });
   });
 
-  it("연령·성별 비우면(undefined) AI 추천 사용", () => {
+  it("연령과 성별 비우면(undefined) AI 추천 사용", () => {
     const r = mergePersonaTargeting(ai, { ageMin: undefined, ageMax: undefined, genders: undefined });
     expect(r.targeting).toEqual(ai);
     expect(r.source).toEqual({ age: "ai", gender: "ai" });

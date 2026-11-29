@@ -149,7 +149,7 @@ export const SPECS: SeedSpec[] = [
     },
     mutations: [
       { field: "headline", value: "당기는 피부, 오늘부터 촉촉하게", outcome: "win" },
-      { field: "primaryText", value: "무향·무색소로 자극은 줄이고 수분은 그대로. 민감성 피부를 위한 비건 수분 크림이에요.", outcome: "win" },
+      { field: "primaryText", value: "무향 무색소로 자극은 줄이고 수분은 그대로. 민감성 피부를 위한 비건 수분 크림이에요.", outcome: "win" },
       { field: "headline", value: "민감한 피부를 위한 비건 수분 크림", outcome: "hold" },
       { field: "primaryText", value: "출시 첫 달 재구매율 절반 이상. 민감성 피부 고객이 다시 찾는 수분 크림이에요.", outcome: "win" },
     ],
@@ -171,7 +171,7 @@ export const SPECS: SeedSpec[] = [
     },
     mutations: [
       { field: "headline", value: "예민한 피부, 순하게 정돈하기", outcome: "win" },
-      { field: "primaryText", value: "무향·무색소 비건 토너로 데일리 케어를 가볍게. 산뜻하게 스며들어 다음 단계가 편해져요.", outcome: "hold" },
+      { field: "primaryText", value: "무향 무색소 비건 토너로 데일리 케어를 가볍게. 산뜻하게 스며들어 다음 단계가 편해져요.", outcome: "hold" },
       { field: "headline", value: "매일 쓰는 토너, 순한 게 좋으니까", outcome: "win" },
     ],
     finalStatus: "completed",
@@ -192,7 +192,7 @@ export const SPECS: SeedSpec[] = [
     },
     mutations: [
       { field: "headline", value: "당김 없는 세안, 약산성으로", outcome: "win" },
-      { field: "primaryText", value: "무향·무색소로 자극은 줄이고, 노폐물은 부드럽게. 민감한 피부를 위한 비건 클렌저예요.", outcome: "hold" },
+      { field: "primaryText", value: "무향 무색소로 자극은 줄이고, 노폐물은 부드럽게. 민감한 피부를 위한 비건 클렌저예요.", outcome: "hold" },
       { field: "headline", value: "민감한 피부도 편한 데일리 클렌저", outcome: "win" },
     ],
     finalStatus: "running",
@@ -214,7 +214,7 @@ export const SPECS: SeedSpec[] = [
     },
     mutations: [
       { field: "headline", value: "클렌징 한 번에 끝, 비건 오일", outcome: "hold" },
-      { field: "primaryText", value: "무향·무색소 식물성 오일로 자극은 줄이고 세정력은 그대로. 민감한 피부도 편하게 쓸 수 있어요.", outcome: "win" },
+      { field: "primaryText", value: "무향 무색소 식물성 오일로 자극은 줄이고 세정력은 그대로. 민감한 피부도 편하게 쓸 수 있어요.", outcome: "win" },
       { field: "headline", value: "막 없이 깔끔한 비건 클렌징 오일", outcome: "win" },
     ],
     finalStatus: "running",
@@ -280,7 +280,7 @@ export const SPECS: SeedSpec[] = [
     },
     mutations: [
       { field: "headline", value: "갈라지는 입술, 촉촉하게 채워요", outcome: "win" },
-      { field: "primaryText", value: "식물성 보습 성분으로 하루 종일 촉촉하게. 무향·무색소라 민감한 입술도 편하게 발라요.", outcome: "hold" },
+      { field: "primaryText", value: "식물성 보습 성분으로 하루 종일 촉촉하게. 무향 무색소라 민감한 입술도 편하게 발라요.", outcome: "hold" },
     ],
     finalStatus: "running",
     championConfirmed: true,
@@ -304,7 +304,7 @@ export const SPECS: SeedSpec[] = [
     },
     mutations: [
       { field: "headline", value: "푸석한 눈가, 탄력 있게 채워요", outcome: "win" },
-      { field: "primaryText", value: "무향·무색소로 자극은 줄이고 탄력은 그대로. 민감한 눈가를 위한 비건 아이크림이에요.", outcome: "hold" },
+      { field: "primaryText", value: "무향 무색소로 자극은 줄이고 탄력은 그대로. 민감한 눈가를 위한 비건 아이크림이에요.", outcome: "hold" },
       { field: "headline", value: "민감한 눈가를 위한 비건 아이크림", outcome: "hold" },
     ],
     finalStatus: "completed",

@@ -39,7 +39,7 @@ export default function WorkspaceNav() {
           <Icon name="grid" size={20} />
         </button>
         <Link href="/dashboard" className="flex items-center gap-2 no-underline">
-          <span className="w-7 h-7 rounded-lg bg-[linear-gradient(135deg,#0066ff_0%,#6541f2_55%,#00bdde_100%)] grid place-items-center text-white font-extrabold text-[15px] leading-none tracking-[-0.02em]">
+          <span className="w-7 h-7 rounded-lg bg-[var(--w-primary-normal)] grid place-items-center text-white font-extrabold text-[15px] leading-none tracking-[-0.02em]">
             A
           </span>
           <span className="[font-family:var(--w-font-display)] font-extrabold text-[17px] leading-none tracking-[-0.022em] text-[var(--w-fg-strong)]">

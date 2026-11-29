@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { AccountGoal, Goal } from "@entities/insights/goal";
 import { seedDemoIfEmpty } from "@features/brand-profile/model/seed-demo";
+import { ACTIVE_BRAND_EVENT } from "./brandConnection";
 import type { SopSection } from "./policy";
 import {
   brandProfiles,
@@ -106,6 +107,13 @@ export function useBrandProfileStorage(seedDemo = false) {
     if (seedDemo) seedDemoIfEmpty();
     setActiveIdState(getActiveId());
   }, [seedDemo]);
+
+  // 서버에 기억된 선택이 늦게 도착하거나 다른 곳에서 바뀌면 따라간다.
+  useEffect(() => {
+    const sync = () => setActiveIdState(getActiveId());
+    window.addEventListener(ACTIVE_BRAND_EVENT, sync);
+    return () => window.removeEventListener(ACTIVE_BRAND_EVENT, sync);
+  }, []);
 
   const profiles = useProfilesReactive();
 

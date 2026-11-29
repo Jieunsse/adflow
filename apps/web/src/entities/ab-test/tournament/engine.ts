@@ -68,8 +68,21 @@ export type TourRound = {
   adSetIds?: [string, string]; // ad_studies SPLIT_TEST 셀별 AdSet(A=챔피언·B=챌린저). 데모는 미사용
   studyId?: string; // Meta ad study(SPLIT_TEST) ID — KpiSource 가 Meta verdict 를 조회하는 키. 데모는 미사용
   launchedAt?: string; // 실 게재 시각 ISO — cron 이 MIN_ROUND_DAYS 경과 판정에 사용. 데모는 fastForwardDays 사용
-  status: "running" | "settled";
+  // unjudgeable = 기간이 끝났는데 노출이 모자라 판정하지 못함 (정책서 13.3). 실 게재만 생긴다
+  status: "running" | "settled" | "unjudgeable";
+  impressionShortfall?: number; // 판정까지 모자란 소재별 노출 수 (실 게재, 폴러가 채움)
+  spendToDate?: number; // 두 소재 합 누적 광고비 (실 게재, 폴러가 채움)
   hypothesis?: Hypothesis; // ADR-044 — 이 라운드가 검증하는 가설. 동인은 hypothesis.lever, axis 는 표시 파생 유지
+};
+
+export type LaunchRequest = {
+  status: "pending" | "launching" | "failed" | "rejected";
+  requestedBy?: string;
+  requestedAt?: string;
+  decidedBy?: string;
+  decidedAt?: string;
+  rejectReason?: string;
+  aiConfirmedBy?: string; // AI 생성 표시를 확인한 사람
 };
 
 // ADR-054 — 완전 무인화: manual-n 폐기, auto 단일. 와이어 형태 동결이라 필드는 유지하되 값은 항상 auto
@@ -103,6 +116,24 @@ export type TournamentDelivery = {
   imageDataUrl?: string; // 공통 이미지 (axis≠image 라운드용)
 };
 
+// 실험 상태 (정책서 9.5). 새 화면이 만든 실험에만 있다 — 예전 실험은 undefined.
+export type ExperimentState =
+  | "drafting"
+  | "creative_prep"
+  | "in_review"
+  | "awaiting_approval"
+  | "rejected"
+  | "meta_review"
+  | "meta_rejected"
+  | "running"
+  | "paused"
+  | "decided"
+  | "undecidable"
+  | "cancelled";
+
+// 바꾸는 요소 (정책서 9.2). 1차는 형식·쇼츠 없음.
+export type ChangeElement = "headline" | "primary_text" | "image" | "cta";
+
 export type Tournament = {
   id: string;
   brandProfileId: string;
@@ -119,6 +150,8 @@ export type Tournament = {
   championSourceName?: string; // existing 일 때 원본 캠페인명 (provenance 표기용)
   championConfirmed?: boolean; // 출발 광고 승인 결정 지점 통과 여부
   pendingChallenger?: TourVariant; // 결정 대기 중인 챌린저 제안 (게재 전)
+  // 다음 실험 게재 요청과 승인 (기능 7). 게재에 성공하면 초안과 함께 사라진다
+  launchRequest?: LaunchRequest;
   pendingHypothesis?: Hypothesis; // ADR-044 — pendingChallenger 와 짝인 가설 (게재 시 라운드로 이동)
   prohibitedWords?: string[]; // ADR-054 — 브랜드 금칙어. 챌린저 생성 Gemini 프롬프트에 주입해 구조 차단(브레이크 X)
   brandDescription?: string; // 셋업 시 고른 브랜드 컨텍스트 — 라운드별 Gemini 주입
@@ -131,6 +164,21 @@ export type Tournament = {
   completionReason?: "converged" | "budget-exhausted" | "cap-reached"; // ADR-061 — done 카드 sub-state. completed 종결 경로별 사유.
   createdAt: string;
   delivery?: TournamentDelivery; // 실 게재 봉투 (ADR-038). 데모는 undefined — 시뮬 경로
+  stopReason?: "spend_anomaly" | "monthly_cap"; // 광고비 자동 멈춤 이유 (정책서 12.1). 멈춘 동안 lastError 에 안내 문구
+  // 실험 (기능 1) — 새 실험 만들기 화면이 채운다.
+  hypothesisText?: string; // 가설 한 줄
+  changeElement?: ChangeElement; // 바꾸는 요소 하나
+  planMonth?: string; // 월간 계획의 달 YYYY-MM
+  bundleIndex?: number; // 그 계획 안 묶음 번호
+  experimentDays?: number; // 실험 기간(일)
+  experimentState?: ExperimentState;
+  periodExtended?: boolean; // 판정 불가 뒤 기간·예산을 한 번 늘렸는지
+  // 소재 (기능 2) — 도전 소재를 만든 AI, 사람이 고쳤는지, 검수 기록
+  creativeAi?: string;
+  creativeHumanEdited?: boolean;
+  creativeRequestedBy?: string;
+  creativeReviewedBy?: string;
+  creativeReviewedAt?: string;
   lastError?: string; // ADR-053 — cron 라운드 게재 실패의 한국어 메시지. 있으면 자동 진행 중단 + 상세 배너
 };
 

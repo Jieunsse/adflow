@@ -5,7 +5,6 @@
 // 막대는 경과 시간 기반 추정(약 4초)이고, 라벨도 그렇게 말한다 — 가짜 진행률을 만들지 않는다.
 
 import { useEffect, useState } from "react";
-import Icon from "@shared/ui/Icon";
 import { Skeleton } from "@shared/ui/Skeleton";
 import { recommendedHooks, COPY_HOOK_MAP, type ObjectiveId } from "@entities/creative/options";
 import { PanelCard, VerLabel } from "./parts";
@@ -29,7 +28,7 @@ export default function GeneratingPanel({ outcome }: { outcome: ObjectiveId | nu
     <div className="w-[404px] mx-auto bg-[var(--w-bg-alternative)] rounded-[var(--w-radius-16)] p-[18px]">
       <div className="flex items-center gap-2 mb-3.5">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-full bg-[var(--w-accent-violet-soft)] text-[var(--w-accent-violet)] font-semibold text-[12px] leading-[1.3]">
-          <Icon name="sparkles" size={12} /> 3안 생성 중 · 약 4초
+          3안 생성 중 (약 4초)
         </span>
         <span className="flex-1" />
         <span className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)]">0 / 3 완료</span>

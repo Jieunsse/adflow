@@ -121,7 +121,7 @@ export function IgPostPreview({
       </div>
 
       {headline && (
-        <div className="flex items-center gap-2 px-3 py-2.5 bg-[var(--w-bg-neutral)] border-t border-[var(--w-line-normal)]">
+        <div className="flex items-center gap-2 px-3 py-2.5 bg-[var(--w-bg-elevated)] border-t border-[var(--w-line-normal)]">
           <div className="min-w-0 flex-1 text-[13px] font-semibold text-[var(--w-fg-strong)] leading-[1.35] truncate">
             {headline}
           </div>

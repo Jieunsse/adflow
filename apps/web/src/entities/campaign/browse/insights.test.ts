@@ -52,7 +52,7 @@ describe("budgetChanges 계단식 증액", () => {
     }
   });
 
-  it("변곡점 이후 일자는 노출·클릭·지출이 비율만큼 늘고 CTR·CPC 는 유지된다", () => {
+  it("변곡점 이후 일자는 노출, 클릭, 지출이 비율만큼 늘고 CTR, CPC 는 유지된다", () => {
     const base = buildBrowseInsights(campAt(7));
     const bumped = buildBrowseInsights(campAt(7, { budgetChanges: [{ atDay: 4, dailyBudget: 65000 }] }));
     for (let i = 4; i < 7; i++) {

@@ -309,7 +309,7 @@ export function deriveFunnel(campaigns: FunnelCampaign[]): { stages: FunnelStage
       measured: landingMeasured.length > 0,
       pctOfImpressions: pct(landingValue),
       stepRate: landingRate,
-      denomLabel: landingMeasured.length > 0 ? `클릭 기준 · 도착 측정 ${landingMeasured.length}개` : null,
+      denomLabel: landingMeasured.length > 0 ? `도착을 측정한 캠페인 ${landingMeasured.length}개로 계산해요` : null,
       bigDrop: landingRate != null && landingRate < BIG_DROP_THRESHOLD,
     },
     {
@@ -319,7 +319,7 @@ export function deriveFunnel(campaigns: FunnelCampaign[]): { stages: FunnelStage
       measured: convMeasured.length > 0,
       pctOfImpressions: pct(purchaseValue),
       stepRate: purchaseRate,
-      denomLabel: convMeasured.length > 0 ? `${convPrevLabel} 기준 · 전환 측정 ${convMeasured.length}개` : null,
+      denomLabel: convMeasured.length > 0 ? `${convPrevLabel} 수 대비 전환을 측정한 캠페인 ${convMeasured.length}개로 계산해요` : null,
       bigDrop: purchaseRate != null && purchaseRate < BIG_DROP_THRESHOLD,
     },
   ];

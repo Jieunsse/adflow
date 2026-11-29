@@ -108,7 +108,7 @@ export function AdMockFull({
           <div className="font-normal text-[11px] leading-[1.3] text-[var(--w-fg-neutral)]">Sponsored</div>
         </div>
         <span className="text-[16px] text-[var(--w-fg-alternative)]" aria-hidden>
-          ···
+          …
         </span>
       </div>
 
@@ -120,7 +120,7 @@ export function AdMockFull({
             {headline}
           </span>
           <span className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)] shrink-0">
-            {ctaLabel} ›
+            {ctaLabel}
           </span>
         </div>
       )}

@@ -22,19 +22,6 @@ export function shortDate(iso: string): string {
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
-// Deterministic gradient for campaign thumbnails — no real creative thumbnails are stored yet.
-const CAMPAIGN_GRADIENTS = [
-  "linear-gradient(135deg,#0066ff,#6541f2)", "linear-gradient(135deg,#ff7a59,#ffb24d)",
-  "linear-gradient(135deg,#2c3e50,#6e8aa6)", "linear-gradient(135deg,#c2185b,#f48fb1)",
-  "linear-gradient(135deg,#00bdde,#0066ff)", "linear-gradient(135deg,#008a2e,#49e57d)",
-  "linear-gradient(135deg,#9c5800,#ffb24d)", "linear-gradient(135deg,#6541f2,#c2185b)",
-];
-export function campaignGradient(id: string): string {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-  return CAMPAIGN_GRADIENTS[h % CAMPAIGN_GRADIENTS.length];
-}
-
 export function kDate(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);

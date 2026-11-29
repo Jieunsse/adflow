@@ -293,7 +293,7 @@ export default function BrandProfileEditPage() {
 
           <Field
             label="브랜드 설명"
-            hint="제품·서비스 소개, 타겟, 강점을 적어주세요. AI 카피 생성의 베이스가 돼요."
+            hint="제품과 서비스 소개, 타겟, 강점을 적어주세요. AI 카피 생성의 베이스가 돼요."
           >
             <textarea
               className={cn(TEXTAREA_CLS, "min-h-[96px]")}
@@ -305,7 +305,7 @@ export default function BrandProfileEditPage() {
 
           <Field
             label="브랜드 보이스 (Brand Voice)"
-            hint="브랜드가 말하는 방식·어조 가이드. 카피 문체에 반영돼요."
+            hint="브랜드가 말하는 방식과 어조 가이드. 카피 문체에 반영돼요."
           >
             <textarea
               className={cn(TEXTAREA_CLS, "min-h-[64px]")}
@@ -315,7 +315,7 @@ export default function BrandProfileEditPage() {
             />
           </Field>
 
-          <Field label="브랜드 미감 (이미지 가이드)" hint="브랜드 분위기·배경색·로고 위치·인물 정책 등 이미지 생성의 미감 가이드.">
+          <Field label="브랜드 미감 (이미지 가이드)" hint="브랜드 분위기, 배경색, 로고 위치, 인물 정책 등 이미지 생성의 미감 가이드.">
             <textarea
               className={cn(TEXTAREA_CLS, "min-h-[64px]")}
               value={imageGuide}
@@ -326,7 +326,7 @@ export default function BrandProfileEditPage() {
 
           <Field
             label="고객 목소리 요약 (Customer Voice)"
-            hint="주요 고객 리뷰·VOC 요약 + 고객이 말하지 않지만 불편해하는 것까지. AI가 카피 작성 시 고객 언어를 반영해요."
+            hint="주요 고객 리뷰와 VOC 요약 + 고객이 말하지 않지만 불편해하는 것까지. AI가 카피 작성 시 고객 언어를 반영해요."
           >
             <textarea
               className={cn(TEXTAREA_CLS, "min-h-[72px]")}
@@ -338,7 +338,7 @@ export default function BrandProfileEditPage() {
 
           <Field
             label="근거 자료 (Proof Point)"
-            hint="카피에 쓸 수 있는 검증된 성과·사회적 증거를 한 줄에 하나씩. 성과 수치(재구매율·판매량·별점·수상)는 여기 있는 것만 카피에 등장하고, 없는 수치는 AI가 지어내지 않아요."
+            hint="카피에 쓸 수 있는 검증된 성과와 사회적 증거를 한 줄에 하나씩. 성과 수치(재구매율, 판매량, 별점, 수상)는 여기 있는 것만 카피에 등장하고, 없는 수치는 AI가 지어내지 않아요."
           >
             <textarea
               className={cn(TEXTAREA_CLS, "min-h-[96px]")}

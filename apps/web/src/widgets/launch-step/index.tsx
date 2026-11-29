@@ -120,7 +120,7 @@ export default function LaunchStep({
     dispatch({ type: "MIGRATE_FOR_OBJECTIVE_CHANGE" });
     const prevLabel = goalDefOf(prev)?.label ?? prev;
     const nextLabel = goalDefOf(outcomeChip)?.label ?? outcomeChip;
-    showToast(`목표 변경됨: ${prevLabel} → ${nextLabel}. URL·고유 설정이 새 목표에 맞게 초기화됐어요.`);
+    showToast(`목표 변경됨: ${prevLabel} → ${nextLabel}. URL과 고유 설정이 새 목표에 맞게 초기화됐어요.`);
   }, [outcomeChip, dispatch, showToast]);
 
   // 페이지 목록 — leads_call goal 사전 차단용 phone 확인.
@@ -282,7 +282,7 @@ export default function LaunchStep({
     <div className="bg-[var(--w-bg-alternative)] rounded-[var(--w-radius-16)] overflow-hidden">
       <div className="px-7 pt-6 pb-3">
         <div className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)] mb-1">
-          광고 만들기 · STEP 03
+          광고 만들기 3단계
         </div>
         <h1 className="m-0 font-bold text-[26px] leading-[1.35] tracking-[-0.02em] text-[var(--w-fg-strong)]">
           언제, 얼마나 보여줄까요
@@ -416,7 +416,7 @@ export default function LaunchStep({
               </div>
             </div>
             <p className="m-0 mt-2.5 font-normal text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
-              업계 평균 CPM 을 가정해 대략 추정한 값이에요. 실제 노출은 경쟁·소재 성과에 따라 달라져요.
+              업계 평균 CPM 을 가정해 대략 추정한 값이에요. 실제 노출은 경쟁과 소재 성과에 따라 달라져요.
             </p>
           </div>
 
@@ -430,7 +430,7 @@ export default function LaunchStep({
               <span className="font-bold text-[15px] leading-[1.4] text-[var(--w-fg-strong)]">세부 설정</span>
               <span className="flex items-center gap-2">
                 <span className="font-normal text-[12px] leading-[1.4] text-[var(--w-fg-neutral)]">
-                  A/B 소재 시험 · 고급
+                  고급 A/B 소재 시험
                 </span>
                 <Icon
                   name="chev-down"
@@ -461,7 +461,7 @@ export default function LaunchStep({
               onClick={goSettings}
               className="self-start font-medium text-[13px] text-[var(--w-primary-normal)] cursor-pointer"
             >
-              계정 연결하러 가기 ›
+              계정 연결하러 가기
             </button>
           )}
 

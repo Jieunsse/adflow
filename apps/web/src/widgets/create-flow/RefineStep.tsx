@@ -109,7 +109,7 @@ export default function RefineStep(p: Props) {
         badge={
           <Chip variant="accent" size="sm">
             VER {String(p.verIdx + 1).padStart(2, "0")}
-            {p.hook ? ` · ${COPY_HOOK_MAP[p.hook].ko}` : ""}
+            {p.hook ? ` ${COPY_HOOK_MAP[p.hook].ko}` : ""}
           </Chip>
         }
       >
@@ -126,7 +126,7 @@ export default function RefineStep(p: Props) {
           ← 3안 비교로
         </Button>
         <Button variant="primary" size="sm" type="button" onClick={p.onNext}>
-          게재 설정으로 →
+          게재 설정으로
         </Button>
       </StepHeaderBar>
 
@@ -177,7 +177,7 @@ export default function RefineStep(p: Props) {
             <HighlightTextarea value={p.primaryText} onChange={p.setPrimaryText} proofPoints={proofPoints} />
             <div className="flex items-center gap-2 mt-2.5 flex-wrap">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-full bg-[var(--w-accent-violet-soft)] text-[var(--w-accent-violet)] font-semibold text-[12px] leading-[1.3]">
-                <Icon name="sparkles" size={12} /> AI로 고치기
+                AI로 고치기
               </span>
               {REFINE_PRESETS.map((r) => (
                 <SelectChip

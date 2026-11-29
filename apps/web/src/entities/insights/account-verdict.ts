@@ -91,7 +91,7 @@ function reasonLineFor(
   fakeEvidence: FakePerformanceEvidence | null,
 ): string | undefined {
   if (status === "trap" && fakeEvidence) {
-    return `클릭은 많지만 도착률 ${fakeEvidence.landingRate}% (<${LOW_LANDING_RATE_PCT}%) — 픽셀·랜딩 점검이 필요해요`;
+    return `클릭은 많지만 도착률 ${fakeEvidence.landingRate}% (<${LOW_LANDING_RATE_PCT}%) — 픽셀과 랜딩 페이지를 점검해야 해요`;
   }
   if (status === "poor") return top.detail[0];
   return undefined;

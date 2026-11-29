@@ -9,7 +9,14 @@ export const AB_VERDICT_THRESHOLDS = {
   ctrRatio: 1.2,
 } as const;
 
-export type AdKpi = { ctr: number; impressions: number; clicks: number; spend: number };
+export type AdKpi = {
+  ctr: number;
+  impressions: number;
+  clicks: number;
+  spend: number;
+  purchases?: number; // Meta 가 센 구매 수. 승패에는 쓰지 않는 참고 값
+  purchaseValue?: number; // 구매 금액
+};
 
 export type AbVerdict =
   | {

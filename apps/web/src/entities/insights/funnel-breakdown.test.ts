@@ -24,7 +24,7 @@ describe("deriveFunnelBreakdown", () => {
     ...p,
   });
 
-  it("linkClick 미측정 캠페인은 도착 랭킹·측정 카운트에서 제외", () => {
+  it("linkClick 미측정 캠페인은 도착 랭킹, , 측정 카운트에서 제외", () => {
     const result = deriveFunnelBreakdown([
       camp({ id: "a", linkClick: 100, landingPageView: 50 }),
       camp({ id: "b" }), // linkClick 미측정

@@ -75,7 +75,6 @@ function LeverRow({
         <Chip variant={meta.chip}>{meta.label}</Chip>
         <span className="ml-auto flex items-center gap-2 font-semibold text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
           <span>{agg.confirmed}/{agg.total} 입증</span>
-          <span className="text-[var(--w-fg-alternative)]">·</span>
           <span className={agg.klass === "works" ? "text-[var(--w-status-positive)]" : agg.klass === "backfires" ? "text-[var(--w-status-cautionary)]" : ""}>
             {liftText}
           </span>
@@ -165,7 +164,7 @@ export default function LearningSection({
   return (
     <Panel
       title="학습"
-      icon="sparkles"
+      icon="chart"
       count={aggs.length}
       desc="A/B 테스트로 검증해 이 브랜드에 쌓인 방식이에요. 카피를 만들 때 추천 훅에도 반영돼요."
       bodyClassName="flex flex-col gap-5"
@@ -186,8 +185,7 @@ export default function LearningSection({
                 aria-expanded={openHeadline}
                 className="w-full text-left flex items-start gap-2.5 py-3.5 px-4 rounded-xl bg-[var(--w-primary-soft)] border border-[var(--w-line-normal)] hover:border-[var(--w-primary-normal)] transition-colors"
               >
-                <span className="text-[16px] leading-none mt-0.5">💡</span>
-                <p className="flex-1 m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
+                                <p className="flex-1 m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
                   {headline}
                 </p>
                 <Icon
@@ -198,8 +196,7 @@ export default function LearningSection({
               </button>
             ) : (
               <div className="flex items-start gap-2.5 py-3.5 px-4 rounded-xl bg-[var(--w-primary-soft)] border border-[var(--w-line-normal)]">
-                <span className="text-[16px] leading-none mt-0.5">💡</span>
-                <p className="m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
+                                <p className="m-0 font-bold text-[14px] leading-[1.5] tracking-[-0.006em] text-[var(--w-fg-strong)]">
                   {headline}
                 </p>
               </div>
@@ -223,7 +220,7 @@ export default function LearningSection({
                     <span className="font-bold text-[13px] text-[var(--w-fg-strong)]">{topAgg.total}</span>건
                   </span>
                   <span className="text-[12px] text-[var(--w-fg-alternative)]">
-                    ✓{topAgg.confirmed} · ✗{topAgg.refuted} · ~{topAgg.inconclusive}
+                    ✓{topAgg.confirmed} ✗{topAgg.refuted} ~{topAgg.inconclusive}
                   </span>
                 </div>
 
@@ -249,7 +246,7 @@ export default function LearningSection({
                 ) : null}
 
                 <p className="m-0 text-[12px] leading-[1.5] text-[var(--w-fg-neutral)] px-1">
-                  검증한 맥락: 제품 {productCount}종 · 목표 {objectiveCount}종
+                  제품 {productCount}종과 목표 {objectiveCount}종에서 검증했어요
                 </p>
               </div>
             );

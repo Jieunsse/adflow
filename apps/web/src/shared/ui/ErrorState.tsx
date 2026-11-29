@@ -18,7 +18,7 @@ export function ErrorState({
 }) {
   return (
     <Card className="py-10 px-8 flex flex-col items-center gap-3 text-center">
-      <div className="w-14 h-14 rounded-full bg-[var(--w-status-negative-soft)] text-[var(--w-status-negative)] grid place-items-center">
+      <div className="text-[var(--w-status-negative)] grid place-items-center">
         <Icon name={icon} size={24} />
       </div>
       <div className="font-bold text-[17px] leading-[1.3] text-[var(--w-fg-strong)] tracking-[-0.01em]">{title}</div>

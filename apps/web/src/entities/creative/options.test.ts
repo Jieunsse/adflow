@@ -23,7 +23,7 @@ describe("Copy Hook — 추천 풀 (ADR-029)", () => {
     }
   });
 
-  it("grill 매핑: 인지도=Surprise·Story·Unique / 참여=Trendy·Story·Surprise / 트래픽=Number·Trust·Benefit", () => {
+  it("grill 매핑: 인지도=Surprise, , Story, , Unique / 참여=Trendy, , Story, , Surprise / 트래픽=Number, , Trust, , Benefit", () => {
     expect(recommendedHooks("awareness")).toEqual(["surprise", "story", "unique"]);
     expect(recommendedHooks("engagement")).toEqual(["trendy", "story", "surprise"]);
     expect(recommendedHooks("traffic")).toEqual(["number", "trust", "benefit"]);
@@ -35,7 +35,7 @@ describe("Copy Hook — 추천 풀 (ADR-029)", () => {
     }
   });
 
-  it("findHook 은 라벨·한국어·프롬프트 설명을 준다", () => {
+  it("findHook 은 라벨, 한국어, 프롬프트 설명을 준다", () => {
     expect(findHook("number").label).toBe("Number");
     expect(findHook("number").ko).toBe("수치");
     expect(findHook("number").promptDesc).toContain("수치");

@@ -5,7 +5,7 @@ const PROOFS = ["EWG 그린 등급 전성분", "비건 인증", "재구매율 38
 
 describe("proofUsage", () => {
   it("본문에 그대로 들어간 문구만 사용됨으로 본다", () => {
-    const body = "EWG 그린 등급 전성분, 무향·무색소에 비건 인증까지 받았어요.";
+    const body = "EWG 그린 등급 전성분, 무향, 무색소에 비건 인증까지 받았어요.";
     expect(proofUsage(body, PROOFS)).toEqual([
       { text: "EWG 그린 등급 전성분", used: true },
       { text: "비건 인증", used: true },

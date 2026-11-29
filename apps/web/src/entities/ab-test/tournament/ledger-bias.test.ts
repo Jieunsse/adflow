@@ -30,7 +30,7 @@ function resolved(
 }
 
 describe("ledgerBiasedHooks — Ledger 편향 코어 (ADR-050)", () => {
-  it("빈 Ledger → recommendedHooks 그대로 (콜드스타트 폴백·회귀 가드)", () => {
+  it("빈 Ledger → recommendedHooks 그대로 (콜드스타트 폴백, 회귀 가드)", () => {
     const { hooks, bias } = ledgerBiasedHooks(OUTCOME, { product: [], brand: [] });
     expect(hooks).toEqual(recommendedHooks(OUTCOME));
     expect(bias).toEqual({});
@@ -66,7 +66,7 @@ describe("ledgerBiasedHooks — Ledger 편향 코어 (ADR-050)", () => {
     expect(bias.number).toEqual({ verdict: "refuted", effectSize: -18, tier: "product" });
   });
 
-  it("미결(inconclusive) → 중립 (미탐색과 동일, 순서 영향 없음·배지 없음)", () => {
+  it("미결(inconclusive) → 중립 (미탐색과 동일, 순서 영향 없음, 배지 없음)", () => {
     const { hooks, bias } = ledgerBiasedHooks(OUTCOME, {
       product: [resolved("trust", "inconclusive", 1)],
       brand: [],
@@ -75,7 +75,7 @@ describe("ledgerBiasedHooks — Ledger 편향 코어 (ADR-050)", () => {
     expect(bias.trust).toBeUndefined();
   });
 
-  it("1단 비고 2단(브랜드 집계)만 → 순입증>0 만 승격, 음수·동률 중립", () => {
+  it("1단 비고 2단(브랜드 집계)만 → 순입증>0 만 승격, 음수, 동률 중립", () => {
     // benefit: 타 제품 2입증 → 승격. surprise: 1입증 1반증(동률) → 중립.
     const { hooks, bias } = ledgerBiasedHooks(OUTCOME, {
       product: [],
@@ -91,7 +91,7 @@ describe("ledgerBiasedHooks — Ledger 편향 코어 (ADR-050)", () => {
     expect(bias.surprise).toBeUndefined(); // 동률 → 중립, 배지 없음
   });
 
-  it("1단·2단 충돌 → 1단(제품 전용)이 override 한다", () => {
+  it("1단, 2단 충돌 → 1단(제품 전용)이 override 한다", () => {
     // 제품에선 trust 반증, 브랜드 집계에선 trust 입증 → 제품 우선 = 반증(제외).
     const { hooks, bias } = ledgerBiasedHooks(OUTCOME, {
       product: [resolved("trust", "refuted", -15)],

@@ -245,7 +245,7 @@ export default function ImageConceptStep(p: Props) {
           이미지 없이 진행
         </Button>
         <Button variant="primary" size="sm" type="button" onClick={p.onNext} disabled={!p.imageDataUrl}>
-          이 컷으로 다듬기 →
+          이 컷으로 다듬기
         </Button>
       </StepHeaderBar>
 
@@ -269,7 +269,7 @@ export default function ImageConceptStep(p: Props) {
               onClick={p.onBackToCompare}
               className="mt-2.5 font-medium text-[12px] leading-[1.4] text-[var(--w-primary-normal)] cursor-pointer"
             >
-              카피 다시 고르기 ›
+              카피 다시 고르기
             </button>
           </div>
           <div className="px-4 py-3.5">
@@ -296,11 +296,11 @@ export default function ImageConceptStep(p: Props) {
                 disabled={busy}
                 onClick={() => void suggestAndGenerate(mood)}
               >
-                <Icon name="sparkles" size={13} /> 3컷 다시 만들기
+                3컷 다시 만들기
               </Button>
             </div>
             <p className="m-0 mt-2 text-center font-normal text-[11px] leading-[1.5] text-[var(--w-fg-neutral)]">
-              {browseMode ? "둘러보기 모드라 예시 이미지를 보여드려요" : `약 15초 소요${productRef ? " · 제품 원본 유지" : ""}`}
+              {browseMode ? "둘러보기 모드라 예시 이미지를 보여드려요" : `약 15초 소요${productRef ? ", 제품 원본 유지" : ""}`}
             </p>
           </div>
         </PanelCard>
@@ -369,7 +369,7 @@ export default function ImageConceptStep(p: Props) {
 
       <div className="flex items-center justify-between gap-3 mx-6 mb-5 px-4 py-3.5 bg-[var(--w-bg-normal)] rounded-[var(--w-radius-12)] shadow-[var(--w-shadow-card)]">
         <p className="m-0 font-normal text-[12px] leading-[1.6] text-[var(--w-fg-neutral)]">
-          AI가 만든 이미지예요 — 상표·저작권·초상권은 게재 전 직접 확인해주세요. 사람 얼굴이 필요한 경우 직접 촬영본을 올리는 편이 안전해요.
+          AI가 만든 이미지예요 — 상표, 저작권, 초상권은 게재 전 직접 확인해주세요. 사람 얼굴이 필요한 경우 직접 촬영본을 올리는 편이 안전해요.
         </p>
         <div className="flex gap-2 shrink-0">
           {p.imageDataUrl && (

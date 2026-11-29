@@ -75,7 +75,7 @@ export function serializeInfluencerReportText(report: InfluencerCampaignReport):
       if (row.clicks != null) parts.push(`클릭 ${row.clicks.toLocaleString("ko-KR")}`);
       if (row.conversions != null) parts.push(`전환 ${row.conversions.toLocaleString("ko-KR")}`);
       if (row.revenue != null) parts.push(`매출 ₩${row.revenue.toLocaleString("ko-KR")}`);
-      lines.push(`- ${row.handle}: ${parts.join(" · ") || "데이터 없음"}`);
+      lines.push(`- ${row.handle}: ${parts.join(", ") || "데이터 없음"}`);
     }
   }
 

@@ -25,7 +25,7 @@ describe("buildRoundReport — 확장 지표 파생", () => {
     }
   });
 
-  it("cpm·cpc 정확식, budgetRemaining 음수 없음", () => {
+  it("cpm, cpc 정확식, budgetRemaining 음수 없음", () => {
     const a: AdKpi = { ctr: 1.8, impressions: 15400, clicks: 277, spend: 227000 };
     const b: AdKpi = { ctr: 2.4, impressions: 15200, clicks: 365, spend: 299000 };
     const { ads } = buildRoundReport([a, b], ctx);

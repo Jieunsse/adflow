@@ -112,7 +112,7 @@ describe("deriveAccountVerdict", () => {
 });
 
 describe("deriveHeroLayout", () => {
-  it("trap/poor → rich + 액션·근거 노출", () => {
+  it("trap/poor → rich + 액션, 근거 노출", () => {
     const l = deriveHeroLayout({ status: "trap", headline: "h", count: 1, reasonLine: "도착률 낮음" });
     expect(l.density).toBe("rich");
     expect(l.showGrounding).toBe(true);
@@ -134,7 +134,7 @@ describe("deriveHeroLayout", () => {
     expect(deriveHeroLayout({ status: "stable", headline: "h", count: 0 }).showAction).toBe(false);
   });
 
-  it("collecting → onboarding, 근거·액션 모두 숨김", () => {
+  it("collecting → onboarding, 근거, 액션 모두 숨김", () => {
     const l = deriveHeroLayout({ status: "collecting", headline: "h", count: 0 });
     expect(l.density).toBe("onboarding");
     expect(l.showAction).toBe(false);

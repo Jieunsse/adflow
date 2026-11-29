@@ -52,7 +52,7 @@ export function HypothesisDetailRow({ h }: { h: Hypothesis }) {
         </div>
         <div className="font-semibold text-[12px] leading-[1.5] text-[var(--w-fg-strong)] mb-0.5">{whyLine(h)}</div>
         <div className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
-          근거 〈{RATIONALE_SOURCE_LABEL[h.rationaleSource]}〉 · {h.rationale}
+          {h.rationale} 근거는 〈{RATIONALE_SOURCE_LABEL[h.rationaleSource]}〉예요.
         </div>
       </div>
     </div>

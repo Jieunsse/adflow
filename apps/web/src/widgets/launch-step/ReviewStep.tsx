@@ -62,13 +62,13 @@ export default function ReviewStep(p: Props) {
   const targetReady = state.countries.length > 0;
   const accountReady = !!session?.browseMode || !!(session?.adAccountId && session?.pageId);
   const creativeReady = creative.state.headline.trim().length > 0;
-  const countryLabel = state.countries.map((code) => COUNTRIES.find((country) => country.code === code)?.label ?? code).join(" · ");
-  const targetLabel = `${state.gender === "female" ? "여성" : state.gender === "male" ? "남성" : "전체"} · ${state.ageMin}–${state.ageMax}세 · ${countryLabel || "미선택"}`;
+  const countryLabel = state.countries.map((code) => COUNTRIES.find((country) => country.code === code)?.label ?? code).join(", ");
+  const targetLabel = `${countryLabel || "미선택"} ${state.gender === "female" ? "여성" : state.gender === "male" ? "남성" : "전체"} ${state.ageMin}–${state.ageMax}세`;
 
   return (
     <div className="overflow-hidden rounded-[var(--w-radius-16)] bg-[var(--w-bg-alternative)]">
       <div className="border-b border-[var(--w-line-alternative)] bg-[var(--w-bg-normal)] px-6 py-4">
-        <p className="w-overline m-0 text-[var(--w-primary-normal)]">광고 만들기 · 최종 확인</p>
+        <p className="w-overline m-0 text-[var(--w-primary-normal)]">최종 확인</p>
         <h1 className="w-h2 m-0 mt-1">이 내용으로 게재할까요?</h1>
         <p className="w-caption m-0 mt-1">수정할 항목이 있으면 지금 돌아가 바꿀 수 있어요.</p>
       </div>
@@ -100,8 +100,8 @@ export default function ReviewStep(p: Props) {
             <ReviewRow label="광고 소재" value={creativeReady ? creative.state.headline : "소재를 선택해주세요"} ready={creativeReady} onEdit={p.onEditCreative} />
             <ReviewRow label="도착 링크" value={urlRequired ? (urlReady ? state.landingUrl : "https:// URL이 필요해요") : "목표에 따라 자동 연결"} ready={urlReady} onEdit={p.onBack} />
             <ReviewRow label="타겟" value={targetLabel} ready={targetReady} onEdit={p.onBack} />
-            <ReviewRow label="게재 채널" value={state.platforms === "both" ? "Facebook · Instagram" : state.platforms === "facebook" ? "Facebook" : "Instagram"} ready onEdit={p.onBack} />
-            <ReviewRow label="예산 · 기간" value={`하루 ${fmt(budget)}원 · ${days}일`} ready={budget > 0 && days > 0} onEdit={p.onBack} />
+            <ReviewRow label="게재 채널" value={state.platforms === "both" ? "Facebook과 Instagram" : state.platforms === "facebook" ? "Facebook" : "Instagram"} ready onEdit={p.onBack} />
+            <ReviewRow label="예산과 기간" value={`하루 ${fmt(budget)}원, ${days}일 동안`} ready={budget > 0 && days > 0} onEdit={p.onBack} />
             <ReviewRow label="Meta 연결" value={accountReady ? (session?.browseMode ? "둘러보기 데모" : "광고 계정과 페이지 연결됨") : "광고 계정과 페이지를 연결해주세요"} ready={accountReady} onEdit={p.onBack} />
           </PanelCard>
 
@@ -120,7 +120,7 @@ export default function ReviewStep(p: Props) {
           )}
 
           <div className="mt-4 flex items-center justify-end gap-2.5">
-            <Button variant="secondary" size="lg" type="button" onClick={p.onBack}>← 게재 설정으로</Button>
+            <Button variant="secondary" size="lg" type="button" onClick={p.onBack}>게재 설정으로</Button>
             <div>
               <Button variant="primary" size="lg" type="button" onClick={p.onLaunch} disabled={!!p.blockReason || p.launching}>
                 {p.launching ? "Meta에 전송하는 중…" : "Meta에 광고 게재하기"}

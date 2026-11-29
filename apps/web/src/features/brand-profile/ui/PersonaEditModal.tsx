@@ -156,7 +156,7 @@ export default function PersonaEditModal({ brandProfileId, persona, onSave, onCl
                     : "border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] text-[var(--w-fg-neutral)]",
                 )}
               >
-                <Icon name="sparkles" size={11} /> AI에게 맡기기
+                AI에게 맡기기
               </button>
             </div>
             {ageAuto ? (
@@ -221,8 +221,7 @@ export default function PersonaEditModal({ brandProfileId, persona, onSave, onCl
                         : "border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] text-[var(--w-fg-strong)]",
                     )}
                   >
-                    {value === "ai" && <Icon name="sparkles" size={12} />}
-                    {label}
+                                        {label}
                   </button>
                 );
               })}

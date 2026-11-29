@@ -396,7 +396,7 @@ export default function InfluencerCampaignDetailPage() {
               )}
             </div>
             <Button variant="secondary" size="sm" type="button" onClick={runInsight} disabled={insightLoading}>
-              <Icon name="sparkles" size={14} spin={insightLoading} /> 리포트 인사이트 만들기
+              리포트 인사이트 만들기
             </Button>
           </div>
           {insightError && (

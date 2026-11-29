@@ -290,7 +290,7 @@ function PostsFlow() {
         <section className="mb-8 overflow-hidden rounded-[var(--w-radius-16)] border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)]" aria-labelledby="ai-context-title">
           <div className="flex items-center gap-3 border-b border-[var(--w-line-alternative)] px-5 py-4">
             <span className="flex size-8 items-center justify-center rounded-[var(--w-radius-8)] bg-[var(--w-primary-soft)] text-[var(--w-primary-normal)]">
-              <Icon name="sparkles" size={16} />
+              <Icon name="doc" size={16} />
             </span>
             <div>
               <h2 id="ai-context-title" className="w-h4">AI 컨텍스트</h2>
@@ -392,7 +392,7 @@ function PostsFlow() {
                   </div>
                   <dl className="grid gap-2.5 sm:grid-cols-2">
                     {contextItems.map((item) => (
-                      <div key={item.label} className="min-w-0 rounded-[var(--w-radius-8)] border border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)] px-3.5 py-3">
+                      <div key={item.label} className="min-w-0 rounded-[var(--w-radius-8)] border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] px-3.5 py-3">
                         <dt className="w-overline">{item.label}</dt>
                         <dd className="w-caption mt-1.5 line-clamp-2 !text-[var(--w-fg-normal)]">{item.content}</dd>
                       </div>
@@ -401,7 +401,7 @@ function PostsFlow() {
                 </div>
               ) : (
                 <div className="flex items-center gap-3 rounded-[var(--w-radius-12)] border border-dashed border-[var(--w-line-normal)] bg-[var(--w-bg-alternative)] px-4 py-5">
-                  <Icon name="sparkles" size={16} className="shrink-0 text-[var(--w-fg-alternative)]" />
+                  <Icon name="info" size={16} className="shrink-0 text-[var(--w-fg-alternative)]" />
                   <p className="w-caption">브랜드 프로필을 고르면 AI가 적용할 기준을 확인할 수 있어요.</p>
                 </div>
               )}
@@ -499,7 +499,7 @@ function PostsFlow() {
                         {uploading ? "업로드 중..." : "클릭해서 파일을 고르거나 이미지 URL 을 드래그/붙여넣기"}
                       </div>
                       <div className="text-[12px] text-[var(--w-fg-alternative)] mt-1 leading-[1.5] max-w-[360px]">
-                        JPG · PNG · WebP, 최대 8MB. 업로드한 파일은 공개 URL 로 호스팅돼 Instagram 이 가져갑니다.
+                        JPG, PNG, WebP 파일을 최대 8MB까지 올릴 수 있어요. 업로드한 파일은 공개 URL 로 호스팅돼 Instagram 이 가져갑니다.
                       </div>
                     </div>
                   )}
@@ -637,7 +637,7 @@ function PostsFlow() {
                 rel="noopener noreferrer"
                 className="text-[13px] font-semibold text-[var(--w-primary-normal)] hover:underline"
               >
-                방금 게시한 글 보기 →
+                방금 게시한 글 보기
               </a>
             )}
             {lastResult && !lastResult.ok && (
@@ -747,7 +747,7 @@ function PostsFlow() {
                             }}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--w-primary-soft)] text-[var(--w-primary-normal)] font-semibold text-[11px] leading-none hover:bg-[rgba(0,102,255,0.15)] transition-colors duration-[120ms]"
                           >
-                            <Icon name="sparkles" size={11} /> 광고 만들기
+                            광고 만들기
                           </button>
                         </div>
                       </div>
@@ -803,7 +803,6 @@ function PostsFlow() {
                       }}
                       className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--w-primary-soft)] text-[var(--w-primary-normal)] text-[13px] font-semibold hover:bg-[rgba(0,102,255,0.15)] transition-colors"
                     >
-                      <Icon name="sparkles" size={13} />
                       광고 만들기
                     </button>
                   </div>

@@ -45,7 +45,7 @@ export function GoalListCard({
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-bold text-[16px] leading-tight text-[var(--w-fg-strong)] truncate">{goal.name}</span>
             {pace.ahead != null && (
-              <Chip variant={pace.ahead ? "success" : "warn"} dot size="sm">
+              <Chip variant={pace.ahead ? "success" : "warn"} size="sm">
                 {pace.ahead ? "경로보다 앞서요" : "경로보다 뒤처져요"}
               </Chip>
             )}
@@ -61,7 +61,7 @@ export function GoalListCard({
               {fmtLagValue(metric, target)}
               {unit}
             </strong>
-            까지, {periodDays}일 동안 · 지금 {fmtLagValue(metric, now)}
+            까지 {periodDays}일 안에 만들어요. 지금 값은 {fmtLagValue(metric, now)}
             {unit}
           </span>
         </div>

@@ -22,7 +22,7 @@ export default function Panel({ title, icon, count, desc, action, className, bod
       className={cn(
         "flex flex-col rounded-2xl border p-5",
         nested
-          ? "border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)]"
+          ? "border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)]"
           : "border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] dark:shadow-[var(--w-shadow-card)]",
         className,
       )}

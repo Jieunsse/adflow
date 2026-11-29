@@ -4,7 +4,7 @@ import Icon from "@shared/ui/Icon";
 
 export default function MessagesPermissionBanner() {
   return (
-    <div className="flex items-center gap-3 py-3 px-4 rounded-xl border border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)]">
+    <div className="flex items-center gap-3 py-3 px-4 rounded-xl border border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)]">
       <div className="w-9 h-9 rounded-[10px] grid place-items-center flex-none bg-[rgba(255,146,0,0.12)] text-[var(--w-status-cautionary)]">
         <Icon name="warn" size={18} />
       </div>
@@ -31,7 +31,7 @@ export default function MessagesPermissionBanner() {
         href="/api/auth/signin"
         className="text-[13px] font-semibold text-[var(--w-primary-normal)] no-underline whitespace-nowrap"
       >
-        다시 연결 →
+        다시 연결
       </a>
     </div>
   );

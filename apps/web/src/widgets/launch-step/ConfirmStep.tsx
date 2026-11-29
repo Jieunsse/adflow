@@ -80,8 +80,8 @@ export default function ConfirmStep({
 
       {!accountConnected && !browseMode && (
         <div className="font-medium text-[12px] leading-[1.5] tracking-[0.008em] text-[var(--w-status-cautionary)] flex items-center gap-1.5 flex-wrap" style={{ marginBottom: 12 }}>
-          <Icon name="warn" size={14} /> 광고 계정·페이지가 연결되지 않아 집행할 수 없어요.
-          <Button variant="ghost" size="sm" type="button" onClick={goSettings}>계정 연결하러 가기 →</Button>
+          <Icon name="warn" size={14} /> 광고 계정과 페이지가 연결되지 않아 집행할 수 없어요.
+          <Button variant="ghost" size="sm" type="button" onClick={goSettings}>계정 연결하러 가기</Button>
         </div>
       )}
       {session?.pixelId && (
@@ -90,8 +90,8 @@ export default function ConfirmStep({
         </div>
       )}
       {mutation.isError && (
-        <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[rgba(255,66,66,0.08)] border-[rgba(255,66,66,0.20)] text-[var(--w-status-negative)]" style={{ marginBottom: 12 }}>
-          <Icon name="warn" size={16} />
+        <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]" style={{ marginBottom: 12 }}>
+          <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-negative)]" />
           <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>{mutation.error?.message}</div>
         </div>
       )}
@@ -125,10 +125,10 @@ export default function ConfirmStep({
           </div>
           <p style={{ font: "500 12.5px/1.55 var(--w-font-sans)", color: "var(--w-fg-normal)", margin: "0 0 12px" }}>
             개발 모드 앱에선 광고 크리에이티브 생성이 막혀요 (subcode 1885183).
-            Ad Creative · Ad 단계를 건너뛰고 <strong>캠페인 + 광고 세트까지만</strong> 만들어요. PAUSED 상태로 고정돼요.
+            Ad Creative와 Ad 단계를 건너뛰고 <strong>캠페인 + 광고 세트까지만</strong> 만들어요. PAUSED 상태로 고정돼요.
             <br />
             <span style={{ color: "var(--w-fg-neutral)" }}>
-              💡 전체 플로우 검증은 <code>NEXT_PUBLIC_META_TEST_AD_ACCOUNT_ID</code> 셋팅으로 가능해요.
+              전체 플로우 검증은 <code>NEXT_PUBLIC_META_TEST_AD_ACCOUNT_ID</code> 셋팅으로 가능해요.
             </span>
           </p>
           <Button variant="secondary" size="sm" type="button" disabled={!canSkipLaunch} onClick={onSkipLaunch}>

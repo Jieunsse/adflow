@@ -261,9 +261,10 @@
   --w-brand-facebook:   #1877f2;
   --w-brand-facebook-hover:#1465d6;
 
-  --w-accent-violet:    #6541f2;
+  /* shortcut: 보라를 없애려고 값만 주 색으로 돌렸다. 새 디자인으로 화면을 옮길 때 이름째 지운다. */
+  --w-accent-violet:    var(--w-primary-normal);
   --w-accent-cyan:      #00bdde;
-  --w-accent-violet-soft:#f0ecfe;
+  --w-accent-violet-soft:var(--w-primary-soft);
   --w-accent-cyan-soft: #defaff;
   --w-data-muted:       #c4c4c4;          /* 강등 데이터 시리즈(배경 막대 등) — 쿨 그레이 */
 
@@ -425,9 +426,7 @@
   color: var(--w-fg-neutral);
 }
 .adflow .w-overline {
-  font: 600 11px/1.45 var(--w-font-sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 600 12px/1.45 var(--w-font-sans);
   color: var(--w-fg-neutral);
 }
 .adflow .w-mono {

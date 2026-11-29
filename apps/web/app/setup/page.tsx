@@ -6,7 +6,8 @@ import { useSearchParams } from "next/navigation";
 import Icon from "@shared/ui/Icon";
 import { Button } from "@shared/ui/Button";
 import { fetchAdIdentityPages, type AdIdentityPage } from "@entities/page/api";
-import { saveWorkspaceTarget } from "@shared/lib/workspace-meta-target-client";
+import { getActiveId } from "@features/brand-profile/model/brandProfileStore";
+import { saveBrandConnection } from "@features/brand-profile/model/brandConnection";
 
 interface AdAccount {
   id: string;
@@ -39,7 +40,7 @@ function PickRow({
   const iconBg =
     kind === "account"
       ? "bg-[var(--w-primary-soft)] text-[var(--w-primary-press)]"
-      : "bg-[rgba(101,65,242,0.14)] text-[var(--w-accent-violet)]";
+      : "bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)]";
 
   return (
     <button
@@ -56,7 +57,7 @@ function PickRow({
         <div className="flex items-center gap-2 font-semibold text-[14px] leading-[1.3] text-[var(--w-fg-strong)]">
           {title}
           {badge && (
-            <span className="font-semibold text-[10px] leading-none [font-family:var(--w-font-mono)] bg-[rgba(255,146,0,0.12)] text-[var(--w-status-cautionary)] px-1.5 py-[3px] rounded-[4px] tracking-[0.04em]">
+            <span className="font-semibold text-[10px] leading-none [font-family:var(--w-font-mono)] text-[var(--w-status-cautionary)] tracking-[0.04em]">
               {badge}
             </span>
           )}
@@ -107,6 +108,7 @@ function SetupFlow() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selecting, setSelecting] = useState<string | null>(null);
+  const [account, setAccount] = useState<AdAccount | null>(null);
 
   useEffect(() => {
     fetch("/api/setup/ad-accounts")
@@ -125,16 +127,16 @@ function SetupFlow() {
   async function selectAccount(account: AdAccount) {
     setSelecting(account.id);
     setError(null);
+    setAccount(account);
     try {
       setLoading(true);
-      const [, , nextPages] = await Promise.all([
-        saveWorkspaceTarget({ adAccountId: account.id, adAccountName: account.name }),
+      const [, nextPages] = await Promise.all([
         update({ adAccountId: account.id, adAccountName: account.name }),
         fetchAdIdentityPages(),
       ]);
       setPages(nextPages);
     } catch {
-      setError("연결 정보를 저장하거나 페이스북 페이지 목록을 불러오지 못했어요.");
+      setError("페이스북 페이지 목록을 불러오지 못했어요. 다시 시도해 주세요.");
       setSelecting(null);
       setLoading(false);
       return;
@@ -147,13 +149,25 @@ function SetupFlow() {
   async function selectPage(page: AdIdentityPage) {
     setSelecting(page.id);
     setError(null);
-    try {
-      await saveWorkspaceTarget({
+    // 브랜드가 있으면 그 브랜드의 광고 계정으로 저장한다 (기능 10). 첫 로그인처럼 브랜드가 아직 없으면 건너뛴다 —
+    // 첫 브랜드를 만들면 BrandConnectionSync 가 세션의 계정을 그 브랜드에 저장한다.
+    const brandId = getActiveId();
+    if (brandId && account) {
+      const failed = await saveBrandConnection(brandId, {
+        adAccountId: account.id,
+        adAccountName: account.name,
         pageId: page.id,
         pageName: page.name,
         igUserId: page.igUserId ?? "",
         igUsername: page.igUsername ?? "",
       });
+      if (failed) {
+        setError(failed);
+        setSelecting(null);
+        return;
+      }
+    }
+    try {
       await update({
         pageId: page.id,
         pageName: page.name,
@@ -163,7 +177,7 @@ function SetupFlow() {
       });
       window.location.href = nextUrl;
     } catch {
-      setError("연결 정보를 저장하지 못했어요. 다시 시도해주세요.");
+      setError("연결 정보를 저장하지 못했어요. 다시 시도해 주세요.");
       setSelecting(null);
     }
   }
@@ -182,12 +196,12 @@ function SetupFlow() {
       style={{ colorScheme: "light" }}
     >
       <div
-        className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] [background:radial-gradient(ellipse_720px_380px_at_50%_-8%,rgba(0,102,255,0.07),transparent_70%),radial-gradient(ellipse_520px_320px_at_88%_112%,rgba(101,65,242,0.06),transparent_70%),var(--w-bg-normal)]"
+        className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] bg-[var(--w-bg-normal)]"
         data-screen-label="계정 연결"
       >
         <div className="w-full max-w-[460px] bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-[20px] shadow-[var(--w-shadow-card)] px-8 pt-8 pb-[26px] flex flex-col gap-[22px]">
           <div className="flex items-center gap-2.5">
-            <div className="w-[34px] h-[34px] rounded-[10px] [background:linear-gradient(135deg,var(--w-primary-normal),var(--w-accent-violet))] text-white grid place-items-center font-[800] text-[16px] leading-none [font-family:var(--w-font-display)] tracking-[-0.03em]">A</div>
+            <div className="w-[34px] h-[34px] rounded-[10px] bg-[var(--w-primary-normal)] text-white grid place-items-center font-[800] text-[16px] leading-none [font-family:var(--w-font-display)] tracking-[-0.03em]">A</div>
             <span className="font-[800] text-[17px] leading-none [font-family:var(--w-font-display)] text-[var(--w-fg-strong)] tracking-[-0.022em]">AdFlow</span>
           </div>
 
@@ -197,10 +211,10 @@ function SetupFlow() {
               <span className={`flex-1 h-1 rounded-sm transition-[background] duration-[160ms] ${isPage ? "bg-[var(--w-primary-normal)]" : "bg-[var(--w-line-neutral)]"}`} />
             </div>
             <span
-              className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-primary-normal)] block"
+              className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
               style={{ marginTop: 14, letterSpacing: "0.1em" }}
             >
-              {isPage ? "STEP 2 / 2 · 페이스북 페이지" : "STEP 1 / 2 · 광고 계정"}
+              {isPage ? "STEP 2 / 2 페이스북 페이지" : "STEP 1 / 2 광고 계정"}
             </span>
             <h1 className="font-[800] text-[21px] leading-[1.3] [font-family:var(--w-font-display)] text-[var(--w-fg-strong)] tracking-[-0.02em] m-0" style={{ marginTop: 8 }}>
               {isPage ? "광고를 게재할 페이스북 페이지를 선택해주세요" : "광고 계정을 선택해주세요"}
@@ -220,8 +234,8 @@ function SetupFlow() {
           )}
 
           {error && (
-            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-transparent bg-[rgba(255,146,0,0.10)] border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]">
-              <Icon name="warn" size={16} />
+            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]">
+              <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-cautionary)]" />
               <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>{error}</div>
             </div>
           )}
@@ -303,7 +317,7 @@ function SetupFlow() {
             </Button>
           </div>
           <p className="font-medium text-[12px] leading-[1.6] text-[var(--w-fg-alternative)] m-0">
-            둘러보기 모드에선 소재 생성·화면 미리보기는 가능하지만, 실제 광고 집행은 광고 계정·페이지를 연결해야 해요.
+            둘러보기 모드에선 소재 생성과 화면 미리보기는 가능하지만, 실제 광고 집행은 광고 계정과 페이지를 연결해야 해요.
           </p>
         </div>
       </div>

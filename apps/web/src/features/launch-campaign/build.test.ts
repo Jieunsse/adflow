@@ -352,7 +352,7 @@ describe("planBrowseLaunch", () => {
     expect(plan.browseCampaign.objective).toBe("OUTCOME_TRAFFIC");
   });
 
-  it("browseCampaign 이름 = brandName + headline, 소재·타겟 보존", () => {
+  it("browseCampaign 이름 = brandName + headline, 소재와 타겟 보존", () => {
     const plan = planBrowseLaunch(params(), { brandName: "그린루틴", ts: TS });
     expect(plan.browseCampaign.name).toBe("그린루틴 — 테스트 헤드라인");
     expect(plan.browseCampaign.headline).toBe("테스트 헤드라인");

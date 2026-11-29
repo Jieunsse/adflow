@@ -89,13 +89,13 @@ export default function OptimizationPanel({ isPaused, suggestions, readiness, da
         <hr className="h-px bg-[var(--w-line-neutral)] my-[18px] border-0" />
         {readiness.ready ? (
           <div className="bg-[var(--w-bg-alternative)] rounded-xl p-[18px]">
-            <Chip variant="neutral" dot>지표 조건 충족</Chip>
+            <Chip variant="neutral">지표 조건 충족</Chip>
             <div className="font-bold text-[16px] leading-[1.3] text-[var(--w-fg-strong)] mt-2.5">자동 운영 기능을 준비하고 있어요</div>
             <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)] mt-2 mb-0">{readiness.reason}</p>
           </div>
         ) : (
           <div className="bg-[var(--w-bg-alternative)] rounded-xl p-[18px]">
-            <Chip variant="warn" dot>아직 준비 중</Chip>
+            <Chip variant="warn">아직 준비 중</Chip>
             <div className="font-bold text-[16px] leading-[1.3] text-[var(--w-fg-strong)] mt-2.5">아직 자동화를 맡기기엔 지표가 아쉬워요</div>
             <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)] mt-2 mb-0">부족: {readiness.reason}. 데이터가 더 쌓이면 자동화를 제안해드릴게요.</p>
           </div>

@@ -38,14 +38,14 @@ describe("deriveLedger — tournaments 투영 (ADR-047)", () => {
     };
   }
 
-  it("여러 토너먼트의 resolved 가설만 평탄화한다 (testing·미게재 라운드 제외)", () => {
+  it("여러 토너먼트의 resolved 가설만 평탄화한다 (testing, 미게재 라운드 제외)", () => {
     const t1 = tourn("t1", [{ hypothesis: resolved("trust", "confirmed") }, { hypothesis: { ...resolved("rush", "refuted"), status: "testing" } }]);
     const t2 = tourn("t2", [{ hypothesis: resolved("number", "inconclusive") }, { hypothesis: undefined }]);
     const ledger = deriveLedger([t1, t2]);
     expect(ledger.map((h) => h.lever).sort()).toEqual(["number", "trust"]);
   });
 
-  it("빈 입력·라운드 없음은 빈 배열", () => {
+  it("빈 입력, 라운드 없음은 빈 배열", () => {
     expect(deriveLedger([])).toEqual([]);
     expect(deriveLedger([tourn("t", [])])).toEqual([]);
   });
@@ -55,13 +55,13 @@ describe("레버 taxonomy / 풀", () => {
   it("image-scene 은 자동 순회 풀에서 제외된다 (PRD §8 후속)", () => {
     expect(leverPool("traffic")).not.toContain("image-scene");
   });
-  it("목표 추천 카피훅이 풀 앞에 온다 (traffic = number·trust·benefit)", () => {
+  it("목표 추천 카피훅이 풀 앞에 온다 (traffic = number, trust, benefit)", () => {
     expect(leverPool("traffic").slice(0, 3)).toEqual(["number", "trust", "benefit"]);
   });
 });
 
 describe("Ledger 필터 — contextTags", () => {
-  it("제품·목표가 다르면 거른다", () => {
+  it("제품, 목표가 다르면 거른다", () => {
     const entries = [resolved("rush", "confirmed"), resolved("trust", "confirmed", { productId: "p2" }), resolved("benefit", "confirmed", { objective: "awareness" })];
     const rel = filterByContext(entries, CTX);
     expect(rel.map((e) => e.lever)).toEqual(["rush"]);
@@ -111,7 +111,7 @@ describe("selectNextLever — ⓐ재탕회피 ⓑ미탐색우선 ⓒ음성가지
 });
 
 describe("buildHypothesis — 근거 강제", () => {
-  it("rationale·rationaleSource·statement·contextTags 를 모두 채운다", () => {
+  it("rationale, rationaleSource, statement, contextTags 를 모두 채운다", () => {
     const h = buildHypothesis({ lever: "rush", ctx: CTX, rationaleSource: "platform-prior", idSeed: "r1" });
     expect(h.rationale.length).toBeGreaterThan(0);
     expect(h.rationaleSource).toBe("platform-prior");

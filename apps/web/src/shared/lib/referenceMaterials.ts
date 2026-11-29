@@ -87,7 +87,7 @@ export function useReferenceMaterials(brandProfileId: string) {
 
   const upload = useCallback(async (file: File): Promise<ReferenceMaterial> => {
     const type = inferType(file.type);
-    if (!type) throw new Error("지원하지 않는 파일 형식이에요 (이미지·PDF·TXT만 가능해요)");
+    if (!type) throw new Error("지원하지 않는 파일 형식이에요 (이미지, PDF, TXT만 가능해요)");
 
     if (local) {
       if (file.size > LOCAL_SIZE_LIMIT) throw new Error("로컬 저장 시 파일은 5MB 이하여야 해요");

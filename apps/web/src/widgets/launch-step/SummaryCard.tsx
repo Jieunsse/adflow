@@ -35,7 +35,7 @@ export default function SummaryCard() {
     : null;
   const goalLabel = selectedGoal?.label ?? "미선택";
   const goalSub = selectedGoal
-    ? `${selectedGoal.metaObjective.replace(/^OUTCOME_/, "")} · ${selectedGoal.optimizationGoal}`
+    ? selectedGoal.metaObjective.replace(/^OUTCOME_/, "")
     : undefined;
   const bidStrategyLabel: Record<typeof launch.state.bidStrategy, string> = {
     LOWEST_COST_WITHOUT_CAP: "최저 비용",
@@ -45,9 +45,9 @@ export default function SummaryCard() {
   const placementLabel =
     launch.state.placements.mode === "auto"
       ? "Advantage+ 자동"
-      : `수동 · ${launch.state.placements.positions.length}곳`;
+      : `수동 ${launch.state.placements.positions.length}곳`;
   const platformsLabel =
-    launch.state.platforms === "both" ? "페이스북 · 인스타그램"
+    launch.state.platforms === "both" ? "페이스북과 인스타그램"
     : launch.state.platforms === "facebook" ? "페이스북만"
     : "인스타그램만";
 
@@ -80,14 +80,14 @@ export default function SummaryCard() {
         {browseMode ? (
           <Chip variant="violet">둘러보기 데모</Chip>
         ) : accountConnected ? (
-          <Chip variant="success" dot live>연결됨</Chip>
+          <Chip variant="success">연결됨</Chip>
         ) : (
-          <Chip variant="warn" dot>미연결</Chip>
+          <Chip variant="warn">미연결</Chip>
         )}
       </div>
       <div className="flex flex-col gap-2.5">
         <CheckRow on={hasCreative}>광고 소재 준비</CheckRow>
-        <CheckRow on={accountConnected}>광고 계정·페이지 연결</CheckRow>
+        <CheckRow on={accountConnected}>광고 계정과 페이지 연결</CheckRow>
         <CheckRow on={!!launched}>Meta API 집행 완료</CheckRow>
       </div>
     </Card>

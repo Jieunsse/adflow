@@ -44,9 +44,9 @@ export default function LaunchSuccessCard({ onNext }: { onNext: () => void }) {
         </div>
       </div>
       <div className="flex items-center gap-2 p-[10px_12px] bg-[var(--w-bg-elevated)] rounded-[10px] mb-3.5">
-        <Chip variant="accent" dot>검토 중</Chip>
+        <Chip variant="accent">검토 중</Chip>
         <Icon name="arrow-right" size={12} style={{ color: "var(--w-fg-alternative)" }} />
-        <Chip variant="success" dot>게재 중</Chip>
+        <Chip variant="success">게재 중</Chip>
       </div>
       <div className="flex flex-col gap-2">
         {rows.map(([l, v]) => (

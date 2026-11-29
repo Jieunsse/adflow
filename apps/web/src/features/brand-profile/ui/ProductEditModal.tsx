@@ -134,13 +134,13 @@ export default function ProductEditModal({ brandProfileId, product, onSave, onCl
             제품 설명 <span className="text-[var(--w-status-negative)]">*</span>
           </label>
           <p className="m-0 font-medium text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
-            강점·성분·사용감 등 AI 카피 생성에 활용돼요.
+            강점, 성분, 사용감 등 AI 카피 생성에 활용돼요.
           </p>
           <textarea
             className={TEXTAREA_CLS}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="예) 히알루론산 5중 복합체로 72시간 지속 보습. 무향·무알코올, 민감한 피부에도 안전해요."
+            placeholder="예) 히알루론산 5중 복합체로 72시간 지속 보습. 무향, 무알코올, 민감한 피부에도 안전해요."
           />
         </div>
 

@@ -95,7 +95,7 @@ function FormBody({
         itemLabel="문구"
         accent="var(--w-status-positive)"
         initial={(section?.type === "required_phrases" ? section.data.phrases : undefined) ?? []}
-        placeholder="예: 비건 인증, 무향·무색소"
+        placeholder="예: 비건 인증, 무향, 무색소"
         onSave={(phrases) => onSave({ type: "required_phrases", data: { phrases }, source: "user" })}
         onClear={onClear}
         onClose={onClose}

@@ -63,7 +63,7 @@ export default function BoostPostKnob({ selectedId, onSelect, preselectId }: Pro
             className={cn(
               "relative overflow-hidden rounded-xl border-2 transition-[border-color,box-shadow] duration-[120ms] cursor-pointer p-0 bg-[var(--w-bg-alternative)]",
               selectedId === m.id
-                ? "border-[var(--w-accent-violet)] shadow-[0_0_0_3px_rgba(101,65,242,0.12)]"
+                ? "border-[var(--w-accent-violet)]"
                 : "border-transparent hover:border-[var(--w-line-normal)]"
             )}
             style={{ aspectRatio: "1/1" }}

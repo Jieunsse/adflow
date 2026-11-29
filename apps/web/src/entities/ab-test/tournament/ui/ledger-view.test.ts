@@ -26,7 +26,7 @@ function h(
 }
 
 describe("aggregateByLever", () => {
-  it("순입증 → 통함, 순반증 → 안통함, 동률·미결 → 중립", () => {
+  it("순입증 → 통함, 순반증 → 안통함, 동률, 미결 → 중립", () => {
     const aggs = aggregateByLever([
       h("benefit", "confirmed", 20),
       h("benefit", "confirmed", 14),
@@ -100,7 +100,7 @@ describe("deriveLearningHeadline", () => {
     expect(deriveLearningHeadline([])).toBeNull();
   });
 
-  it("1위 통함 레버를 문장으로 — 라벨·지표·검증 수 포함", () => {
+  it("1위 통함 레버를 문장으로 — 라벨, 지표, 검증 수 포함", () => {
     const line = deriveLearningHeadline([
       h("trust", "confirmed", 18),
       h("trust", "confirmed", 18),

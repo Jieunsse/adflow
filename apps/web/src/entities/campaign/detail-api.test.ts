@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { campaignDetailKeys, fetchCampaignInsights } from "./detail-api";
 
 describe("campaign detail API", () => {
-  it("성과 조회 URL과 Query Key에 기간·광고 범위를 반영한다", async () => {
+  it("성과 조회 URL과 Query Key에 기간, 광고 범위를 반영한다", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ impressions: 10, clicks: 2, ctr: 20, spend: 100, daily: [] }),

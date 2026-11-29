@@ -3,7 +3,7 @@
 // 목표 세우기 — 한 화면 한 질문. 답할 때마다 위쪽 문장이 채워지고 오른쪽 역산 지도가 같이 그려진다.
 // 스텝 4개(이름·후행 목표·목표값·추적 기간) + 마지막 확인 + 저장 완료.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Goal, GoalMetric } from "@entities/insights/goal";
 import { bepRoas } from "@entities/insights/profit";
 import { clearGoalDraft, loadGoalDraft, saveGoalDraft } from "@features/goal/model/goal-draft";
@@ -24,12 +24,12 @@ import { cn } from "@shared/lib/cn";
 import { BackcastPanel, fmtLagValue, lagMetricLabel, lagUnit } from "./BackcastPanel";
 
 const STEP_TITLES = ["목표 이름", "후행 목표", "목표값", "추적 기간"] as const;
-const NEXT_LABELS = ["다음 · 후행 목표", "다음 · 목표값", "다음 · 추적 기간", "다음 · 마지막 확인"] as const;
+const NEXT_LABELS = ["다음", "다음", "다음", "마지막 확인하기"] as const;
 const CONFIRM_STEP = STEP_TITLES.length; // 4 = 마지막 확인
 
 const PERIOD_OPTIONS = [
-  { days: 30, title: "한 사이클 안에 결판내기", desc: "소재·입찰 조정 효과를 빠르게 확인해요.", recommended: true },
-  { days: 60, title: "구조를 바꿔볼 여유 두기", desc: "상세페이지·가격까지 손볼 계획이면 좋아요.", recommended: false },
+  { days: 30, title: "한 사이클 안에 결판내기", desc: "소재와 입찰 조정 효과를 빠르게 확인해요.", recommended: true },
+  { days: 60, title: "구조를 바꿔볼 여유 두기", desc: "상세페이지와 가격까지 손볼 계획이면 좋아요.", recommended: false },
   { days: 90, title: "분기 단위로 보기", desc: "재구매처럼 천천히 움직이는 지표에 맞아요.", recommended: false },
 ];
 
@@ -43,7 +43,7 @@ const METRIC_GROUPS: { label: string; metrics: { metric: GoalMetric; name: strin
   },
   {
     label: "수익성",
-    metrics: [{ metric: "contribution", name: "공헌이익 흑자", hint: "원가·수수료 뺀 이익" }],
+    metrics: [{ metric: "contribution", name: "공헌이익 흑자", hint: "원가와 수수료를 뺀 이익" }],
   },
 ];
 
@@ -64,7 +64,7 @@ const BENEFITS: { icon: IconName; title: string; desc: string; bg: string; fg: s
   {
     icon: "trend-up",
     title: "제안이 목표에 맞춰져요",
-    desc: "소재·예산 제안이 이 목표 기준으로 다시 정렬돼요.",
+    desc: "소재와 예산 제안이 이 목표 기준으로 다시 정렬돼요.",
     bg: "var(--w-status-positive-soft)",
     fg: "var(--w-status-positive)",
   },
@@ -91,6 +91,8 @@ export type GoalWizardProps = {
   onOpenTracker: (goalId: string) => void;
 };
 
+const subscribeNever = () => () => {};
+
 export function GoalWizard({
   goal,
   step,
@@ -113,16 +115,19 @@ export function GoalWizard({
   const [targetDraft, setTargetDraft] = useState(initialTargetDraft);
   const [periodDays, setPeriodDays] = useState(initialPeriodDays);
   const [savedGoal, setSavedGoal] = useState<Goal | null>(null);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
+  // 임시 저장한 초안은 브라우저에만 있다. 서버 렌더와 어긋나지 않게 브라우저에서 한 번, 목표가 바뀔 때마다 다시 불러온다.
+  // 효과(effect) 안에서 setState 하면 한 번 더 그리게 되어, 렌더 중에 이전 값과 비교해 맞추는 방식을 쓴다.
+  const inBrowser = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const [restoredFor, setRestoredFor] = useState<{ goalId: string | null } | null>(null);
+  if (inBrowser && (restoredFor === null || restoredFor.goalId !== goalId)) {
     const draft = loadGoalDraft(goalId);
+    setRestoredFor({ goalId });
     setName(draft?.name ?? initialName);
     setMetric(draft?.metric ?? initialMetric);
     setTargetDraft(draft?.targetDraft ?? initialTargetDraft);
     setPeriodDays(draft?.periodDays ?? initialPeriodDays);
-    setHydrated(true);
-  }, [goalId, initialMetric, initialName, initialPeriodDays, initialTargetDraft]);
+  }
+  const hydrated = restoredFor?.goalId === goalId;
 
   useEffect(() => {
     if (!hydrated || savedGoal) return;
@@ -309,7 +314,7 @@ export function GoalWizard({
 const BACKCAST_NOTE = [
   "후행 목표 하나만 정하면, 거기까지 가는 선행지표는 저희가 역산해서 채워드려요.",
   "다음 스텝에서 목표값을 정하면, 이 지표들의 목표치가 한 번에 계산돼요.",
-  "노출수·도달수는 지도에 올리지 않아요. 움직여도 매출로 이어지지 않는 허영지표라서요.",
+  "노출수와 도달수는 지도에 올리지 않아요. 움직여도 매출로 이어지지 않는 허영지표라서요.",
   "",
 ];
 
@@ -743,7 +748,7 @@ function TargetStep({
                       selected ? "text-[var(--w-primary-press)]" : "text-[var(--w-fg-neutral)]",
                     )}
                   >
-                    {s.difficulty} · {s.weeks}주
+                    <span>{s.difficulty}</span> <span>{s.weeks}주</span>
                   </span>
                 </button>
               );
@@ -879,7 +884,7 @@ function ConfirmScreen({
     <div className="flex-1 min-h-0 overflow-y-auto">
       <div className="mx-auto max-w-[900px] px-6 sm:px-11 py-9 flex flex-col gap-7">
         <div className="flex flex-col items-center gap-4 text-center">
-          <Chip variant="accent">목표 1개 · 선행지표 {leadCount}개</Chip>
+          <Chip variant="accent">목표 1개와 선행지표 {leadCount}개</Chip>
           {/* break-keep — 한글은 기본값이면 어절 안에서 잘려서 '올려 / 볼게요.' 처럼 끊긴다. */}
           <div className="max-w-[760px] font-bold text-[22px] sm:text-[30px] leading-[1.6] tracking-[-0.012em] text-[var(--w-fg-alternative)] break-keep text-balance">
             <span className="whitespace-nowrap">

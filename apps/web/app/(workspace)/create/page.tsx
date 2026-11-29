@@ -63,7 +63,7 @@ const GRADIENTS = [
 ];
 
 const DEMO_BRAND = "예) 20대 여성을 위한 비건 스킨케어 브랜드 '그린루틴'.\n대표 제품은 수분크림으로 자극 없는 성분이 강점이에요.";
-const DEMO_TARGET = "타겟의 직업·나이·관심사·라이프스타일을 적어주세요";
+const DEMO_TARGET = "타겟의 직업, 나이, 관심사, 라이프스타일을 적어주세요";
 const DEMO_OUTCOME_HINT = "신제품 홍보 및 신제품 특별할인";
 
 // 둘러보기에서 카피 시드를 꺼내기까지 두는 시간 — 생성 중 화면(시안 1f)을 실제와 비슷하게 지나가게 한다.
@@ -577,7 +577,7 @@ function CreateFlow() {
     refineMutation.mutate(
       {
         ...params,
-        hint: [creative.state.outcomeHint, refineInstruction(id)].filter(Boolean).join(" · "),
+        hint: [creative.state.outcomeHint, refineInstruction(id)].filter(Boolean).join(", "),
         hooks: hook ? [hook, hook, hook] : params.hooks,
         variationIntensity: "subtle",
       },
@@ -725,7 +725,7 @@ function CreateFlow() {
       {!launched && <CreateFlowProgress current={reviewing ? 3 : step as 0 | 1 | 2} />}
       {prefillBanner && (
         <div className="flex items-center gap-3 p-[14px] bg-[var(--w-primary-soft)] rounded-xl">
-          <Icon name="sparkles" size={16} />
+          <Icon name="info" size={16} />
           <p style={{ flex: 1, font: "500 13px/1.5 var(--w-font-sans)", color: "var(--w-fg-strong)", margin: 0 }}>
             {prefillBanner}
           </p>

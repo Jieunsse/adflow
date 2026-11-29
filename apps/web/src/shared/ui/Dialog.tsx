@@ -7,17 +7,12 @@ import {
 } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@shared/lib/cn";
+import { adflowContainer } from "@shared/lib/adflow-container";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTitle = DialogPrimitive.Title;
 export const DialogDescription = DialogPrimitive.Description;
 export const DialogClose = DialogPrimitive.Close;
-
-// ponytail: 단일 셸 가정 — .adflow 첫 매치. 멀티 셸 생기면 trigger 기준 ancestor 탐색으로 승급.
-function adflowContainer(): HTMLElement | undefined {
-  if (typeof document === "undefined") return undefined;
-  return document.querySelector<HTMLElement>(".adflow") ?? undefined;
-}
 
 export const DialogContent = forwardRef<
   ElementRef<typeof DialogPrimitive.Content>,

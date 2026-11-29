@@ -127,7 +127,7 @@ describe("deriveLeadSeries", () => {
     { date: "2026-07-31", spend: 2000, impressions: 5000, clicks: 50, landingPageView: 0, purchaseValue: 60000, purchaseCount: 2 },
   ];
 
-  it("일별 클릭률·전환율·객단가·클릭당비용을 뽑는다", () => {
+  it("일별 클릭률, 전환율, 객단가, 클릭당비용을 뽑는다", () => {
     const s = deriveLeadSeries(daily);
     expect(s.ctr).toEqual([2, 1]);
     expect(s.cvr).toEqual([0.05, 0.04]);

@@ -136,7 +136,7 @@ function WinnerBody({
 
       <div className="flex items-start gap-2.5 px-3 py-3 rounded-lg bg-[var(--w-primary-soft)] mb-3">
         <p className="font-semibold text-[13px] leading-[1.6] text-[var(--w-fg-strong)] m-0">
-          💡 {winnerLabel}이 CTR {ratio}배 더 높아요.
+          {winnerLabel}이 CTR {ratio}배 더 높아요.
         </p>
         <p className="font-medium text-[13px] leading-[1.6] text-[var(--w-fg-normal)] mt-1 mb-0">
           다음 캠페인을 {winnerLabel} {AXIS_LABEL[axis]}(으)로 만드시겠어요?
@@ -147,7 +147,7 @@ function WinnerBody({
       <div className="flex gap-2 flex-wrap">
         {onCreateWithWinner && (
           <Button variant="primary" size="sm" onClick={onCreateWithWinner}>
-            <Icon name="sparkles" size={13} /> {winnerLabel}(으)로 새 캠페인 만들기
+            {winnerLabel}(으)로 새 캠페인 만들기
           </Button>
         )}
         <Button variant="ghost" size="sm" onClick={() => setExpanded(!expanded)}>
@@ -196,7 +196,6 @@ function Panel({ label, winner, axis, variant, kpi }: {
     >
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
         <span style={{ font: "700 13px/1 var(--w-font-sans)", color: "var(--w-fg-strong)" }}>{label}</span>
-        {winner && <span style={{ font: "700 13px/1 var(--w-font-sans)", color: "var(--w-accent-violet)" }}>⭐</span>}
       </div>
       <PanelContent axis={axis} variant={variant} />
       <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 4 }}>

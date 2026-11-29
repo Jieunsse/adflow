@@ -40,7 +40,7 @@ export default function PresenterTournamentBar({ t }: { t: Tournament }) {
       const c = log.filter((s) => s.verdict === "confirmed").length;
       const r = log.filter((s) => s.verdict === "refuted").length;
       const i = log.filter((s) => s.verdict === "inconclusive").length;
-      const parts = [c && `입증 ${c}`, r && `반증 ${r}`, i && `미결 ${i}`].filter(Boolean).join(" · ");
+      const parts = [c && `입증 ${c}`, r && `반증 ${r}`, i && `미결 ${i}`].filter(Boolean).join(", ");
       showToast(`${log.length}개 라운드 자동 진행 — ${parts}`);
     } finally {
       setRunning(false);
@@ -61,7 +61,7 @@ export default function PresenterTournamentBar({ t }: { t: Tournament }) {
     active && live ? (
       <>
         <ConsoleBigNumber
-          label={`라운드 ${active.index} · ${AXIS_LABEL[active.axis]}`}
+          label={`라운드 ${active.index} (${AXIS_LABEL[active.axis]})`}
           value={active.fastForwardDays}
           unit="일차"
         />
@@ -73,10 +73,10 @@ export default function PresenterTournamentBar({ t }: { t: Tournament }) {
         )}
       </>
     ) : t.status === "completed" ? (
-      <ConsoleStatusBadge ok icon="check-circle">토너먼트 완료 · {settledCount}라운드</ConsoleStatusBadge>
+      <ConsoleStatusBadge ok icon="check-circle">{settledCount}라운드로 토너먼트가 끝났어요</ConsoleStatusBadge>
     ) : (
       <span className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]">
-        {settledCount}라운드 완료 · 빨리감기로 다음 라운드를 자동 진행해요
+        {settledCount}라운드를 마쳤고, 빨리감기로 다음 라운드를 자동 진행해요
       </span>
     );
 

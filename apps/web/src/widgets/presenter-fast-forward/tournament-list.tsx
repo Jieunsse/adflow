@@ -38,7 +38,7 @@ export default function PresenterTournamentListBar({ tournaments }: { tournament
           advanced += 1;
         }
       }
-      if (rounds > 0) showToast(`${advanced}개 토너먼트 · ${rounds}개 라운드 자동 진행 — 결정 대기만 올렸어요`);
+      if (rounds > 0) showToast(`토너먼트 ${advanced}개에서 ${rounds}개 라운드를 자동으로 진행했어요. 결정 대기만 올렸어요`);
       else showToast("자동 진행 중인 토너먼트를 앞으로 넘겼어요");
     } finally {
       setBusy(false);

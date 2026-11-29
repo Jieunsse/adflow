@@ -62,7 +62,7 @@ export default function BillingPage() {
         <EmptyCard
           icon="link"
           title="광고 계정을 먼저 연결해주세요"
-          reason="Meta 광고 계정을 연결하면 잔액·한도·결제 수단 정보를 확인할 수 있어요."
+          reason="Meta 광고 계정을 연결하면 잔액, 한도, 결제 수단 정보를 확인할 수 있어요."
           ctaLabel="계정 연결로 가기"
           onAction={() => router.push("/connect")}
         />
@@ -209,7 +209,7 @@ function BusinessInfoCard({ billing, accountId }: { billing: Billing; accountId:
     { label: "통화", value: billing.currency || "—" },
   ];
   return (
-    <CardShell title="비즈니스 정보" hint="세금계산서·영수증에 표시되는 정보예요.">
+    <CardShell title="비즈니스 정보" hint="세금계산서와 영수증에 표시되는 정보예요.">
       <div style={{ display: "grid", gridTemplateColumns: "100px 1fr", rowGap: 10, columnGap: 12 }}>
         {rows.map((r) => (
           <div key={r.label} style={{ display: "contents" }}>
@@ -250,7 +250,7 @@ function BillingNoticeCard({ billing, accountId }: { billing: Billing; accountId
 // ── 거래 내역 (deeplink only) ─────────────────────────────────────────
 function TransactionsCard({ accountId }: { accountId: string }) {
   return (
-    <CardShell title="거래 내역" hint="결제 활동·영수증은 Meta 페이지에서 볼 수 있어요.">
+    <CardShell title="거래 내역" hint="결제 활동과 영수증은 Meta 페이지에서 볼 수 있어요.">
       <div style={{ font: "500 13px/1.55 var(--w-font-sans)", color: "var(--w-fg-neutral)" }}>
         AdFlow 안에서는 거래 내역을 표시하지 않아요. 정확한 청구 기록은 Meta 결제 페이지에서 직접 확인해주세요.
       </div>

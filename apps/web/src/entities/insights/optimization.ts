@@ -126,7 +126,7 @@ export function suggestOptimizations(
       title: DATA_GATHERING_TITLES.dataGap,
       detail: [
         `아직 성과를 판단하기엔 일러요 — 부족: ${dataGaps.join(" / ")}.`,
-        `조금 더 쌓이면 예산·소재 조정을 제안해드릴게요.`,
+        `조금 더 쌓이면 예산과 소재 조정을 제안해드릴게요.`,
       ],
     });
     out.push({
@@ -135,8 +135,8 @@ export function suggestOptimizations(
       title: "기다리는 동안 점검해볼 것들",
       detail: [
         `랜딩 페이지가 모바일에서 빠르게 뜨는지 확인해보세요 (LCP < 2.5s 권장).`,
-        `타겟이 너무 좁지 않은지 살펴봐요 — 도달이 거의 늘지 않으면 연령·지역을 한 단계 넓혀보는 걸 추천해요.`,
-        `노출이 쌓이는 동안 광고 카피·이미지가 모바일 미리보기에서 잘려 보이지 않는지도 확인해주세요.`,
+        `타겟이 너무 좁지 않은지 살펴봐요 — 도달이 거의 늘지 않으면 연령과 지역을 한 단계 넓혀보는 걸 추천해요.`,
+        `노출이 쌓이는 동안 광고 카피와 이미지가 모바일 미리보기에서 잘려 보이지 않는지도 확인해주세요.`,
       ],
     });
     return out;
@@ -161,7 +161,7 @@ export function suggestOptimizations(
         title: "CPM이 높아요",
         detail: [
           `CPM ${won(ins.cpm)}으로 일반 인지도 광고 기준선(${won(HIGH_CPM_KRW)})보다 비싸요.`,
-          `타겟이 너무 좁거나 경쟁이 강한 시기일 수 있어요. 타겟·일정을 조정해보세요.`,
+          `타겟이 너무 좁거나 경쟁이 강한 시기일 수 있어요. 타겟과 일정을 조정해보세요.`,
         ],
       });
     }
@@ -173,7 +173,7 @@ export function suggestOptimizations(
           severity: "info",
           title: "도달이 안정적이에요 — 일일예산을 늘려볼까요?",
           detail: [
-            `CPM ${won(ins.cpm)}·빈도 ${ins.frequency.toFixed(2)}회로 안정적이에요.`,
+            `CPM ${won(ins.cpm)}, 빈도 ${ins.frequency.toFixed(2)}회로 안정적이에요.`,
             `일일예산을 ${won(currentDailyBudget)} → ${won(to)}로 올려 더 많은 사람에게 도달해보세요.`,
             `한 번에 크게 올리면 Meta 학습기가 다시 시작될 수 있어 +30% 정도를 제안해요.`,
           ],
@@ -193,7 +193,7 @@ export function suggestOptimizations(
         title: "참여가 부진해요 — 일시정지를 고려해보세요",
         detail: [
           `참여율이 ${engagementRate.toFixed(2)}%로 낮아요 (참여 광고 평균 ~1~2%).`,
-          `댓글·공유를 유도하는 소재로 새로 만드는 걸 권해요.`,
+          `댓글과 공유를 유도하는 소재로 새로 만드는 걸 권해요.`,
         ],
       });
     } else if (engagementRate >= GOOD_ENGAGEMENT_RATE) {
@@ -255,7 +255,7 @@ export function suggestOptimizations(
         title: "클릭당 비용이 높아요",
         detail: [
           `클릭당 ${won(cpc)} 들고 있어요 — 일반 트래픽 광고 기준선(${won(HIGH_CPC_KRW)}) 보다 비싸요.`,
-          `타겟을 좁히거나(나이·성별·지역) 소재를 점검해보세요.`,
+          `타겟을 좁히거나(나이, 성별, 지역) 소재를 점검해보세요.`,
           `재타겟팅은 새 캠페인으로 만들어야 해요 — 기존 광고에는 적용되지 않아요.`,
         ],
       });
@@ -267,7 +267,7 @@ export function suggestOptimizations(
         detail: [
           `클릭당 ${won(cpc)} 수준 — 일반 트래픽 광고 기준선(${won(HIGH_CPC_KRW)}) 보다 효율적이에요.`,
           `이 효율을 유지하면 같은 예산으로 더 많은 방문을 만들 수 있어요.`,
-          `소재를 복제해 1~2개 변형(헤드라인·이미지)으로 A/B 테스트하면 다음 라운드 인사이트가 쌓여요.`,
+          `소재를 복제해 1~2개 변형(헤드라인, 이미지)으로 A/B 테스트하면 다음 라운드 인사이트가 쌓여요.`,
         ],
       });
     }
@@ -279,7 +279,7 @@ export function suggestOptimizations(
       severity: "info",
       title: "지금은 안정적이에요",
       detail: [
-        `CTR ${pct(ins.ctr)} · 특별히 손볼 곳은 없어 보여요.`,
+        `CTR ${pct(ins.ctr)}로 특별히 손볼 곳은 없어 보여요.`,
         `계속 지켜보다 성과가 바뀌면 다시 제안해드릴게요.`,
       ],
     });
@@ -292,7 +292,7 @@ export function suggestOptimizations(
       severity: "info",
       title: "다음 라운드 준비 팁",
       detail: [
-        `핵심 시간대(요일·시간)와 가장 반응이 좋은 광고 카피를 메모해두세요 — 다음 캠페인 기획에 큰 도움이 돼요.`,
+        `핵심 시간대(요일, 시간)와 가장 반응이 좋은 광고 카피를 메모해두세요 — 다음 캠페인 기획에 큰 도움이 돼요.`,
         `소재를 살짝 변형한 버전으로 별도 캠페인을 만들어 A/B 테스트하면 성공 패턴이 더 또렷해져요.`,
         `랜딩 페이지 헤드라인을 광고 카피와 일치시키면 클릭 후 이탈을 줄일 수 있어요.`,
       ],
@@ -337,10 +337,10 @@ export function assessAutomationReadiness(
   }
   if (gaps.length === 0) {
     const headline = objective === "OUTCOME_AWARENESS"
-      ? `노출 ${ins.impressions.toLocaleString("ko-KR")}회 · 빈도 ${(ins.frequency ?? 0).toFixed(2)}회 · CPM ${won(ins.cpm ?? 0)}`
+      ? `노출 ${ins.impressions.toLocaleString("ko-KR")}회, 빈도 ${(ins.frequency ?? 0).toFixed(2)}회, CPM ${won(ins.cpm ?? 0)}`
       : objective === "OUTCOME_ENGAGEMENT"
-        ? `노출 ${ins.impressions.toLocaleString("ko-KR")}회 · 참여 ${(ins.postEngagement ?? 0).toLocaleString("ko-KR")}회`
-        : `노출 ${ins.impressions.toLocaleString("ko-KR")}회 · 클릭 ${ins.clicks.toLocaleString("ko-KR")}회 · CTR ${pct(ins.ctr)}`;
+        ? `노출 ${ins.impressions.toLocaleString("ko-KR")}회, 참여 ${(ins.postEngagement ?? 0).toLocaleString("ko-KR")}회`
+        : `노출 ${ins.impressions.toLocaleString("ko-KR")}회, 클릭 ${ins.clicks.toLocaleString("ko-KR")}회, CTR ${pct(ins.ctr)}`;
     return {
       ready: true,
       reason: `${headline} — 자동 판단이 안정적으로 동작할 만큼 데이터가 쌓였어요.`,

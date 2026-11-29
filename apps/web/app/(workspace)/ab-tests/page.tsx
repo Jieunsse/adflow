@@ -64,7 +64,7 @@ export default function AbTestsPage() {
             <Icon name="chart" size={24} />
           </div>
           <div className="font-bold text-[17px] leading-[1.3] text-[var(--w-fg-strong)]">A/B 토너먼트를 시작하려면 계정 연결이 필요해요</div>
-          <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] max-w-[420px]">실제 Meta 광고 위에서 챔피언-챌린저 라운드를 돌려요. 광고 계정·페이지를 연결하면 토너먼트를 열 수 있어요.</div>
+          <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] max-w-[420px]">실제 Meta 광고 위에서 챔피언-챌린저 라운드를 돌려요. 광고 계정과 페이지를 연결하면 토너먼트를 열 수 있어요.</div>
           <Button variant="primary" type="button" className="mt-2" onClick={() => router.push("/setup")}>계정 연결</Button>
         </Card>
       </div>
@@ -166,7 +166,7 @@ function tournamentSpend(t: Tournament): number {
 
 function decisionStage(b: TourBeat): string {
   if (b === "champion-review") return "출발 광고 확인 대기";
-  return "예산 소진 · 승자 처리 대기"; // ADR-054 — 결정 대기는 예산 소진(winner-handling)이 기본
+  return "예산을 다 써서 승자 처리를 기다려요"; // ADR-054 — 결정 대기는 예산 소진(winner-handling)이 기본
 }
 
 /* ─── 디자인 전용 라인 아이콘 (shared Icon 미보유분, icons.jsx 1.7 stroke 이식) ─── */
@@ -305,13 +305,13 @@ function StoppedCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
       className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] items-center gap-4 rounded-xl cursor-pointer bg-[var(--w-bg-elevated)] border border-[var(--w-status-negative-line)] p-4 outline-none focus-visible:shadow-[0_0_0_3px_var(--w-focus-ring)]"
       style={{ borderLeft: "3px solid var(--w-status-negative)" }}
     >
-      <div className="grid place-items-center shrink-0 rounded-xl w-[50px] h-[50px] text-[var(--w-status-negative)] bg-[var(--w-status-negative-soft)] border border-[var(--w-status-negative-line)]">
+      <div className="grid place-items-center shrink-0 rounded-xl w-[50px] h-[50px] text-[var(--w-status-negative)]">
         <PlugOffIcon size={24} />
       </div>
       <div className="min-w-0 flex flex-col gap-1.5">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-[5px] rounded-full font-bold text-[12px] leading-none bg-[var(--w-status-negative-soft)] text-[var(--w-status-negative)]">
-            <span className="w-2 h-2 rounded-sm bg-[var(--w-status-negative)] shrink-0" /> 게재 멈춤 · 복구 필요
+            <span className="w-2 h-2 rounded-sm bg-[var(--w-status-negative)] shrink-0" /> 게재가 멈춰서 복구가 필요해요
           </span>
         </div>
         <div className="font-bold text-[16px] tracking-[-0.01em] text-[var(--w-fg-strong)]">{t.productName}</div>
@@ -364,16 +364,16 @@ function WinnerCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
           {isChampionReview ? (
             <>출발 광고를 확인해 주세요. 확정하면 AI가 챌린저를 붙여 자동 진화를 시작해요.</>
           ) : (
-            <><span className="font-bold text-[var(--w-fg-strong)]">{settledCount(t)}라운드 진화로 이긴 광고를 찾았어요.</span> 최종 {spec.rateLabel} {formatPrimary(spec, t.championCtr)} · 이제 어떻게 쓸지 골라주세요. 돈이 드는 결정이라 자동으로 넘기지 않아요.</>
+            <><span className="font-bold text-[var(--w-fg-strong)]">{settledCount(t)}라운드 진화로 이긴 광고를 찾았어요.</span> 최종 {spec.rateLabel} {formatPrimary(spec, t.championCtr)}로 끝났어요. 이제 어떻게 쓸지 골라주세요. 돈이 드는 결정이라 자동으로 넘기지 않아요.</>
           )}
         </div>
       </div>
       <div className="flex flex-col gap-2 items-stretch shrink-0">
         <button type="button" onClick={(e) => { e.stopPropagation(); onOpen(); }}
           className="inline-flex items-center justify-center gap-[7px] h-10 px-[18px] rounded-lg font-bold text-[14px] text-white border-none cursor-pointer transition-colors bg-[var(--w-primary-normal)] hover:bg-[var(--w-primary-hover)]">
-          <Icon name="sparkles" size={15} /> {isChampionReview ? "출발 광고 확인" : "승자 선택"}
+          {isChampionReview ? "출발 광고 확인" : "승자 선택"}
         </button>
-        <span className="text-[12px] font-semibold text-center text-[var(--w-primary-press)]">{isChampionReview ? "확인 · 수정 · 다시 생성 중 선택" : "승격 · 리필 · 종료 중 선택"}</span>
+        <span className="text-[12px] font-semibold text-center text-[var(--w-primary-press)]">{isChampionReview ? "확인, 수정, 다시 생성 중 선택" : "승격, 리필, 종료 중 선택"}</span>
       </div>
     </div>
   );
@@ -399,7 +399,7 @@ function RunningCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
 
       <div className="min-w-0 flex flex-col gap-2.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <Chip variant="live" dot>자동 진화 중</Chip>
+          <Chip variant="live">자동 진화 중</Chip>
           <span className={`${FONT_MONO} text-[12px] font-bold text-[var(--w-fg-neutral)]`}>{roundsSoFar(t)}라운드째</span>
         </div>
         <div className="font-bold text-[17px] tracking-[-0.01em] text-[var(--w-fg-strong)] truncate">{t.productName}</div>
@@ -412,7 +412,7 @@ function RunningCard({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
           <div className="inline-flex items-center gap-[9px] mt-1 px-3 py-2 rounded-lg bg-[var(--w-bg-alternative)] self-start max-w-full">
             <span className="grid place-items-center shrink-0 text-[var(--w-primary-normal)]"><FlaskIcon size={15} /></span>
             <span className="text-[13px] font-semibold leading-[1.4] text-[var(--w-fg-neutral)]">
-              지금 <span className="text-[var(--w-fg-strong)] font-bold">{roundLabel(liveRound)}</span> 레버로 겨루는 중{liveDays > 0 ? ` · ${liveDays}일째` : ""}
+              지금 <span className="text-[var(--w-fg-strong)] font-bold">{roundLabel(liveRound)}</span> 레버로 겨루는 중{liveDays > 0 ? ` (${liveDays}일째)` : ""}
             </span>
           </div>
         )}
@@ -450,7 +450,7 @@ function CompletedCard({ t, onOpen, best }: { t: Tournament; onOpen: () => void;
       className="flex flex-col gap-[13px] rounded-2xl cursor-pointer bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] p-[18px] transition-[border-color,box-shadow] duration-150 outline-none hover:border-[rgba(0,102,255,0.35)] hover:shadow-[var(--w-shadow-card)] focus-visible:shadow-[0_0_0_3px_var(--w-focus-ring)]"
     >
       <div className="flex items-center justify-between gap-2.5">
-        <Chip variant={converged ? "live" : "ended"} dot={converged}>{converged ? "수렴 종료" : "완료"}</Chip>
+        <Chip variant={converged ? "live" : "ended"}>{converged ? "수렴 종료" : "완료"}</Chip>
         {best ? (
           <span className="inline-flex items-center gap-1.5 font-bold text-[11px] leading-none tracking-[0.02em] px-[9px] py-[5px] rounded-md text-[#a9740a] bg-[rgba(255,176,38,0.16)] dark:text-[#ffcf6b]"><TrophyIcon size={12} /> 최고 우승작</span>
         ) : (
@@ -490,7 +490,7 @@ function TrophyHighlight({ t, onOpen }: { t: Tournament; onOpen: () => void }) {
       </div>
       <div className="min-w-0 flex flex-col gap-2">
         <span className="inline-flex items-center gap-[7px] font-bold text-[11px] leading-none tracking-[0.1em] uppercase text-[#a9740a] dark:text-[#ffcf6b]">
-          <TrophyIcon size={13} /> 최고 우승작 · 가장 큰 개선
+          <TrophyIcon size={13} /> 가장 크게 개선한 우승작
         </span>
         <div className="font-bold text-[21px] tracking-[-0.02em] text-[var(--w-fg-strong)]">{t.productName}</div>
         <p className="m-0 pl-3 border-l-2 border-[rgba(212,150,30,0.5)] font-semibold text-[14px] leading-[1.5] text-[var(--w-fg-neutral)] text-pretty">“{t.champion.headline}”</p>
@@ -601,7 +601,7 @@ function GlanceRibbon({ list }: { list: Tournament[] }) {
 function headerSub(stopped: number, winner: number, running: number, completed: number, al: number): string {
   if (stopped) return "지금 바로 손봐야 할 토너먼트가 있어요. 멈춘 게재부터 복구해 주세요.";
   if (winner) return "AI가 이긴 광고를 찾아 두고 당신의 결정을 기다리고 있어요.";
-  if (running) return completed ? `AI가 ${running}개를 진화시키는 중 · 끝낸 ${completed}개는 평균 ${signedPct(al)} 개선했어요.` : `AI가 ${running}개 토너먼트를 알아서 진화시키고 있어요.`;
+  if (running) return completed ? `AI가 ${running}개를 진화시키는 중이고, 끝낸 ${completed}개는 평균 ${signedPct(al)} 개선했어요.` : `AI가 ${running}개 토너먼트를 알아서 진화시키고 있어요.`;
   if (completed) return `토너먼트 ${completed}개를 끝냈어요 — 평균 ${signedPct(al)} 개선.`;
   return "광고 하나를 챔피언으로, AI 챌린저와 끝점 없이 겨루게 해요.";
 }
@@ -623,9 +623,9 @@ function TournamentDashboard({ tournaments, onOpen, onNew }: { tournaments: Tour
         <div className="min-w-0">
           <span className="inline-flex items-center gap-2 font-bold text-[11px] leading-none tracking-[0.1em] uppercase text-[var(--w-fg-alternative)] mb-3 whitespace-nowrap">
             <span className="w-[22px] h-[22px] rounded-md grid place-items-center bg-[var(--w-primary-soft)] text-[var(--w-primary-normal)]"><SwordsIcon size={13} /></span>
-            A/B 테스트 · 토너먼트
+            A/B 테스트 토너먼트
           </span>
-          <h1 className="m-0 font-bold text-[31px] leading-[1.15] tracking-[-0.028em] text-[var(--w-fg-strong)]">이기는 광고 찾기</h1>
+          <h1 className="m-0 font-bold text-[31px] leading-[1.15] tracking-[-0.028em] text-[var(--w-fg-strong)]">광고 실험</h1>
           <p className="mt-2 mb-0 max-w-[600px] font-medium text-[15px] leading-[1.6] text-[var(--w-fg-neutral)] text-pretty">
             {headerSub(stopped.length, winner.length, running.length, completed.length, al)}
           </p>

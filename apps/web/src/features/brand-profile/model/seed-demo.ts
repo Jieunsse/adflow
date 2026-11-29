@@ -42,7 +42,7 @@ const DEMO_PROFILE: BrandProfileEntry = {
     },
     {
       id: "demo-copyref-003",
-      text: "향은 은은하게, 자극은 없이. 무향·무색소 비건 스킨케어.",
+      text: "향은 은은하게, 자극은 없이. 무향, 무색소 비건 스킨케어.",
       source: "ig",
       createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
     },
@@ -56,7 +56,7 @@ const DEMO_PROFILE: BrandProfileEntry = {
     {
       type: "required_phrases",
       source: "user",
-      data: { phrases: ["비건 인증", "무향·무색소"] },
+      data: { phrases: ["비건 인증", "무향 무색소"] },
     },
     {
       type: "required_hashtags",
@@ -94,7 +94,7 @@ const DEMO_PROFILE: BrandProfileEntry = {
       type: "competitor_policy",
       source: "user",
       data: {
-        text: "경쟁사 브랜드명·제품명 직접 언급 금지.\n'타사 대비' 비교 표현 삼가요.\n비교 광고 집행 시 객관적 근거 자료 보유 필수.",
+        text: "경쟁사 브랜드명과 제품명 직접 언급 금지.\n'타사 대비' 비교 표현 삼가요.\n비교 광고 집행 시 객관적 근거 자료 보유 필수.",
       },
     },
     {
@@ -108,7 +108,7 @@ const DEMO_PROFILE: BrandProfileEntry = {
       type: "audience_restrictions",
       source: "user",
       data: {
-        text: "만 18세 미만 타겟 광고 금지.\n임산부·수유부 대상 효능 주장 금지.\n특정 질환(아토피·여드름 등) 유발·치료 암시 표현 금지.",
+        text: "만 18세 미만 타겟 광고 금지.\n임산부와 수유부 대상 효능 주장 금지.\n특정 질환(아토피, 여드름 등) 유발이나 치료 암시 표현 금지.",
       },
     },
     {
@@ -132,7 +132,7 @@ const DEMO_PERSONAS: PersonaEntry[] = [
     location: ["서울", "경기"],
     interests: ["스킨케어", "비건라이프", "뷰티유튜브"],
     customerDescription:
-      "20대 초중반 직장인·대학생. 처음으로 피부 관리를 시작하는 시점. 성분은 잘 모르지만 '자연성분', '무자극'에 반응해요. 가성비를 중시하고 인스타그램 릴스로 제품 정보를 얻어요.",
+      "20대 초중반 직장인과 대학생. 처음으로 피부 관리를 시작하는 시점. 성분은 잘 모르지만 '자연성분', '무자극'에 반응해요. 가성비를 중시하고 인스타그램 릴스로 제품 정보를 얻어요.",
   },
   {
     id: "demo-persona-002",
@@ -192,7 +192,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "식물성 수분 세럼",
     description:
-      "화학 첨가물 없이 식물성 수분 성분만 담은 세럼. 한 방울이면 결이 보송하게 정돈돼요. 비건 인증·무향·무색소.",
+      "화학 첨가물 없이 식물성 수분 성분만 담은 세럼. 한 방울이면 결이 보송하게 정돈돼요. 비건 인증, 무향, 무색소.",
     imageUrl: "/demo/library/serum.jpg",
     price: "29,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 20,
@@ -202,7 +202,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "식물성 클렌저",
     description:
-      "식물성 거품이 결을 부드럽게 감싸 담백하게 마무리되는 클렌저. 자극적인 향 대신 무향·무색소. 비건 인증.",
+      "식물성 거품이 결을 부드럽게 감싸 담백하게 마무리되는 클렌저. 자극적인 향 대신 무향, 무색소. 비건 인증.",
     imageUrl: "/demo/library/cleanser.jpg",
     price: "18,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 18,
@@ -212,7 +212,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "식물성 토너",
     description:
-      "자극 없이 결을 정돈하는 무향·무색소 토너. 화학 향료 대신 식물성 수분 성분만 담아 담백하게 마무리돼요. 비건 인증.",
+      "자극 없이 결을 정돈하는 무향, 무색소 토너. 화학 향료 대신 식물성 수분 성분만 담아 담백하게 마무리돼요. 비건 인증.",
     imageUrl: "/demo/library/toner.jpg",
     price: "22,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 16,
@@ -222,7 +222,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "토너 패드",
     description:
-      "패드 한 장이면 결 정돈 끝. 식물성 수분 성분을 그대로 담았어요. 비건 인증·무향·무색소라 예민한 날에도 편하게.",
+      "패드 한 장이면 결 정돈 끝. 식물성 수분 성분을 그대로 담았어요. 비건 인증, 무향, 무색소라 예민한 날에도 편하게.",
     imageUrl: "/demo/library/pad.jpg",
     price: "24,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 14,
@@ -232,7 +232,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "수분 시트 팩",
     description:
-      "건조하고 예민해지는 날, 식물성 수분 성분을 담은 시트 팩으로 결을 부드럽게 달래줘요. 비건 인증·무향·무색소.",
+      "건조하고 예민해지는 날, 식물성 수분 성분을 담은 시트 팩으로 결을 부드럽게 달래줘요. 비건 인증, 무향, 무색소.",
     imageUrl: "/demo/library/pack.jpg",
     price: "19,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 12,
@@ -242,7 +242,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "수분 크림",
     description:
-      "식물성 성분만 담아 바르고 나면 촉촉하게 감기는 무향·무색소 수분 크림. 정기 구독으로 끊김 없이 채울 수도 있어요. 비건 인증.",
+      "식물성 성분만 담아 바르고 나면 촉촉하게 감기는 무향, 무색소 수분 크림. 정기 구독으로 끊김 없이 채울 수도 있어요. 비건 인증.",
     imageUrl: "/demo/library/cream.jpg",
     price: "32,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 10,
@@ -252,7 +252,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "식물성 선크림",
     description:
-      "백탁 없이 산뜻하게 발리는 비건 선크림. 끈적임 없이 가볍게, 무향·무색소로 자극은 줄였어요. 데일리 자외선 차단.",
+      "백탁 없이 산뜻하게 발리는 비건 선크림. 끈적임 없이 가볍게, 무향, 무색소로 자극은 줄였어요. 데일리 자외선 차단.",
     imageUrl: "/demo/library/suncream.webp",
     price: "26,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 8,
@@ -262,7 +262,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "비건 립밤",
     description:
-      "식물성 보습 성분을 담은 비건 립밤. 무향으로 자극 없이, 하루 종일 촉촉하게 발려요. 비건 인증·무색소.",
+      "식물성 보습 성분을 담은 비건 립밤. 무향으로 자극 없이, 하루 종일 촉촉하게 발려요. 비건 인증, 무색소.",
     imageUrl: "/demo/library/lipbalm.webp",
     price: "12,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 6,
@@ -274,7 +274,7 @@ const DEMO_PRODUCTS: ProductEntry[] = [
     brandProfileId: DEMO_PROFILE_ID,
     name: "비타민 비건 앰플",
     description:
-      "식물성 비타민 앰플로 생기 없는 피부에 활력을. 매일 아침 한 방울로 톤을 정돈해요. 비건 인증·무향·무색소.",
+      "식물성 비타민 앰플로 생기 없는 피부에 활력을. 매일 아침 한 방울로 톤을 정돈해요. 비건 인증, 무향, 무색소.",
     imageUrl: "/demo/library/serum.jpg",
     price: "34,000원",
     createdAt: Date.now() - 1000 * 60 * 60 * 24 * 4,

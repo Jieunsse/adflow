@@ -16,6 +16,11 @@ import { useNotifSettings } from "@shared/lib/notifications";
 import { notifyScopedStorageChange } from "@shared/lib/storage/useScopedStorage";
 import { onboardedKey } from "@widgets/onboarding-guard";
 import { fetchWorkspaceTarget, workspaceKeys } from "@entities/workspace/api";
+import { creativeKeys, fetchReviewSettings, saveReviewSettings } from "@entities/ab-test/tournament/creative-api";
+import { useQueryClient } from "@tanstack/react-query";
+
+// shortcut: 고객 키 연결은 2차(기능명세 8)라 Gemini API 키 카드는 1차에서 화면에서 숨긴다. 코드는 지우지 않았다 — 2차에 켤 때 이 값만 true 로 바꾼다.
+const SHOW_GEMINI_KEY_CARD = false;
 
 export default function SettingsPage() {
   const { data: session } = useSession();
@@ -37,6 +42,11 @@ export default function SettingsPage() {
         <div className="flex flex-col gap-5"><NotifTab /><DangerTab /></div>
       </section>
 
+      <section className="flex flex-col gap-3">
+        <div><span className="w-overline text-[var(--w-fg-neutral)]">워크스페이스</span><h2 className="w-h3 m-0 mt-1 text-[var(--w-fg-strong)]">소재 만들기</h2></div>
+        <AiAndReviewCard isLeader={isLeader} browseMode={browseMode} />
+      </section>
+
       <section id="measurement" className="flex flex-col gap-3">
         <div><span className="w-overline text-[var(--w-fg-neutral)]">워크스페이스</span><h2 className="w-h3 m-0 mt-1 text-[var(--w-fg-strong)]">전환 측정</h2></div>
         <MeasureTab />
@@ -47,11 +57,49 @@ export default function SettingsPage() {
           <div><span className="w-overline text-[var(--w-fg-neutral)]">관리자</span><h2 className="w-h3 m-0 mt-1 text-[var(--w-fg-strong)]">서비스 자격증명</h2></div>
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <MetaAppCard previewMode={browseMode} />
-            <GeminiApiKeyCard previewMode={browseMode} />
+            {SHOW_GEMINI_KEY_CARD && <GeminiApiKeyCard previewMode={browseMode} />}
           </div>
         </section>
       )}
     </div>
+  );
+}
+
+// ── 기본 AI · 검수 ───────────────────────────────────────────────────────────
+function AiAndReviewCard({ isLeader, browseMode }: { isLeader: boolean; browseMode: boolean }) {
+  const showToast = useToast();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: creativeKeys.settings, queryFn: fetchReviewSettings, enabled: !browseMode });
+  const allowed = q.data?.selfReviewAllowed ?? true;
+
+  const change = async (next: boolean) => {
+    try {
+      const res = await saveReviewSettings(next);
+      qc.setQueryData(creativeKeys.settings, res);
+      showToast(next ? "본인 검수를 허용했어요." : "본인 검수를 껐어요.");
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : "바꾸지 못했어요. 잠시 뒤 다시 해 주세요.");
+    }
+  };
+
+  return (
+    <Card variant="lg" className="flex flex-col gap-4 max-w-[820px]">
+      <div>
+        <div className="font-semibold text-[13px] text-[var(--w-fg-neutral)]">기본 AI</div>
+        <div className="font-bold text-[17px] text-[var(--w-fg-strong)] mt-0.5">Gemini</div>
+        <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1 mb-0">소재를 만들 때 쓰는 AI예요. 만든 소재에는 어떤 AI로 만들었는지 남아요.</p>
+      </div>
+      <div className="flex items-center justify-between gap-4 pt-4 border-t border-[var(--w-line-alternative)]">
+        <div>
+          <div className="font-semibold text-[14px] text-[var(--w-fg-strong)]">본인 검수 허용</div>
+          <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-0.5 mb-0">
+            콘텐츠 마케터를 뽑기 전에는 담당 직원이 자기 소재를 직접 검수할 수 있어요. 콘텐츠 마케터가 들어오면 꺼 주세요. 누가 검수했는지는 기록돼요.
+            {!isLeader && " 팀장만 바꿀 수 있어요."}
+          </p>
+        </div>
+        {isLeader && !browseMode ? <Toggle on={allowed} onChange={change} /> : <Chip variant="neutral">{allowed ? "켜짐" : "꺼짐"}</Chip>}
+      </div>
+    </Card>
   );
 }
 
@@ -111,7 +159,7 @@ function MeasureTab() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <h2 className="m-0 font-bold text-[17px] leading-[1.3] tracking-[-0.012em] text-[var(--w-fg-strong)]">전환 측정</h2>
-              {pixelId ? <Chip variant="success" size="sm" dot>연결됨</Chip> : <Chip variant="warn" size="sm">미설정</Chip>}
+              {pixelId ? <Chip variant="success" size="sm">연결됨</Chip> : <Chip variant="warn" size="sm">미설정</Chip>}
             </div>
             <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1 mb-0">
               구매가 어디서 일어났는지 알아야 ROAS와 손익을 계산할 수 있어요. 연결에서 고른 워크스페이스 Pixel로 코드를 만들어요.
@@ -147,14 +195,14 @@ function MeasureTab() {
 
       <SnippetCard
         title="기본 코드 — 모든 페이지"
-        desc="방문·조회를 잡아요. 이게 없으면 구매 이벤트도 안 잡혀요."
+        desc="방문과 조회를 잡아요. 이게 없으면 구매 이벤트도 안 잡혀요."
         code={pixelBaseSnippet(activeId)}
         onCopy={() => copy(pixelBaseSnippet(activeId), "기본 코드")}
         warn={!pixelId ? "연결에서 Pixel을 선택하면 코드에 자동으로 채워져요." : undefined}
       />
       <SnippetCard
         title="구매 이벤트 — 주문 완료 페이지"
-        desc="금액과 통화를 같이 보내야 전환매출·ROAS가 계산돼요."
+        desc="금액과 통화를 같이 보내야 전환매출과 ROAS가 계산돼요."
         code={PURCHASE_SNIPPET}
         onCopy={() => copy(PURCHASE_SNIPPET, "구매 이벤트 코드")}
       />
@@ -241,7 +289,7 @@ function MetaAppCard({ previewMode = false }: { previewMode?: boolean }) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
             <div className="font-medium text-[12px] leading-[1.5] tracking-[0.008em] text-[var(--w-fg-neutral)]">
               {lastChange
-                ? `마지막 변경: ${new Date(lastChange.timestamp).toLocaleString("ko-KR")} · ${lastChange.actor}`
+                ? `${new Date(lastChange.timestamp).toLocaleString("ko-KR")}에 마지막으로 바꿨어요`
                 : "변경 이력이 없어요."}
             </div>
             <Button variant="secondary" size="sm" type="button" onClick={() => router.push(installHref)}>
@@ -324,12 +372,12 @@ function GeminiApiKeyCard({ previewMode = false }: { previewMode?: boolean }) {
     <Card variant="lg" className="flex flex-col gap-0">
       <div className="flex items-center gap-[14px]">
         <div className="w-12 h-12 rounded-xl bg-[var(--w-primary-soft)] text-[var(--w-primary-press)] grid place-items-center flex-none">
-          <Icon name="sparkles" size={22} />
+          <Icon name="lock" size={22} />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="m-0 font-bold text-[17px] leading-[1.3] tracking-[-0.012em] text-[var(--w-fg-strong)]">Gemini API 키</h2>
-            <Chip variant={state?.configured ? "success" : "warn"} size="sm" dot={!!state?.configured}>
+            <Chip variant={state?.configured ? "success" : "warn"} size="sm">
               {state?.configured ? "설정됨" : "미설정"}
             </Chip>
           </div>
@@ -370,7 +418,7 @@ function GeminiApiKeyCard({ previewMode = false }: { previewMode?: boolean }) {
 type NotifKey = "launch" | "perf" | "weekly" | "opt" | "adStatus";
 const NOTIF_OPTS: [NotifKey, string, boolean][] = [
   ["launch", "광고가 게재됐을 때", true],
-  ["adStatus", "광고 상태가 바뀌었을 때 (승인·거부·이슈)", true],
+  ["adStatus", "광고 상태가 바뀌었을 때 (승인, 거부, 이슈)", true],
   ["opt", "AI 최적화 제안이 있을 때", true],
   ["perf", "성과가 갑자기 변동했을 때", false],
   ["weekly", "주간 성과 요약", false],
@@ -449,7 +497,7 @@ function DangerTab() {
         <div className="flex items-center justify-between gap-3 py-4 px-[18px] rounded-xl border border-[var(--w-line-alternative)] bg-[var(--w-bg-elevated)]">
           <div>
             <div className="font-semibold text-[14px] leading-[1.3] text-[var(--w-fg-strong)]">온보딩 다시 보기</div>
-            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">계정 연결·브랜드 프로필 설정 흐름을 처음부터 다시 진행해요.</div>
+            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">계정 연결과 브랜드 프로필 설정 흐름을 처음부터 다시 진행해요.</div>
           </div>
           <Button variant="secondary" size="sm" type="button" onClick={restartOnboarding}>
             <Icon name="refresh" size={13} /> 다시 보기
@@ -465,11 +513,11 @@ function DangerTab() {
         <div className="flex items-center justify-between gap-3 py-4 px-[18px] rounded-xl border bg-[var(--w-bg-elevated)] mt-2" style={{ borderColor: "rgba(255,66,66,0.20)" }}>
           <div>
             <div className="font-semibold text-[14px] leading-[1.3]" style={{ color: "var(--w-status-negative)" }}>이 브라우저의 로컬 데이터 삭제</div>
-            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">소재 라이브러리, 작성 중이던 입력값·미리보기 데이터를 지워요. Meta에 집행된 광고와 캠페인은 영향받지 않아요.</div>
+            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">소재 라이브러리, 작성 중이던 입력값과 미리보기 데이터를 지워요. Meta에 집행된 광고와 캠페인은 영향받지 않아요.</div>
           </div>
           <button
             type="button"
-            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 text-[13px] rounded-lg font-semibold leading-none cursor-pointer border border-transparent bg-[rgba(255,66,66,0.10)] text-[var(--w-status-negative)]"
+            className="inline-flex items-center justify-center gap-1.5 h-8 px-3 text-[13px] rounded-lg font-semibold leading-none cursor-pointer border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-status-negative)]"
             onClick={() => setConfirmClear(true)}
           >
             데이터 삭제
@@ -488,7 +536,7 @@ function DangerTab() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ padding: "26px 26px 8px" }}>
-              <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(255,66,66,0.10)", color: "var(--w-status-negative)", display: "grid", placeItems: "center", marginBottom: 14 }}><Icon name="warn" size={20} /></div>
+              <div style={{ width: 44, height: 44, borderRadius: 12, color: "var(--w-status-negative)", display: "grid", placeItems: "center", marginBottom: 14 }}><Icon name="warn" size={20} /></div>
               <h3 style={{ font: "700 17px/1.35 var(--w-font-display)", color: "var(--w-fg-strong)", letterSpacing: "-0.01em", margin: 0 }}>로컬 데이터를 삭제할까요?</h3>
               <p style={{ font: "500 13.5px/1.6 var(--w-font-sans)", color: "var(--w-fg-neutral)", margin: "10px 0 0" }}>소재 라이브러리에 저장한 소재도 모두 지워지고 되돌릴 수 없어요. Meta에 집행된 광고는 영향받지 않아요.</p>
             </div>

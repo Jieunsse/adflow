@@ -57,7 +57,7 @@ export default function CopyReferenceSection({ refs, canEdit, onSave }: Props) {
             카피 레퍼런스
           </span>
           <span className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-alternative)]">
-            AI 카피 생성 시 문체·톤 모사의 few-shot 예시로 쓰여요
+            AI 카피 생성 시 문체와 톤 모사의 few-shot 예시로 쓰여요
           </span>
         </div>
         {canEdit && (

@@ -38,7 +38,7 @@ describe("isBriefDone", () => {
 });
 
 describe("isStudioDone", () => {
-  it("boost_post 는 헤드라인·이미지 없어도 항상 true", () => {
+  it("boost_post 는 헤드라인, , 이미지 없어도 항상 true", () => {
     expect(isStudioDone("boost_post", false, false)).toBe(true);
   });
 

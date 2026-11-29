@@ -381,7 +381,7 @@ function ThreadView({
               color: "var(--w-fg-neutral)",
             }}
           >
-            Instagram DM · 메시지 {thread.messages.length}건
+            Instagram DM 메시지 {thread.messages.length}건
           </span>
         </div>
       </div>

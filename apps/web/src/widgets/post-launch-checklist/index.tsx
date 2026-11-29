@@ -22,7 +22,7 @@ interface Item {
 
 const CONVERSION_TRACKING_ITEM: Item = {
   title: "최종 전환까지 추적하고 있나요?",
-  body: "클릭·노출이 좋아도 구매·설치·신청이 안 따라오면 가짜 성과예요. 캠페인 페이지에서 전환까지 확인하세요.",
+  body: "클릭과 노출이 좋아도 구매, 설치, 신청이 안 따라오면 가짜 성과예요. 캠페인 페이지에서 전환까지 확인하세요.",
   status: "info",
 };
 
@@ -147,7 +147,7 @@ function BrowseChecklist({ onRestart }: { onRestart: () => void }) {
       title: "결과 알림이 잘 켜져 있는지 확인해봐요",
       body: notifPerm === "granted"
         ? "푸시 알림이 켜져 있어요 ✓"
-        : "푸시 알림을 켜면 성과·A/B 결과를 바로 받을 수 있어요.",
+        : "푸시 알림을 켜면 성과와 A/B 결과를 바로 받을 수 있어요.",
       status: notifPerm === "granted" ? "ok" : "info",
       action: notifPerm === "default" ? (
         <Button
@@ -250,8 +250,8 @@ export default function PostLaunchChecklist({ onRestart }: { onRestart: () => vo
       body: notifPerm === "granted"
         ? "푸시 알림이 켜져 있어요 ✓"
         : notifPerm === "denied"
-          ? "브라우저 설정에서 알림을 허용하면 성과·A/B 결과를 받을 수 있어요."
-          : "푸시 알림을 켜면 성과·A/B 결과를 바로 받을 수 있어요.",
+          ? "브라우저 설정에서 알림을 허용하면 성과와 A/B 결과를 받을 수 있어요."
+          : "푸시 알림을 켜면 성과와 A/B 결과를 바로 받을 수 있어요.",
       status: notifPerm === "granted" ? "ok" : "info",
       action: notifPerm === "default" ? (
         <Button

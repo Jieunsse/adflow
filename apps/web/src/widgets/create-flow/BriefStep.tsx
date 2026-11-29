@@ -65,6 +65,12 @@ export default function BriefStep(p: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [briefStage, setBriefStage] = useState<1 | 2 | 3>(1);
+  // 만들기 방식이 바뀌거나 목표가 비면 첫 단계로 돌아간다. 효과 안에서 setState 하지 않고 렌더 중에 이전 값과 비교한다.
+  const [stageFor, setStageFor] = useState({ mode: p.mode, outcome });
+  if (stageFor.mode !== p.mode || stageFor.outcome !== outcome) {
+    setStageFor({ mode: p.mode, outcome });
+    if (stageFor.mode !== p.mode || !outcome) setBriefStage(1);
+  }
 
   const hasBrandProfile = !!bp.brandDescription;
   const isProfileMode = hasBrandProfile && !p.customBrand;
@@ -77,20 +83,13 @@ export default function BriefStep(p: Props) {
   const audienceSummary = selectedPersona?.name ?? (p.target.trim() || "선택하지 않았어요");
   const briefStages = p.mode === "quick"
     ? [["01", "목표"], ["02", "제품"]]
-    : [["01", "목표"], ["02", "제품 · 고객"], ["03", "메시지 · 근거"]];
+    : [["01", "목표"], ["02", "제품과 고객"], ["03", "메시지와 근거"]];
 
   useEffect(() => {
     if (status !== "loading" && !browseMode && !hasBrandProfile) p.setCustomBrand(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, browseMode, hasBrandProfile]);
 
-  useEffect(() => {
-    if (!outcome) setBriefStage(1);
-  }, [outcome]);
-
-  useEffect(() => {
-    setBriefStage(1);
-  }, [p.mode]);
 
   const handleFiles = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -112,7 +111,7 @@ export default function BriefStep(p: Props) {
       <header className="mb-6 border-b border-[var(--w-line-alternative)] pb-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="w-overline m-0 text-[var(--w-primary-normal)]">광고 만들기 · 시작하기</p>
+            <p className="w-overline m-0 text-[var(--w-primary-normal)]">시작하기</p>
             <h1 className="w-display-editorial m-0 mt-2">이번 광고가 만들<br className="sm:hidden" /> 변화부터 정해요</h1>
           </div>
           <p className="w-caption m-0 max-w-[280px] lg:text-right">필요한 정보만 순서대로 고르면, 다음 단계에서 광고 문구와 소재를 만들어요.</p>
@@ -134,7 +133,7 @@ export default function BriefStep(p: Props) {
             className={`rounded-[var(--w-radius-8)] px-3 py-3 text-left ${p.mode === "detailed" ? "bg-[var(--w-primary-soft)]" : "hover:bg-[var(--w-bg-normal)]"}`}
           >
             <span className="w-label block text-[var(--w-fg-strong)]">상세 설정</span>
-            <span className="w-caption mt-1 block">고객·메시지·근거까지 직접 정해요.</span>
+            <span className="w-caption mt-1 block">고객, 메시지, 근거까지 직접 정해요.</span>
           </button>
         </div>
         {p.mode === "quick" && p.quickStart && (
@@ -162,7 +161,7 @@ export default function BriefStep(p: Props) {
           {briefStage === 1 && <section className="rounded-[var(--w-radius-20)] border border-[var(--w-line-normal)] bg-[var(--w-bg-normal)] p-5 sm:p-7">
             <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="w-overline m-0 text-[var(--w-primary-normal)]">01 · 광고 목표</p>
+                <p className="w-overline m-0 text-[var(--w-primary-normal)]">01 광고 목표</p>
                 <h2 className="w-h2 m-0 mt-1">어떤 행동을 만들까요?</h2>
               </div>
               <p className="w-caption m-0 max-w-[280px]">목표 하나만 고르면 소재 메시지와 버튼의 방향이 정해져요.</p>
@@ -208,14 +207,14 @@ export default function BriefStep(p: Props) {
               <div className={p.mode === "detailed" ? "border-b border-[var(--w-line-alternative)] lg:border-b-0 lg:border-r" : ""}>
                 <BriefSection number="02" title="어떤 제품을 보러 오게 할까요?" description="제품을 고르면 저장된 브랜드 정보가 자동으로 카피에 반영돼요." last>
             <label className="w-label mb-2 flex items-center justify-between gap-3">
-              <span>{isProfileMode ? "홍보할 제품 · 서비스" : "홍보할 브랜드 · 제품"}</span>
+              <span>{isProfileMode ? "홍보할 제품이나 서비스" : "홍보할 브랜드나 제품"}</span>
               <span className="text-[11px] font-semibold text-[var(--w-primary-normal)]">{isProfileMode ? "선택" : "필수"}</span>
             </label>
             {isProfileMode && products.length > 0 ? (
               <Select
                 value={p.productId ?? ""}
                 onChange={(value) => p.setProductId(value || null)}
-                placeholder="제품을 골라주세요 · 선택하지 않으면 브랜드 전체를 알려요"
+                placeholder="제품을 골라주세요. 고르지 않으면 브랜드 전체를 알려요"
                 options={products.map((product) => ({ value: product.id, label: product.name }))}
               />
             ) : (
@@ -261,7 +260,7 @@ export default function BriefStep(p: Props) {
             ) : (
               <>
                 <label className="w-label mb-2 block" htmlFor="customer-description">직접 입력한 고객 설명 <span className="font-normal text-[var(--w-fg-neutral)]">(선택)</span></label>
-                <textarea id="customer-description" className={`${inputBox} min-h-[96px] resize-y`} value={p.target} onChange={(event) => p.setTarget(event.target.value)} placeholder="예) 20대 여성 대학생 · 민감성 피부 관리에 관심이 많아요" />
+                <textarea id="customer-description" className={`${inputBox} min-h-[96px] resize-y`} value={p.target} onChange={(event) => p.setTarget(event.target.value)} placeholder="예) 민감성 피부 관리에 관심이 많은 20대 여성 대학생" />
               </>
             )}
               </BriefSection>}
@@ -295,7 +294,7 @@ export default function BriefStep(p: Props) {
                 onDrop={(event) => { event.preventDefault(); setDragging(false); void handleFiles(event.dataTransfer.files); }}
                 className={`mt-4 w-full rounded-[var(--w-radius-8)] border border-dashed px-4 py-3 text-center text-[12px] font-medium transition-colors ${dragging ? "border-[var(--w-primary-normal)] bg-[var(--w-primary-soft)] text-[var(--w-primary-normal)]" : "border-[var(--w-line-normal)] bg-[var(--w-bg-normal)] text-[var(--w-fg-neutral)]"}`}
               >
-                파일을 끌어다 놓거나 클릭해서 올려주세요 · PDF, 이미지, TXT
+                파일을 끌어다 놓거나 클릭해서 올려주세요 (PDF, 이미지, TXT)
               </button>
               {materials.length > 0 && <div className="mt-3 flex flex-col gap-1.5">{materials.map((material) => <div key={material.id} className="flex min-w-0 items-center gap-2"><Icon name="doc" size={13} className="shrink-0 text-[var(--w-fg-neutral)]" /><span className="truncate text-[12px] font-medium text-[var(--w-fg-normal)]">{material.name}</span><span className="shrink-0 text-[11px] text-[var(--w-fg-alternative)]">{formatBytes(material.sizeBytes)}</span></div>)}</div>}
             </div>
@@ -314,13 +313,13 @@ export default function BriefStep(p: Props) {
             <div className="my-4 h-px bg-[var(--w-line-alternative)]" />
             <SummaryField label="제품">{productSummary}</SummaryField>
             <SummaryField label="우선 고객">{audienceSummary}</SummaryField>
-            <SummaryField label="사용할 근거" last>{proofPoints.length ? proofPoints.slice(0, 3).join(" · ") : "저장된 근거 없음"}</SummaryField>
+            <SummaryField label="사용할 근거" last>{proofPoints.length ? proofPoints.slice(0, 3).join(", ") : "저장된 근거 없음"}</SummaryField>
           </div>
-          <div className="mt-auto border-t border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)] p-3.5">
+          <div className="mt-auto border-t border-[var(--w-line-normal)] bg-[var(--w-bg-elevated)] p-3.5">
             {(briefStage === 3 || (p.mode === "quick" && briefStage === 2)) ? (
               <>
                 <Button variant="primary" size="lg" type="button" className="w-full" onClick={p.onGenerate}>
-                  <Icon name="sparkles" size={15} /> 소재 3안 만들기
+                  소재 3안 만들기
                 </Button>
                 <p className="m-0 mt-2 text-center text-[11px] leading-[1.45] text-[var(--w-fg-neutral)]">선택한 목표를 바탕으로 서로 다른 3안을 만들어요.</p>
               </>

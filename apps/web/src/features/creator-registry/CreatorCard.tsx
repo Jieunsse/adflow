@@ -20,7 +20,7 @@ function latestPerformanceSummary(creator: Creator): string | null {
   if (latest.reach != null) parts.push(`도달 ${latest.reach.toLocaleString("ko-KR")}`);
   if (latest.conversions != null) parts.push(`전환 ${latest.conversions.toLocaleString("ko-KR")}`);
   if (parts.length === 0) return null;
-  return parts.join(" · ");
+  return parts.join(", ");
 }
 
 export function CreatorAvatar({ creator, size = 48 }: { creator: Creator; size?: number }) {
@@ -59,8 +59,7 @@ export function CreatorCard({ creator }: { creator: Creator }) {
             </div>
             <div className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)] truncate">
               {creator.displayName || PLATFORM_LABEL[creator.platform]}
-              {" · "}
-              {PLATFORM_LABEL[creator.platform]}
+              {creator.displayName && <span className="ml-1.5">{PLATFORM_LABEL[creator.platform]}</span>}
             </div>
           </div>
         </div>

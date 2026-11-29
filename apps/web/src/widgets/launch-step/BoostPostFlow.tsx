@@ -30,7 +30,7 @@ const GENDER_OPTS: [Gender, string][] = [["all", "전체"], ["male", "남성"], 
 const BOOST_STEPS = [
   { n: 1 as const, label: "홍보 방식" },
   { n: 2 as const, label: "게시물 선택" },
-  { n: 3 as const, label: "예산 · 일정" },
+  { n: 3 as const, label: "예산과 일정" },
   { n: 4 as const, label: "타겟" },
   { n: 5 as const, label: "최종 확인" },
 ];
@@ -129,7 +129,7 @@ export default function BoostPostFlow({ onNext }: Props) {
             <SubHead title="홍보 방식 선택" subtitle="이 게시물로 어떤 목표를 달성하고 싶으신가요?" />
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }}>
               {([
-                { id: 'engagement', label: '더 많은 참여 유도', desc: '좋아요·댓글·공유 등 게시물 반응을 늘려요.' },
+                { id: 'engagement', label: '더 많은 참여 유도', desc: '좋아요, 댓글, 공유 등 게시물 반응을 늘려요.' },
                 { id: 'profile', label: '프로필 방문 늘리기', desc: '광고를 보고 프로필 페이지를 방문하도록 유도해요.' },
                 { id: 'website', label: '웹사이트 방문 유도', desc: '랜딩 페이지로 트래픽을 보내요. URL 입력이 필요해요.' },
                 { id: 'message', label: '메시지 받기', desc: 'DM으로 잠재 고객과 대화를 시작해요.' },
@@ -272,14 +272,14 @@ export default function BoostPostFlow({ onNext }: Props) {
                 <div><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>홍보 방식</span>{boostGoalLabel}</div>
                 <div><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>일일 예산</span>₩{budgetNum.toLocaleString("ko-KR")}</div>
                 <div><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>기간</span>{state.dateStart} ~ {state.dateEnd}</div>
-                <div><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>연령</span>{state.ageMin}~{state.ageMax}세 · {state.gender === "all" ? "전체" : state.gender === "male" ? "남성" : "여성"}</div>
+                <div><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>연령</span>{state.gender === "all" ? "전체" : state.gender === "male" ? "남성" : "여성"} {state.ageMin}~{state.ageMax}세</div>
                 <div><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>국가</span>{state.countries.join(", ")}</div>
                 {boostGoal === 'website' && <div style={{ gridColumn: "1 / -1" }}><span style={{ color: "var(--w-fg-neutral)", display: "block", font: "500 11.5px/1 var(--w-font-sans)", marginBottom: 4 }}>랜딩 URL</span>{boostLandingUrl}</div>}
               </div>
             </div>
             {boostMutation.isError && (
-              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[rgba(255,66,66,0.08)] border-[rgba(255,66,66,0.20)] text-[var(--w-status-negative)] mb-3" style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
-                <Icon name="warn" size={16} />{boostMutation.error?.message}
+              <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)] mb-3" style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
+                <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-negative)]" />{boostMutation.error?.message}
               </div>
             )}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>

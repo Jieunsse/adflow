@@ -39,10 +39,10 @@ function StepLabel({ step }: { step: Step }) {
   };
   return (
     <span
-      className="font-semibold text-[11px] leading-[1.45] tracking-[0.1em] uppercase text-[var(--w-primary-normal)] block"
+      className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
       style={{ marginTop: 14 }}
     >
-      STEP {step} / 3 · {labels[step]}
+      STEP {step} / 3 {labels[step]}
     </span>
   );
 }
@@ -90,8 +90,8 @@ function Step1({ onNext, onSkip }: { onNext: () => void; onSkip: () => void }) {
       {status === "authenticated" && !connected && (
         <div className="flex flex-col gap-3">
           {browseMode && (
-            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] bg-[rgba(255,146,0,0.10)] border border-[rgba(255,146,0,0.24)] text-[var(--w-status-cautionary)]">
-              <Icon name="warn" size={16} />
+            <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]">
+              <Icon name="warn" size={16} className="shrink-0 text-[var(--w-status-cautionary)]" />
               <span style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
                 둘러보기 모드예요. 실제 광고 집행을 위해 계정을 연결해주세요.
               </span>
@@ -230,7 +230,7 @@ function Step3({ onComplete }: { onComplete: (next?: string) => void | Promise<v
           준비가 됐어요!
         </h1>
         <p className="font-medium text-[14px] leading-[1.55] text-[var(--w-fg-neutral)] mt-2 mb-0">
-          Gemini가 카피·헤드라인·타겟팅을 제안해드려요. 지금 바로 첫 광고를 만들어봐요.
+          Gemini가 카피, 헤드라인, 타겟팅을 제안해드려요. 지금 바로 첫 광고를 만들어봐요.
         </p>
       </div>
 
@@ -289,10 +289,10 @@ function OnboardingFlow() {
       className="adflow [font-family:var(--w-font-sans)] [color:var(--w-fg-normal)] [background:var(--w-bg-alternative)] text-[14px] min-h-screen [color-scheme:light] [-webkit-font-smoothing:antialiased] [text-rendering:optimizeLegibility]"
       style={{ colorScheme: "light" }}
     >
-      <div className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] [background:radial-gradient(ellipse_720px_380px_at_50%_-8%,rgba(0,102,255,0.07),transparent_70%),radial-gradient(ellipse_520px_320px_at_88%_112%,rgba(101,65,242,0.06),transparent_70%),var(--w-bg-normal)]">
+      <div className="min-h-screen grid place-items-center px-6 py-12 relative z-[1] bg-[var(--w-bg-normal)]">
         <div className="w-full max-w-[460px] bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-[20px] shadow-[var(--w-shadow-card)] px-8 pt-8 pb-[26px] flex flex-col gap-[22px]">
           <div className="flex items-center gap-2.5">
-            <div className="w-[34px] h-[34px] rounded-[10px] [background:linear-gradient(135deg,var(--w-primary-normal),var(--w-accent-violet))] text-white grid place-items-center font-[800] text-[16px] leading-none [font-family:var(--w-font-display)] tracking-[-0.03em]">
+            <div className="w-[34px] h-[34px] rounded-[10px] bg-[var(--w-primary-normal)] text-white grid place-items-center font-[800] text-[16px] leading-none [font-family:var(--w-font-display)] tracking-[-0.03em]">
               A
             </div>
             <span className="font-[800] text-[17px] leading-none [font-family:var(--w-font-display)] text-[var(--w-fg-strong)] tracking-[-0.022em]">

@@ -37,7 +37,7 @@ const STATUS_DEF: Record<StatusFilter, { label: string; chip: string }> = {
 
 function CampaignStatusChip({ status }: { status: string }) {
   const def = STATUS_DEF[status as StatusFilter] ?? { label: status, chip: "neutral" };
-  return <Chip variant={def.chip as ChipVariant} dot>{def.label}</Chip>;
+  return <Chip variant={def.chip as ChipVariant}>{def.label}</Chip>;
 }
 
 // ADR-030 — 상태칩과 별개의 직교 신호. "의심" 을 항상 포함.
@@ -290,7 +290,7 @@ export default function CampaignsPage() {
             <EmptyState
               icon={<Icon name="megaphone" size={26} />}
               title="아직 집행한 캠페인이 없어요"
-              desc="AI가 만든 소재로 첫 광고를 시작해 보세요. 기간·예산만 정하면 바로 집행할 수 있어요."
+              desc="AI가 만든 소재로 첫 광고를 시작해 보세요. 기간과 예산만 정하면 바로 집행할 수 있어요."
               action={<Button variant="primary" type="button" onClick={() => router.push("/create")}><Icon name="plus" size={14} /> 첫 캠페인 만들기</Button>}
             />
           ) : filtered.length === 0 ? (
@@ -432,7 +432,7 @@ function RowMenu({
       <MenuItem icon="arrow-right" onClick={onDetail}>상세 보기</MenuItem>
       <MenuItem icon={paused ? "play" : "pause"} onClick={onPauseResume} disabled={busy}>{busy ? "처리 중…" : paused ? "재개" : "일시정지"}</MenuItem>
       <MenuItem icon="wallet" onClick={() => setBudgetOpen(true)}>일일예산 조정</MenuItem>
-      <MenuItem icon="sparkles" onClick={onRemake}>새 소재로 다시 만들기</MenuItem>
+      <MenuItem icon="refresh" onClick={onRemake}>새 소재로 다시 만들기</MenuItem>
       <div className="h-px bg-[var(--w-line-alternative)] mx-1 my-0.5" />
       <MenuItem icon="folder" disabled soon>보관</MenuItem>
       <MenuItem icon="copy" disabled soon>복제</MenuItem>

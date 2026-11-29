@@ -24,7 +24,7 @@ const ROUTE_META: Record<
   },
   members: {
     icon: "users",
-    title: "구성원 · 권한",
+    title: "구성원과 권한",
     desc: "팀 구성원을 초대하고 권한을 설정해요.",
   },
   settings: {
@@ -83,7 +83,7 @@ export default function PlaceholderScreen({ route }: { route: RouteKey }) {
             {m.desc}
           </div>
         </div>
-        <Chip variant="neutral" dot style={{ marginTop: 4 }}>
+        <Chip variant="neutral" style={{ marginTop: 4 }}>
           준비 중
         </Chip>
       </div>

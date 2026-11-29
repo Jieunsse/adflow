@@ -13,7 +13,7 @@ function entry(overrides: Partial<CampaignEntry>): CampaignEntry {
 }
 
 describe("aggregateCampaignPerformance", () => {
-  it("revenue·cost 둘 다 있으면 roas 계산", () => {
+  it("revenue, cost 둘 다 있으면 roas 계산", () => {
     const entries = [
       entry({ performance: { campaignId: "camp-1", reach: 100, clicks: 10, conversions: 2, revenue: 200000, cost: 100000, recordedAt: "2026-07-01T00:00:00.000Z" } }),
     ];

@@ -123,7 +123,7 @@ export default function NotionImportModal({
           <div>
             <DialogTitle className="m-0 font-bold text-[18px] leading-[1.3] tracking-[-0.016em] text-[var(--w-fg-strong)]">노션에서 가져오기</DialogTitle>
             <p className="m-0 mt-1.5 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]">
-              가져올 페이지·데이터베이스를 선택하면 AI가 브랜드 프로필의 빈 칸을 채워줘요.
+              가져올 페이지나 데이터베이스를 선택하면 AI가 브랜드 프로필의 빈 칸을 채워줘요.
             </p>
           </div>
           <button type="button" onClick={onClose} className="text-[var(--w-fg-neutral)] hover:text-[var(--w-fg-strong)]">

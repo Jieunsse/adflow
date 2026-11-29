@@ -9,6 +9,8 @@ import Icon, { type IconName } from "@shared/ui/Icon";
 import { useTheme, type ThemeChoice } from "@shared/lib/useTheme";
 import { usePresenterConsole } from "@shared/lib/usePresenterConsole";
 import NotificationBell from "@shared/ui/NotificationBell";
+import TimeLogButton from "./TimeLogButton";
+import BrandSwitcher from "./BrandSwitcher";
 import LogoutButton from "@shared/ui/LogoutButton";
 import { campaignKeys, fetchCampaigns } from "@entities/campaign/api";
 import { fetchWorkspaceTarget, workspaceKeys } from "@entities/workspace/api";
@@ -25,91 +27,44 @@ interface NavItem {
   children?: NavItem[];
 }
 
+// 메뉴 이름과 순서는 기능명세 1.1 을 따른다. 인스타그램·페이스북·크리에이터·포트폴리오 대시보드는 메뉴에서만
+// 숨긴다(정책서 22절). 캠페인·소재 라이브러리·청구는 "더 보기" 아래에 둔다.
 const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: "메인",
     items: [
-      { href: "/dashboard", label: "대시보드", icon: "grid" },
-      { href: "/analysis", label: "상세 분석", icon: "chart" },
-      { href: "/goals", label: "목표", icon: "target" },
-      { href: "/create", label: "광고 만들기", icon: "sparkles", chip: "AI" },
+      { href: "/dashboard", label: "오늘 할 일", icon: "grid" },
+      { href: "/ab-tests", label: "광고 실험", icon: "chart" },
+      { href: "/approvals", label: "광고 승인 대기", icon: "clock", countVariant: "warn" },
+      { href: "/learnings", label: "광고 노하우", icon: "doc" },
+      { href: "/reports", label: "성과 리포트", icon: "trend-up" },
+      { href: "/plans", label: "이번 달 광고 계획", icon: "calendar" },
+      { href: "/goals", label: "성과 목표", icon: "target" },
+      { href: "/brand-profile", label: "브랜드 정보", icon: "asterisk" },
+      { href: "/clients", label: "고객사 관리", icon: "users" },
     ],
   },
   {
-    label: "운영",
-    items: [
-      {
-        href: "/campaigns",
-        label: "캠페인 관리",
-        icon: "message",
-        children: [
-          { href: "/campaigns", label: "캠페인", icon: "message", count: 12, countVariant: "primary" },
-          { href: "/ab-tests", label: "A/B 테스트", icon: "chart" },
-          { href: "/approvals", label: "승인 대기", icon: "clock", countVariant: "warn" },
-          { href: "/library", label: "소재 라이브러리", icon: "folder" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "인플루언서",
-    items: [
-      {
-        href: "/creators",
-        label: "크리에이터",
-        icon: "user",
-        children: [
-          { href: "/creators", label: "크리에이터", icon: "user" },
-          { href: "/creators/campaigns", label: "협업 캠페인", icon: "megaphone" },
-          { href: "/instagram/partnerships", label: "파트너십 콘텐츠", icon: "hash" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "채널 관리",
-    items: [
-      {
-        href: "/instagram",
-        label: "Instagram",
-        icon: "instagram",
-        children: [
-          { href: "/instagram", label: "인사이트", icon: "chart" },
-          { href: "/instagram/posts", label: "콘텐츠", icon: "image", matchPaths: ["/instagram/stories", "/instagram/reels"] },
-          { href: "/instagram/messages", label: "DM", icon: "send" },
-        ],
-      },
-      {
-        href: "/facebook",
-        label: "Facebook",
-        icon: "facebook",
-        children: [
-          { href: "/facebook", label: "인사이트", icon: "chart" },
-          { href: "/facebook/posts", label: "게시물", icon: "image" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "브랜드 & 정책",
-    items: [
-      { href: "/brand-profile", label: "브랜드 프로필", icon: "asterisk" },
-    ],
-  },
-  {
-    label: "워크스페이스",
+    label: "설정",
     items: [
       {
         href: "/settings",
-        label: "워크스페이스",
+        label: "설정",
         icon: "settings",
         children: [
-          { href: "/members", label: "구성원 · 권한", icon: "users" },
-          { href: "/billing", label: "청구 및 결제", icon: "wallet" },
-          { href: "/connect", label: "연결", icon: "link" },
+          { href: "/members", label: "구성원", icon: "users" },
+          { href: "/connect", label: "계정 연결", icon: "link" },
           { href: "/settings", label: "설정", icon: "settings" },
         ],
       },
+    ],
+  },
+  {
+    label: "더 보기",
+    items: [
+      { href: "/campaigns", label: "캠페인", icon: "message" },
+      { href: "/library", label: "소재 라이브러리", icon: "folder" },
+      { href: "/billing", label: "청구 및 결제", icon: "wallet" },
     ],
   },
 ];
@@ -228,25 +183,22 @@ export default function Sidebar() {
         href="/dashboard"
         className="flex items-center gap-2.5 pt-1 px-2 pb-2 no-underline text-inherit"
       >
-        <div className="w-8 h-8 rounded-lg bg-[linear-gradient(135deg,#0066ff_0%,#6541f2_55%,#00bdde_100%)] grid place-items-center text-white font-extrabold text-[17px] leading-none tracking-[-0.02em]">
+        <div className="w-8 h-8 rounded-lg bg-[var(--w-primary-normal)] grid place-items-center text-white font-extrabold text-[17px] leading-none tracking-[-0.02em]">
           A
         </div>
-        <div>
-          <div className="[font-family:var(--w-font-display)] font-extrabold text-[18px] leading-none tracking-[-0.022em] text-[var(--w-fg-strong)]">
-            AdFlow
-          </div>
-          <div className="font-medium text-[11px] leading-[1.2] tracking-[0.012em] text-[var(--w-fg-neutral)] mt-0.5">
-            Marketing AI Studio
-          </div>
+        <div className="[font-family:var(--w-font-display)] font-extrabold text-[18px] leading-none tracking-[-0.022em] text-[var(--w-fg-strong)]">
+          AdFlow
         </div>
       </Link>
+
+      {!!session && <BrandSwitcher />}
 
       <nav className="flex flex-col gap-0.5 flex-1 min-h-0 overflow-y-auto -mx-3.5 px-3.5">
         {NAV_GROUPS.map((group, gi) => (
           <div key={group.label}>
             <div
               className={cn(
-                "font-semibold text-[10.5px] leading-none uppercase tracking-[0.08em] text-[var(--w-fg-alternative)] px-3 pb-1.5",
+                "font-semibold text-xs leading-none text-[var(--w-fg-alternative)] px-3 pb-1.5",
                 gi === 0 ? "pt-3.5" : "pt-[18px]"
               )}
             >
@@ -340,7 +292,7 @@ export default function Sidebar() {
 
       <div className="flex flex-col gap-2 pt-3 border-t border-[var(--w-line-alternative)]">
         <div className="px-3 py-2.5 rounded-[10px] bg-[var(--w-bg-alternative)]">
-          <div className="font-semibold text-[10.5px] leading-none uppercase tracking-[0.08em] text-[var(--w-fg-alternative)] mb-2">
+          <div className="font-semibold text-xs leading-none text-[var(--w-fg-alternative)] mb-2">
             연결 상태
           </div>
           {browseMode ? (
@@ -432,7 +384,7 @@ export default function Sidebar() {
             href="/settings"
             className="flex items-center gap-2 flex-1 min-w-0 no-underline"
           >
-            <div className="w-8 h-8 rounded-full bg-[linear-gradient(135deg,#0066ff,#6541f2)] text-white grid place-items-center font-bold text-xs leading-none shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[var(--w-bg-alternative)] text-[var(--w-fg-normal)] border border-[var(--w-line-normal)] grid place-items-center font-bold text-xs leading-none shrink-0">
               {userInitial}
             </div>
             <div className="flex-1 min-w-0">
@@ -453,6 +405,7 @@ export default function Sidebar() {
               )}
             </div>
           </Link>
+          <TimeLogButton />
           <NotificationBell />
           <LogoutButton />
         </div>

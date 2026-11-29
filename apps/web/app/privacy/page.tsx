@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "개인정보처리방침 — AdFlow",
-  description: "AdFlow 서비스의 개인정보 수집·이용·보관 정책 안내",
+  description: "AdFlow 서비스의 개인정보 수집, 이용, 보관 정책 안내",
 };
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
 
         <h1 style={H1}>개인정보처리방침</h1>
         <p style={Lead}>Privacy Policy</p>
-        <p style={Meta}>시행일: 2026년 5월 18일 · 최종 수정일: 2026년 5월 18일</p>
+        <p style={Meta}>시행일 2026년 5월 18일, 최종 수정일 2026년 5월 18일</p>
 
         <p style={Body}>
           본 애플리케이션(이하 &quot;서비스&quot;)은 이용자의 개인정보를 중요하게 생각하며, 「개인정보 보호법」 등 관련 법령을 준수합니다.
@@ -89,7 +89,6 @@ function PolicyFooter({ current }: { current: "privacy" | "terms" }) {
       ) : (
         <Link href="/privacy" style={Link_}>개인정보처리방침 보기</Link>
       )}
-      <span>·</span>
       <Link href="/login" style={Link_}>로그인으로 돌아가기</Link>
     </div>
   );

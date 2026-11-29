@@ -54,7 +54,7 @@ export function ApprovalDetail({ entry, busy, onApprove, onReject }: {
       <div>
         <div className="font-bold text-[16px] text-[var(--w-fg-strong)]">{t.productName}</div>
         <div className="w-caption text-[var(--w-fg-neutral)]">
-          {entry.brandName ? `${entry.brandName} · ` : ""}
+          {entry.brandName ? `${entry.brandName}에서 ` : ""}
           {t.launchRequest?.requestedBy ?? "팀원"} 요청
         </div>
       </div>
@@ -62,7 +62,7 @@ export function ApprovalDetail({ entry, busy, onApprove, onReject }: {
       {t.hypothesisText && (
         <p className="m-0 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-strong)]">
           가설: {t.hypothesisText}
-          {t.changeElement ? ` · 바꾸는 요소: ${elementLabel(t.changeElement)}` : ""}
+          {t.changeElement ? ` (바꾸는 요소 ${elementLabel(t.changeElement)})` : ""}
         </p>
       )}
 
@@ -87,7 +87,7 @@ export function ApprovalDetail({ entry, busy, onApprove, onReject }: {
       )}
 
       <div className="flex items-center justify-between gap-3 py-3 px-4 rounded-xl border border-[var(--w-line-normal)]">
-        <span className="font-medium text-[13px] text-[var(--w-fg-neutral)]">예상 총비용 · 하루 {won(t.dailyBudget)} × {days}일</span>
+        <span className="font-medium text-[13px] text-[var(--w-fg-neutral)]">예상 총비용 (하루 {won(t.dailyBudget)} × {days}일)</span>
         <span className="font-bold text-[16px] text-[var(--w-fg-strong)]">{won(entry.estimatedTotal)}</span>
       </div>
 

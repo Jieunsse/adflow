@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fetchProfilePictures, profilePicturesQueryKey } from "./profile-pictures";
 
 describe("fetchProfilePictures", () => {
-  it("연결된 Page·Instagram 계정 이미지를 읽는다", async () => {
+  it("연결된 Page, Instagram 계정 이미지를 읽는다", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ pagePicture: "https://page", igPicture: "https://ig" }),

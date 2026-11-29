@@ -117,7 +117,7 @@ export default function BrandSwitcher() {
 
   if (profiles.length === 0 && items.length === 0) return null;
 
-  // "내 담당 브랜드 전체"는 화면 주소의 scope=mine 으로 서버에 전달된다 (오늘 할 일·광고 승인 대기·작업 시간).
+  // "내 담당 브랜드 전체"는 화면 주소의 scope=mine 으로 서버에 전달된다 (오늘 할 일, 광고 승인 대기, 작업 시간).
   function goScope(on: boolean) {
     const q = new URLSearchParams(searchParams.toString());
     if (on) q.set("scope", "mine");
@@ -164,7 +164,7 @@ export default function BrandSwitcher() {
         >
           <Row
             title="내 담당 브랜드 전체"
-            hint={allOk ? undefined : "오늘 할 일·광고 승인 대기·작업 시간에서 쓸 수 있어요"}
+            hint={allOk ? undefined : "오늘 할 일, 광고 승인 대기, 작업 시간에서 쓸 수 있어요"}
             active={allActive}
             disabled={!allOk}
             count={mine.reduce((n, b) => n + b.pendingApprovals, 0)}

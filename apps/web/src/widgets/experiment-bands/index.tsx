@@ -22,7 +22,7 @@ export function ExperimentInfo({ t }: { t: Tournament }) {
     <div className="flex flex-col gap-1 py-3 px-4 rounded-xl bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)]">
       <div className="font-semibold text-[12px] text-[var(--w-fg-alternative)]">
         {t.experimentState ? EXPERIMENT_STATE_LABEL[t.experimentState] : ""}
-        {t.changeElement ? ` · 바꾸는 것: ${elementLabel(t.changeElement)}` : ""}
+        {t.changeElement ? ` (바꾸는 것 ${elementLabel(t.changeElement)})` : ""}
       </div>
       <div className="font-semibold text-[14px] leading-[1.5] text-[var(--w-fg-strong)]">{t.hypothesisText}</div>
     </div>
@@ -40,7 +40,7 @@ export function StopBand({
     <Callout
       tone="negative"
       icon="warn"
-      title={launchFailed ? "Meta에 올리지 못했어요" : t.stopReason ? `멈췄어요 · ${capStop ? "이번 달 예산 상한" : "광고비 이상"}` : "자동 진행이 멈췄어요"}
+      title={launchFailed ? "Meta에 올리지 못했어요" : t.stopReason ? capStop ? "이번 달 예산 상한에 닿아 멈췄어요" : "광고비에 이상이 있어 멈췄어요" : "자동 진행이 멈췄어요"}
       actions={
         <div className="flex gap-2">
           {capStop && (
@@ -77,7 +77,7 @@ export function UnjudgeableBand({
   return (
     <div className="flex flex-col gap-3 py-3 px-4 rounded-xl bg-[var(--w-bg-alternative)] border border-[var(--w-line-normal)]">
       <div>
-        <div className="font-bold text-[14px] text-[var(--w-fg-strong)]">판정하지 못했어요 · 노출이 {short.toLocaleString()}회 모자라요</div>
+        <div className="font-bold text-[14px] text-[var(--w-fg-strong)]">노출이 {short.toLocaleString()}회 모자라서 판정하지 못했어요</div>
         <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-0.5">
           실험 기간이 끝났는데 소재마다 노출 1,000회를 채우지 못했어요. 아래 둘 중 하나를 한 번만 고를 수 있어요.
         </div>
@@ -97,7 +97,7 @@ export function UnjudgeableBand({
         </div>
       )}
       {!canDecide && (
-        <div className="w-caption text-[var(--w-fg-alternative)]">팀장과 담당 팀원·게재만 늘릴 수 있어요. 팀장에게 요청해 주세요.</div>
+        <div className="w-caption text-[var(--w-fg-alternative)]">팀장과 게재 담당 팀원만 늘릴 수 있어요. 팀장에게 요청해 주세요.</div>
       )}
     </div>
   );
@@ -126,15 +126,15 @@ export function DecisionResultBand({ round }: { round: TourRound }) {
       <div className="font-bold text-[15px] text-[var(--w-primary-press)]">{title}</div>
       {v && (
         <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-strong)]">
-          기준 {v.ctrA.toFixed(2)} · 도전 {v.ctrB.toFixed(2)}
-          {lift !== null ? ` · 차이 ${pct(lift)}` : ""} · 신뢰도 {Math.round(v.confidence * 100)}%
+          기준 {v.ctrA.toFixed(2)}, 도전 {v.ctrB.toFixed(2)}
+          {lift !== null ? `, 차이 ${pct(lift)}` : ""}. 신뢰도 {Math.round(v.confidence * 100)}%
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-[var(--w-bg-elevated)]">
         {rows.map(([l, x, y]) => (
           <div key={l}>
-            <div className="w-caption text-[var(--w-fg-alternative)]">{l} · Meta 기준</div>
-            <div className="font-semibold text-[13px] text-[var(--w-fg-neutral)]">기준 {x} · 도전 {y}</div>
+            <div className="w-caption text-[var(--w-fg-alternative)]">{l} (Meta 기준)</div>
+            <div className="font-semibold text-[13px] text-[var(--w-fg-neutral)]">기준 {x}, 도전 {y}</div>
           </div>
         ))}
         <div className="sm:col-span-3 w-caption text-[var(--w-fg-alternative)]">참고만 해요. 이긴 쪽을 정하는 데는 쓰지 않아요.</div>

@@ -102,10 +102,10 @@ export default function ReportsPage() {
     if (!activeId) return;
     setSharing(true);
     const nextSteps = plan
-      ? `${monthLabel(nextMonth)} 계획 · ${PLAN_STATUS_LABEL[plan.status]} · 총예산 상한 ${plan.budgetCap ? `${plan.budgetCap.toLocaleString("ko-KR")}원` : "미정"}\n` +
-        parseBundles(plan.bundles).map((b) => `· ${b.goal} / ${b.product} / ${b.axes}`).join("\n")
+      ? `${monthLabel(nextMonth)} 계획 (${PLAN_STATUS_LABEL[plan.status]}), 총예산 상한 ${plan.budgetCap ? `${plan.budgetCap.toLocaleString("ko-KR")}원` : "미정"}\n` +
+        parseBundles(plan.bundles).map((b) => `${b.goal} / ${b.product} / ${b.axes}`).join("\n")
       : undefined;
-    const suggestions = (todo.data ?? []).filter((d) => d.key.startsWith("next:")).map((d) => `· 다음 실험 제안: ${d.body}`);
+    const suggestions = (todo.data ?? []).filter((d) => d.key.startsWith("next:")).map((d) => `다음 실험 제안 ${d.body}`);
     const sharedNext = [nextSteps, ...suggestions].filter(Boolean).join("\n") || undefined;
     const res = await fetch("/api/reports/share", {
       method: "POST",
@@ -148,7 +148,7 @@ export default function ReportsPage() {
           <span className="font-semibold text-[11px] uppercase tracking-[0.04em] text-[var(--w-fg-neutral)]">{brand?.name ?? "브랜드"}</span>
           <h1 className="m-0 mt-1 font-bold text-[28px] text-[var(--w-fg-strong)]">성과 리포트</h1>
           <p className="font-medium text-[14px] text-[var(--w-fg-neutral)] mt-1.5 mb-0">
-            {ranges.current.start} ~ {ranges.current.end} · 지난 기간({ranges.previous.start} ~ {ranges.previous.end})과 비교해요. 주간은 고른 날이 든 월~일, 월간은 고른 달 한 달이에요.
+            {ranges.current.start} ~ {ranges.current.end} 기간을 지난 기간({ranges.previous.start} ~ {ranges.previous.end})과 비교해요. 주간은 고른 날이 든 월~일, 월간은 고른 달 한 달이에요.
           </p>
         </div>
         <div className="flex gap-2">
@@ -182,10 +182,10 @@ export default function ReportsPage() {
                   <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">{m.label}</span>
                   <span className="font-bold text-[20px] text-[var(--w-fg-strong)]">{formatMetric(m, m.value)}</span>
                   <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-                    지난 기간 {formatMetric(m, m.previous)}{d != null ? ` · ${d >= 0 ? "+" : ""}${d.toFixed(0)}%` : ""}
+                    지난 기간 {formatMetric(m, m.previous)}{d != null ? ` (${d >= 0 ? "+" : ""}${d.toFixed(0)}%)` : ""}
                   </span>
                   <span className="font-medium text-[11px] text-[var(--w-fg-alternative)]">
-                    {ranges.current.start} ~ {ranges.current.end} · {m.key === "contribution" || m.key === "bepRoas" ? "Meta, 브랜드 프로필 마진율" : "Meta"}
+                    {ranges.current.start} ~ {ranges.current.end}, 출처 {m.key === "contribution" || m.key === "bepRoas" ? "Meta, 브랜드 프로필 마진율" : "Meta"}
                   </span>
                 </Card>
               );
@@ -206,7 +206,7 @@ export default function ReportsPage() {
             <Card key={l.id} className="p-4 flex flex-col gap-1">
               <span className="font-medium text-[14px] text-[var(--w-fg-strong)]">{l.sentence}</span>
               <Link href={`/ab-tests/${l.tournamentId}`} className="font-medium text-[12px] text-[var(--w-fg-neutral)] underline">
-                근거 · {l.productName ?? "실험"} 실험 {l.roundIndex}
+                근거 {l.productName ?? "실험"} 실험 {l.roundIndex}
               </Link>
             </Card>
           ))
@@ -218,9 +218,9 @@ export default function ReportsPage() {
         <Card className="p-4 flex flex-col gap-1 font-medium text-[14px] text-[var(--w-fg-strong)]">
           {plan ? (
             <>
-              <span>{monthLabel(nextMonth)} 계획 · {PLAN_STATUS_LABEL[plan.status]} · 총예산 상한 {plan.budgetCap ? `${plan.budgetCap.toLocaleString("ko-KR")}원` : "미정"}</span>
+              <span>{monthLabel(nextMonth)} 계획 ({PLAN_STATUS_LABEL[plan.status]}), 총예산 상한 {plan.budgetCap ? `${plan.budgetCap.toLocaleString("ko-KR")}원` : "미정"}</span>
               {parseBundles(plan.bundles).map((b, i) => (
-                <span key={i} className="text-[13px] text-[var(--w-fg-neutral)]">· {b.goal} / {b.product} / {b.axes}</span>
+                <span key={i} className="text-[13px] text-[var(--w-fg-neutral)]">{b.goal} / {b.product} / {b.axes}</span>
               ))}
             </>
           ) : (
@@ -234,7 +234,7 @@ export default function ReportsPage() {
             <span className="font-semibold text-[13px] text-[var(--w-fg-neutral)]">지금 할 일 (오늘의 결정과 같아요)</span>
             {(todo.data ?? []).map((d) => (
               <Link key={d.key} href={d.link} className="font-medium text-[14px] text-[var(--w-fg-strong)] underline">
-                {d.title} · {d.action}
+                {d.title} {d.action}
               </Link>
             ))}
           </Card>

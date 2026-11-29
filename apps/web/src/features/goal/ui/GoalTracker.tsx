@@ -227,7 +227,7 @@ export function GoalTracker({
           <div className="flex items-start gap-2.5 px-4 py-3.5 rounded-xl bg-[var(--w-bg-alternative)]">
             <Icon name="info" size={16} className="shrink-0 mt-0.5 text-[var(--w-fg-alternative)]" />
             <span className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]">
-              진척 판정은 최근 30일 실측 기준이에요. 노출수·도달수는 여전히 추적하지 않아요.
+              진척 판정은 최근 30일 실측 기준이에요. 노출수와 도달수는 여전히 추적하지 않아요.
             </span>
           </div>
         </div>

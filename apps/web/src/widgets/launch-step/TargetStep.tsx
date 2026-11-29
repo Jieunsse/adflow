@@ -48,7 +48,7 @@ export default function TargetStep() {
         title="타겟"
         subtitle={
           targeting
-            ? "연령·성별은 AI가 입력 내용을 보고 추천했어요. 그대로 두거나 조정해도 돼요."
+            ? "연령과 성별은 AI가 입력 내용을 보고 추천했어요. 그대로 두거나 조정해도 돼요."
             : "타겟 조건을 설정해주세요."
         }
       />

@@ -171,7 +171,7 @@ function FacebookPostsFlow() {
   return (
     <div className="px-12 py-9 pb-16 max-w-[1280px] w-full mx-auto flex flex-col gap-7" data-screen-label="Facebook 게시물">
       <div>
-        <span className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">채널 관리 · Facebook</span>
+        <span className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">Facebook 채널 관리</span>
         <h1 className="m-0 font-bold text-[28px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]">게시물</h1>
         <p className="m-0 mt-1 text-[13px] text-[var(--w-fg-neutral)]">페이지가 발행한 최근 게시물과 댓글을 한눈에 확인해요. V1 은 조회 전용이에요.</p>
       </div>

@@ -289,7 +289,7 @@ export default function AbTournamentDetailPage() {
           spec={spec}
           isReal={isReal}
           summary={`${settledRounds.length}라운드 동안 ${spec.rateLabel} ${formatPrimary(spec, startCtr)} → ${formatPrimary(spec, t.championCtr)}${
-            liftPct > 0.5 ? ` · +${liftPct.toFixed(0)}%` : ""
+            liftPct > 0.5 ? ` (+${liftPct.toFixed(0)}%)` : ""
           }`}
         />
       )}
@@ -315,12 +315,12 @@ function RealLivePanel({ t }: { t: Tournament }) {
     <div className="flex flex-col gap-4">
       <AutoBanner
         title={`라운드 ${round.index} 게재 중 — ${AXIS_LABEL[round.axis]} 비교`}
-        desc="실제 Meta 광고로 챔피언(A)·챌린저(B)를 게재하고 있어요. 4일이 지나고 소재마다 노출이 1,000회를 넘으면 자동으로 판정해요. 이기고 있는 쪽은 판정 전까지 보여 주지 않아요."
+        desc="실제 Meta 광고로 챔피언(A)와 챌린저(B)를 게재하고 있어요. 4일이 지나고 소재마다 노출이 1,000회를 넘으면 자동으로 판정해요. 이기고 있는 쪽은 판정 전까지 보여 주지 않아요."
       />
       <div className="flex items-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)]">
         <Icon name="spinner" size={13} spin />
         <span className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">
-          게재 {days}일째 · {waitingText(remain, round.impressionShortfall)}
+          게재 {days}일째예요. {waitingText(remain, round.impressionShortfall)}
         </span>
       </div>
       <div className="grid grid-cols-2 gap-4">
@@ -382,7 +382,7 @@ function HypothesisBanner({ h }: { h: Hypothesis }) {
           {v && <Chip variant={v.chip} className="ml-auto">{v.mark} {v.label}{h.effectSize != null && h.verdict === "confirmed" ? ` +${h.effectSize}%` : ""}</Chip>}
         </div>
         <div className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
-          근거 〈{RATIONALE_SOURCE_LABEL[h.rationaleSource]}〉 · {h.rationale}
+          근거 〈{RATIONALE_SOURCE_LABEL[h.rationaleSource]}〉<br />{h.rationale}
         </div>
       </div>
     </div>
@@ -713,7 +713,7 @@ function VerdictStrip({ report, winnerIsB, live }: { report?: RoundReport; winne
     return (
       <div className="flex items-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)]">
         <Icon name="spinner" size={13} spin />
-        <span className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">측정 중 — 결산하면 승자·신뢰도가 확정돼요</span>
+        <span className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">측정 중 — 결산하면 승자와 신뢰도가 확정돼요</span>
       </div>
     );
   }
@@ -725,7 +725,7 @@ function VerdictStrip({ report, winnerIsB, live }: { report?: RoundReport; winne
         <span className="text-[15px] leading-none">🏆</span>
         <span className="font-bold text-[13px] text-[var(--w-primary-press)]">최종 판정</span>
         <span className="font-semibold text-[13px] text-[var(--w-fg-strong)]">승자 {winnerIsB ? "B안 (챌린저)" : "A안 (챔피언)"}</span>
-        <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">· 신뢰도 {pct}%</span>
+        <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">신뢰도 {pct}%</span>
         <Chip variant={completed ? "live" : "neutral"} className="ml-auto">{report.status}</Chip>
       </div>
       <div className="h-1.5 rounded-full bg-[var(--w-line-normal)] overflow-hidden">
@@ -759,7 +759,7 @@ function SettledResult({ round, dailyBudget, spec, prohibited, isReal }: { round
       {round.hypothesis && <HypothesisBanner h={round.hypothesis} />}
       <DecisionResultBand round={round} />
       <div className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-        {round.hypothesis ? leverLabel(round.hypothesis.lever) : AXIS_LABEL[round.axis]} 비교 · {sig} · {promo}
+        {round.hypothesis ? leverLabel(round.hypothesis.lever) : AXIS_LABEL[round.axis]} 비교, {sig}, {promo}
       </div>
       <div className="grid grid-cols-2 gap-4">
         <AdMetricCard label="A" tag="챔피언" variant={round.champion} ad={report.ads[0]} spec={spec} hasData accent={!winnerIsB} mark={winnerIsB ? undefined : "방어"} axis={round.axis} real={isReal} delta={primaryDelta(spec, pa, pb)} />
@@ -773,9 +773,9 @@ function SettledResult({ round, dailyBudget, spec, prohibited, isReal }: { round
 
 // 판정 전 진행 상태 (기능명세 3-1). 노출이 모자란 동안은 남은 노출 수를 먼저 보여 준다.
 function waitingText(remainDays: number, shortfall?: number): string {
-  if (shortfall && shortfall > 0) return `데이터 모으는 중 · 판정까지 노출 ${shortfall.toLocaleString()}회 남았어요`;
-  if (remainDays > 0) return `데이터 모으는 중 · 판정까지 약 ${remainDays}일 남았어요`;
-  return "Meta 결과를 기다리는 중 · 곧 판정해요";
+  if (shortfall && shortfall > 0) return `데이터를 모으고 있어요. 판정까지 노출 ${shortfall.toLocaleString()}회 남았어요`;
+  if (remainDays > 0) return `데이터를 모으고 있어요. 판정까지 약 ${remainDays}일 남았어요`;
+  return "Meta 결과를 기다리고 있어요. 곧 판정해요";
 }
 
 function AutoBetweenPanel({ t, lastSettled, dailyBudget, spec, isReal, busy, canApprove, onRequest, onApprove, onReject, onExtend, onRaise }: {
@@ -943,8 +943,8 @@ function WinnerHandlingPanel({ t, onPromote, onRefill, onArchive }: {
         <div>
           <div className="font-bold text-[15px] leading-[1.3] text-[var(--w-primary-press)]">예산을 다 썼어요 — 위너 처리를 결정해주세요</div>
           <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1">
-            {settled}개 라운드 무인 진행 · 최종 {spec.rateLabel} {formatPrimary(spec, t.championCtr)}
-            {lift > 0.5 && <span className="text-[var(--w-status-positive)] font-semibold"> · 출발 대비 +{lift.toFixed(0)}%</span>}
+            {settled}개 라운드를 자동으로 진행했고 최종 {spec.rateLabel} {formatPrimary(spec, t.championCtr)}
+            {lift > 0.5 && <span className="text-[var(--w-status-positive)] font-semibold"> (출발 대비 +{lift.toFixed(0)}%)</span>}
             . 돈이 드는 결정이라 자동으로 넘기지 않아요.
           </div>
         </div>
@@ -984,13 +984,13 @@ function DonePanel({ t, onCreate }: { t: Tournament; onCreate: () => void }) {
         <div>
           <div className="font-bold text-[15px] leading-[1.3] text-[var(--w-primary-press)]">{meta.title}</div>
           <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1">
-            {t.rounds.filter((r) => r.status === "settled").length}개 라운드 진행 · 최종 {spec.rateLabel} {formatPrimary(spec, t.championCtr)}
-            {lift > 0.5 && <span className="text-[var(--w-status-positive)] font-semibold"> · 출발 대비 +{lift.toFixed(0)}%</span>}
+            {t.rounds.filter((r) => r.status === "settled").length}개 라운드를 진행했고 최종 {spec.rateLabel} {formatPrimary(spec, t.championCtr)}
+            {lift > 0.5 && <span className="text-[var(--w-status-positive)] font-semibold"> (출발 대비 +{lift.toFixed(0)}%)</span>}
           </div>
           {/* ADR-061 — ②수렴 멈춤은 절대 평가("충분히 좋아요") 금지. 사실(남은 예산·시작 대비 변화량)만 표기. */}
           {t.completionReason === "converged" && (
             <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1.5">
-              남은 예산 {krw(remaining)} · 시작 대비 {spec.rateLabel} {formatPrimary(spec, startCtr)} → {formatPrimary(spec, t.championCtr)}
+              남은 예산은 {krw(remaining)}이고 시작 대비 {spec.rateLabel} {formatPrimary(spec, startCtr)} → {formatPrimary(spec, t.championCtr)}
             </div>
           )}
         </div>
@@ -1034,7 +1034,7 @@ function RoundHistory({ rounds, summary, dailyBudget, spec, isReal }: { rounds: 
                     {winnerIsB && <span className="text-[var(--w-status-positive)] font-semibold"> ▲</span>}
                   </span>
                   <span className="font-medium text-[11px] text-[var(--w-fg-alternative)]">
-                    노출 {imp.toLocaleString("ko-KR")} · 지출 {krw(spend)}
+                    노출 {imp.toLocaleString("ko-KR")}회에 {krw(spend)} 썼어요
                   </span>
                 </div>
                 {r.hypothesis?.verdict ? (

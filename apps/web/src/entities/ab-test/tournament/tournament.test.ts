@@ -50,14 +50,14 @@ describe("roundAdKpis", () => {
     expect(a.ctr).toBeLessThan(2.5);
   });
 
-  it("같은 라운드·같은 챔피언 CTR 이면 항상 같은 성과 (결정적)", () => {
+  it("같은 라운드, , 같은 챔피언 CTR 이면 항상 같은 성과 (결정적)", () => {
     expect(roundAdKpis(round({ fastForwardDays: 7 }), 2.0, 50000)).toEqual(roundAdKpis(round({ fastForwardDays: 7 }), 2.0, 50000));
   });
 });
 
 // ADR-037 — 승격 = Meta 유의성(데모: z-검정 confidence). inconclusive 면 챔피언 방어(수렴 복원).
 describe("settleRound — Meta 유의성 판정 (ADR-037)", () => {
-  it("빨리감기 전이면 insufficient (미종료) · rawWinner=A 방어", () => {
+  it("빨리감기 전이면 insufficient (미종료), rawWinner=A 방어", () => {
     const res = settleRound(round({ fastForwardDays: 0 }), 1.8, 50000);
     expect(res.verdict.state).toBe("insufficient");
     expect(res.rawWinner).toBe("A");
@@ -92,8 +92,8 @@ describe("settleRound — Meta 유의성 판정 (ADR-037)", () => {
 });
 
 // ADR-037 V2 — awareness 목표는 CPM(노출 천 회당 비용) 으로 판정. championCtr=CPM 기준선(원).
-describe("roundAdKpis · settleRound — awareness(CPM) 분기", () => {
-  it("동일 예산에 노출 볼륨이 갈린다 — 챌린저 factor>1 이면 노출↑·CPM↓", () => {
+describe("roundAdKpis, settleRound — awareness(CPM) 분기", () => {
+  it("동일 예산에 노출 볼륨이 갈린다 — 챌린저 factor>1 이면 노출↑, CPM↓", () => {
     const [a, b] = roundAdKpis(round({ fastForwardDays: 7 }), 8000, 50000, 1.2, "awareness");
     expect(a.spend).toBe(b.spend); // 셀당 동일 예산
     expect(b.impressions).toBeGreaterThan(a.impressions); // 챌린저가 더 많은 노출(=낮은 CPM)
@@ -130,7 +130,7 @@ describe("buildChallenger (축 직교 정제)", () => {
     primaryTexts: ["카피 A 본문입니다.", "새 카피 X 본문.", "새 카피 Y 본문."],
   };
 
-  it("헤드라인 축이면 카피는 챔피언과 동일·헤드라인만 바뀐다", () => {
+  it("헤드라인 축이면 카피는 챔피언과 동일, 헤드라인만 바뀐다", () => {
     const c = buildChallenger(A, "headline", gen);
     expect(c.primaryText).toBe(A.primaryText);
     expect(c.headline).not.toBe(A.headline);
@@ -142,7 +142,7 @@ describe("buildChallenger (축 직교 정제)", () => {
     expect(buildChallenger(withImg, "primary_text", gen).imageUrl).toBe("/x.jpg");
   });
 
-  it("카피 축이면 헤드라인은 챔피언과 동일·카피만 바뀐다", () => {
+  it("카피 축이면 헤드라인은 챔피언과 동일, 카피만 바뀐다", () => {
     const c = buildChallenger(A, "primary_text", gen);
     expect(c.headline).toBe(A.headline);
     expect(c.primaryText).not.toBe(A.primaryText);

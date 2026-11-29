@@ -40,7 +40,7 @@ describe("buildBriefRefs", () => {
     ]);
   });
 
-  it("image·pdf 자료는 ref 로, txt 자료는 본문으로 분기", () => {
+  it("image와 pdf 자료는 ref 로, txt 자료는 본문으로 분기", () => {
     const { sceneRefs, txtText } = buildBriefRefs({
       scenes: [],
       logo: null,

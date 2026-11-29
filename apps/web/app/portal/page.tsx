@@ -46,7 +46,7 @@ export default function PortalHome() {
           <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
             {o.budgetCap != null ? `상한 ${won(o.budgetCap)}` : "상한 미정"}
             {o.planStatus && o.planStatus !== "requested" && (
-              <> · <Link href={`/portal/plans/${o.month}`} className="underline">계획 보기</Link></>
+              <> <Link href={`/portal/plans/${o.month}`} className="underline">계획 보기</Link></>
             )}
           </span>
           {capReached && <span className="font-semibold text-[13px] text-[var(--w-status-negative)]">이번 달 예산을 다 썼어요. 더 진행하려면 담당자에게 연락해 주세요.</span>}

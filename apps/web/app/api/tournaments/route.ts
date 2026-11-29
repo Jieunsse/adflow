@@ -28,7 +28,7 @@ async function requireRealSession(): Promise<RealSession | NextResponse> {
   const session = await getServerSession(authOptions);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (session.browseMode || !session.accessToken || !session.adAccountId || !session.pageId) {
-    return NextResponse.json({ error: "Meta 광고 계정·페이지 연결이 필요해요." }, { status: 409 });
+    return NextResponse.json({ error: "Meta 광고 계정과 페이지 연결이 필요해요." }, { status: 409 });
   }
   return {
     accessToken: session.accessToken,

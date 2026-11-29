@@ -40,7 +40,7 @@ export function PastAdsPanel({ history, isLoading, importing, onImport, importLa
           <div className="flex items-center gap-3 flex-wrap">
             <span className="font-semibold text-[14px] text-[var(--w-fg-strong)]">
               {last?.status === "done"
-                ? `최근 12개월 광고 ${last.adCount ?? 0}개를 가져왔어요 · ${fmtDate(last.finishedAt)}`
+                ? `최근 12개월 광고 ${last.adCount ?? 0}개를 가져왔어요. ${fmtDate(last.finishedAt)}에 끝났어요`
                 : last?.status === "failed"
                   ? (last.error ?? "지난 광고를 가져오지 못했어요. 다시 가져와 주세요.")
                   : "아직 가져온 지난 광고가 없어요."}
@@ -82,7 +82,7 @@ export function PastAdsPanel({ history, isLoading, importing, onImport, importLa
                 <span className="font-semibold text-[14px] text-[var(--w-fg-strong)] truncate">{a.headline ?? a.name ?? "이름 없는 광고"}</span>
                 {a.primaryText && <span className="font-medium text-[12px] text-[var(--w-fg-neutral)] line-clamp-2">{a.primaryText}</span>}
                 <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-                  {fmtDate(a.startedAt)} ~ {fmtDate(a.endedAt)} · {won(a.spend)} · 클릭률 {a.ctr?.toFixed(1) ?? "—"}%
+                  {fmtDate(a.startedAt)} ~ {fmtDate(a.endedAt)}, 광고비 {won(a.spend)}, 클릭률 {a.ctr?.toFixed(1) ?? "—"}%
                 </span>
               </div>
             </Card>

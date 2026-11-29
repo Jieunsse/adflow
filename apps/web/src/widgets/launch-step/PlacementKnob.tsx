@@ -35,10 +35,10 @@ export default function PlacementKnob() {
 
   return (
     <>
-      <SubHead title="광고 플랫폼" subtitle="페이스북·인스타그램 중 어디에 노출할지 고르고, 필요하면 아래에서 세부 위치까지 정해요." />
+      <SubHead title="광고 플랫폼" subtitle="페이스북과 인스타그램 중 어디에 노출할지 고르고, 필요하면 아래에서 세부 위치까지 정해요." />
       <div className="flex flex-wrap gap-2 mb-3.5">
         {([
-          { id: "both" as const, label: "페이스북 · 인스타그램" },
+          { id: "both" as const, label: "페이스북과 인스타그램" },
           { id: "facebook" as const, label: "페이스북만" },
           { id: "instagram" as const, label: "인스타그램만" },
         ]).map((opt) => (

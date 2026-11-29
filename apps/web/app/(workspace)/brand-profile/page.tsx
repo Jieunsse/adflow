@@ -47,8 +47,8 @@ function personaChipLabel(p: PersonaEntry): string {
   const gender =
     !p.genders || p.genders.length === 0
       ? "전체"
-      : p.genders.map((g) => GENDER_LABEL[g] ?? g).join("·");
-  return [p.name, age, gender].filter(Boolean).join(" · ");
+      : p.genders.map((g) => GENDER_LABEL[g] ?? g).join(", ");
+  return [p.name, age, gender].filter(Boolean).join(", ");
 }
 
 function Readiness({ o }: { o: BrandOverview }) {

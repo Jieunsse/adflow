@@ -6,7 +6,7 @@ describe("BrandTable 계산", () => {
     expect(budgetUsagePct({ monthSpend: 50_000, budgetCap: null })).toBeNull();
     expect(budgetUsagePct({ monthSpend: 50_000, budgetCap: 200_000 })).toBe(25);
   });
-  it("작업 시간을 시간·분으로 쓴다", () => {
+  it("작업 시간을 시간과 분으로 쓴다", () => {
     expect(formatMinutes(0)).toBe("0분");
     expect(formatMinutes(45)).toBe("45분");
     expect(formatMinutes(135)).toBe("2시간 15분");

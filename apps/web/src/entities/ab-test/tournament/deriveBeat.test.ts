@@ -56,7 +56,7 @@ describe("ADR-054 deriveBeat — 완전 무인 / 예산만 사람", () => {
     expect(deriveBeat(tour({ championConfirmed: false }))).toBe("champion-review");
   });
 
-  it("봉투 미소진 · 정상 = auto-running (무인)", () => {
+  it("봉투 미소진, , 정상 = auto-running (무인)", () => {
     const t = tour({ envelope: { totalBudget: 1_000_000 }, rounds: [settled(1, "B")], spentBudget: 350000 });
     expect(deriveBeat(t)).toBe("auto-running");
   });
@@ -83,7 +83,7 @@ describe("ADR-054 deriveBeat — 완전 무인 / 예산만 사람", () => {
     expect(deriveBeat(exhausted)).toBe("winner-handling");
   });
 
-  it("isDecisionBeat / isRunningBeat 분류 (ADR-054 — 예산·셋업 게이트만 결정)", () => {
+  it("isDecisionBeat / isRunningBeat 분류 (ADR-054 — 예산, 셋업 게이트만 결정)", () => {
     expect(isDecisionBeat("winner-handling")).toBe(true);
     expect(isDecisionBeat("champion-review")).toBe(true);
     expect(isDecisionBeat("auto-running")).toBe(false);

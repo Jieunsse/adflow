@@ -18,13 +18,13 @@ const STEPS = [
     label: "캠페인 방향",
     title: "어떤 협업을 시작할까요?",
     desc: "캠페인의 이름과 목표를 정하면 크리에이터 추천과 제안 초안에 반영돼요.",
-    nextLabel: "다음 · 소개할 제품",
+    nextLabel: "다음",
   },
   {
     label: "소개할 제품",
     title: "크리에이터가 무엇을 소개하나요?",
     desc: "제품을 연결해두면 제안 메시지와 콘텐츠 가이드에 같은 정보를 사용할 수 있어요.",
-    nextLabel: "다음 · 운영 범위",
+    nextLabel: "다음",
   },
   {
     label: "운영 범위",
@@ -103,7 +103,7 @@ export default function NewInfluencerCampaignPage() {
       <div className="px-6 py-10 sm:px-16 sm:py-14">
         <main className="mx-auto w-full max-w-[840px]">
           <div className="mb-8">
-            <div className="w-overline mb-2">STEP {String(step + 1).padStart(2, "0")} · {currentStep.label}</div>
+            <div className="w-overline mb-2 flex gap-2"><span>STEP {String(step + 1).padStart(2, "0")}</span><span>{currentStep.label}</span></div>
             <h1 className="w-h1 m-0">{currentStep.title}</h1>
             <p className="w-caption m-0 mt-2">{currentStep.desc}</p>
           </div>
@@ -209,7 +209,7 @@ export default function NewInfluencerCampaignPage() {
                 <p className="w-overline m-0 mb-2">캠페인 요약</p>
                 <p className="m-0 font-semibold text-[15px] leading-[1.5] text-[var(--w-fg-strong)]">{name}</p>
                 <p className="w-caption m-0 mt-1">{goal}</p>
-                {productName && <p className="w-caption m-0 mt-2">소개할 제품 · {productName}</p>}
+                {productName && <p className="w-caption m-0 mt-2">소개할 제품은 {productName}이에요</p>}
               </div>
             </div>
           )}

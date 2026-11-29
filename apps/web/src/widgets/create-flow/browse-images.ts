@@ -10,42 +10,42 @@ export type BrowseShot = { url: string; label: string; note: string };
 const DEMO_SHOTS: BrowseShot[] = [
   {
     url: "/demo/library/cream.jpg",
-    label: "제품컷 · 클로즈업 · 베이지",
+    label: "제품컷, 클로즈업, 베이지",
     note: "제품을 정면에서 크게 — 용기와 제형이 한눈에 들어와요.",
   },
   {
     url: "/demo/library/serum.jpg",
-    label: "스튜디오 · 세로컷 · 소프트 톤",
+    label: "스튜디오, 세로컷, 소프트 톤",
     note: "위쪽 여백이 넓어 헤드라인을 얹기 좋아요.",
   },
   {
     url: "/demo/library/pad.jpg",
-    label: "탑다운 · 사용 장면 · 자연광",
+    label: "탑다운, 사용 장면, 자연광",
     note: "쓰는 장면이라 피드에서 광고 티가 덜 나요.",
   },
   {
     url: "/demo/library/toner.jpg",
-    label: "제품컷 · 미니멀 · 그린",
+    label: "제품컷, 미니멀, 그린",
     note: "군더더기 없는 구도 — 성분 메시지와 톤이 맞아요.",
   },
   {
     url: "/demo/library/pack.jpg",
-    label: "플랫레이 · 소품 연출",
+    label: "플랫레이, 소품 연출",
     note: "여러 요소를 늘어놓아 브랜드 분위기를 보여줘요.",
   },
   {
     url: "/demo/library/cleanser.jpg",
-    label: "제품컷 · 측면 · 부드러운 그림자",
+    label: "제품컷, 측면, 부드러운 그림자",
     note: "그림자가 살아 있어 사진처럼 자연스러워요.",
   },
   {
     url: "/demo/library/suncream.webp",
-    label: "제품컷 · 밝은 톤 · 데일리",
+    label: "제품컷, 밝은 톤, 데일리",
     note: "밝고 가벼운 인상 — 여름 캠페인에 어울려요.",
   },
   {
     url: "/demo/library/lipbalm.webp",
-    label: "제품컷 · 소형 · 포인트 컷",
+    label: "제품컷, 소형, 포인트 컷",
     note: "작은 제품을 크게 잡아 눈에 띄게 했어요.",
   },
 ];

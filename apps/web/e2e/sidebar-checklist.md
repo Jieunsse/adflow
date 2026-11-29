@@ -42,7 +42,7 @@
 
 ## 워크스페이스
 
-- [x] 구성원 · 권한 — `/members`
+- [x] 구성원 — `/members`
 - [x] 계정 연결 — `/connect`
 - [x] 청구 및 결제 — `/billing`
 - [x] 설정 — `/settings`

@@ -535,10 +535,10 @@ function Recent7ReportModal({
 
         {report.profit && (
           <div className="flex flex-col gap-1 px-3 py-2.5 rounded-xl bg-[var(--w-bg-alternative)]">
-            <span className="font-medium text-[11px] leading-none uppercase tracking-[0.04em] text-[var(--w-fg-alternative)]">공헌이익 · 손익</span>
+            <span className="font-medium text-[11px] leading-none uppercase tracking-[0.04em] text-[var(--w-fg-alternative)]">공헌이익</span>
             <span className="font-bold text-[18px] leading-[1.2] [font-family:var(--w-font-mono)] text-[var(--w-fg-strong)]">{fmtKRW(report.profit.contribution ?? 0)}</span>
             {report.profit.bepRoas != null && (
-              <span className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)]">손익분기 ROAS {report.profit.bepRoas.toFixed(2)}x · 마진율 {report.profit.marginRatePct}% 가정</span>
+              <span className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)]">마진율 {report.profit.marginRatePct}%로 가정한 손익분기 ROAS {report.profit.bepRoas.toFixed(2)}x</span>
             )}
           </div>
         )}

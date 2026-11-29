@@ -42,7 +42,7 @@ function StepLabel({ step }: { step: Step }) {
       className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
       style={{ marginTop: 14 }}
     >
-      STEP {step} / 3 · {labels[step]}
+      STEP {step} / 3 {labels[step]}
     </span>
   );
 }
@@ -230,7 +230,7 @@ function Step3({ onComplete }: { onComplete: (next?: string) => void | Promise<v
           준비가 됐어요!
         </h1>
         <p className="font-medium text-[14px] leading-[1.55] text-[var(--w-fg-neutral)] mt-2 mb-0">
-          Gemini가 카피·헤드라인·타겟팅을 제안해드려요. 지금 바로 첫 광고를 만들어봐요.
+          Gemini가 카피, 헤드라인, 타겟팅을 제안해드려요. 지금 바로 첫 광고를 만들어봐요.
         </p>
       </div>
 

@@ -86,7 +86,7 @@ export default function ClientDetailPage() {
     <div className="px-12 py-9 pb-16 max-w-[960px] w-full mx-auto flex flex-col gap-6" data-screen-label="고객사 상세">
       <div className="flex justify-between items-end gap-4">
         <div>
-          <Link href="/clients" className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">← 고객사 관리</Link>
+          <Link href="/clients" className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">고객사 관리</Link>
           <h1 className="m-0 mt-1 font-bold text-[26px] text-[var(--w-fg-strong)]">{c.name}</h1>
           <div className="flex gap-2 mt-2">
             <Chip variant="neutral">{stageLabel(c.stage)}</Chip>
@@ -189,7 +189,7 @@ function ClientForm({ c, fields, onSave }: { c: Client; fields: "overview" | "co
 
 type MemberView = { email: string; role: string; brandProfileId?: string };
 
-// 고객사 담당자의 로그인 이메일 (기능 11). 여기 등록한 이메일만 가입·카카오·구글로 고객 화면에 들어온다.
+// 고객사 담당자의 로그인 이메일 (기능 11). 여기 등록한 이메일만 가입·카카오나 구글로 고객 화면에 들어온다.
 // 고객사마다 3명까지다 (기능명세 11). 등록·내보내기는 팀장만 (정책서 5.2).
 function ClientLogins({ brandProfileId, isLead }: { brandProfileId: string; isLead: boolean }) {
   const qc = useQueryClient();
@@ -220,7 +220,7 @@ function ClientLogins({ brandProfileId, isLead }: { brandProfileId: string; isLe
     <Card className="p-5 flex flex-col gap-3">
       <h2 className="m-0 font-bold text-[15px] text-[var(--w-fg-strong)]">고객 화면 로그인</h2>
       <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">
-        여기 등록한 이메일만 고객 화면에 들어올 수 있어요. 담당자에게 이 이메일로 가입하거나 카카오·구글로 로그인해 달라고 알려 주세요.
+        여기 등록한 이메일만 고객 화면에 들어올 수 있어요. 담당자에게 이 이메일로 가입하거나 카카오나 구글로 로그인해 달라고 알려 주세요.
       </p>
       {clients.map((m) => (
         <div key={m.email} className="flex items-center gap-3 font-medium text-[14px]">
@@ -261,7 +261,7 @@ function Memos({ id }: { id: string }) {
       <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">메모는 고칠 수 없어요. 틀린 내용은 새 메모로 바로잡아 주세요.</p>
       {(q.data ?? []).map((m) => (
         <div key={m.id} className="border-b border-[var(--w-line-normal)] pb-2">
-          <div className="font-medium text-[12px] text-[var(--w-fg-neutral)]">{m.author} · {new Date(m.createdAt).toLocaleString("ko-KR")}</div>
+          <div className="font-medium text-[12px] text-[var(--w-fg-neutral)]">{m.author} {new Date(m.createdAt).toLocaleString("ko-KR")}</div>
           <div className="font-medium text-[14px] text-[var(--w-fg-strong)] whitespace-pre-wrap">{m.body}</div>
         </div>
       ))}

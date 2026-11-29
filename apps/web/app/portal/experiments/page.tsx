@@ -21,11 +21,11 @@ export default function PortalExperiments() {
         (q.data ?? []).map((e) => (
           <Card key={e.id} className="p-5 flex flex-col gap-3">
             <div className="flex flex-col gap-1">
-              <span className="font-bold text-[16px] text-[var(--w-fg-strong)]">{e.productName} · {axisName(e.axis)} 비교</span>
+              <span className="font-bold text-[16px] text-[var(--w-fg-strong)]">{e.productName} {axisName(e.axis)} 비교</span>
               {e.hypothesis && <span className="font-medium text-[14px] text-[var(--w-fg-strong)]">{e.hypothesis}</span>}
               <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
                 {e.launchedAt ? `${new Date(e.launchedAt).toLocaleDateString("ko-KR")} 시작` : "곧 시작"}
-                {e.impressionShortfall ? ` · 판정까지 노출 ${e.impressionShortfall.toLocaleString("ko-KR")}회 남았어요` : " · 판정을 기다리고 있어요"}
+                {e.impressionShortfall ? `, 판정까지 노출 ${e.impressionShortfall.toLocaleString("ko-KR")}회 남았어요` : ", 판정을 기다리고 있어요"}
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

@@ -2,7 +2,7 @@
 
 // A/B 토너먼트 셋업 — 이미지 축 챌린저(B) 생성. 소재 만들기(ADR-040/041)와 동일 로직:
 //  AI 가 카피 기반 Image Concept 3개(다축 분기) 제안 → 슬롯별 prompt 편집·생성 → 한 장 골라 B 이미지로.
-// Product Staging(ADR-041): 제품 원본(라벨·로고)을 그대로 보존하고 씬만 컨셉별로 만든다.
+// Product Staging(ADR-041): 제품 원본(라벨, 로고)을 그대로 보존하고 씬만 컨셉별로 만든다.
 //   레퍼런스 = 제품 사진(없으면 챔피언 이미지). 같은 제품, 이미지만 바꾸는 게 A/B 규칙과 정합.
 // 챔피언의 헤드라인·카피를 컨셉 grounding 에 주입한다.
 
@@ -180,7 +180,7 @@ export default function ChallengerImageGen({
             />
             <div className="flex-1 min-w-0">
               <div className="font-semibold text-[13px] leading-tight text-[var(--w-fg-strong)]">제품 보존 연출 {packageRefOn ? "적용 중" : "꺼짐"}</div>
-              <div className="font-medium text-[12px] leading-snug text-[var(--w-fg-neutral)] mt-0.5">제품 원본(라벨·로고)은 그대로 두고 배경·씬만 컨셉별로 만들어요</div>
+              <div className="font-medium text-[12px] leading-snug text-[var(--w-fg-neutral)] mt-0.5">제품 원본(라벨, 로고)은 그대로 두고 배경과 씬만 컨셉별로 만들어요</div>
             </div>
             <Button variant="ghost" size="sm" type="button" onClick={() => setPackageRefOn((v) => !v)} className="border border-[var(--w-line-normal)]">
               {packageRefOn ? "끄기" : "켜기"}
@@ -194,7 +194,7 @@ export default function ChallengerImageGen({
           <>
             <div className="flex-1">
               <div className="font-semibold text-[13px] leading-tight text-[var(--w-fg-strong)]">제품 레퍼런스 (선택)</div>
-              <div className="font-medium text-[12px] leading-snug text-[var(--w-fg-neutral)] mt-0.5">제품 사진을 올리면 원본 그대로 두고 배경·씬만 생성해요</div>
+              <div className="font-medium text-[12px] leading-snug text-[var(--w-fg-neutral)] mt-0.5">제품 사진을 올리면 원본 그대로 두고 배경과 씬만 생성해요</div>
             </div>
             <label className={uploadBtnClass}>
               <Icon name="upload" size={13} /> 제품 사진 첨부
@@ -306,7 +306,7 @@ export default function ChallengerImageGen({
 
       {error && <p className="font-medium text-[12px] leading-[1.4] text-[var(--w-status-negative)] m-0">{error}</p>}
       <p className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-alternative)] m-0">
-        AI 가 제안한 컨셉으로 이미지를 만들고, 한 장을 골라 챌린저(B) 이미지로 써요. 같은 제품·씬만 다르게, 나머지 요소는 챔피언과 동일해요.
+        AI 가 제안한 컨셉으로 이미지를 만들고, 한 장을 골라 챌린저(B) 이미지로 써요. 같은 제품과 씬만 다르게, 나머지 요소는 챔피언과 동일해요.
       </p>
     </div>
   );

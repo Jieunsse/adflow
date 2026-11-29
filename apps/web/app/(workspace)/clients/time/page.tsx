@@ -76,7 +76,7 @@ export default function TimePage() {
   return (
     <div className="px-12 py-9 pb-16 max-w-[960px] w-full mx-auto flex flex-col gap-6" data-screen-label="작업 시간">
       <div>
-        <Link href="/clients" className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">← 고객사 관리</Link>
+        <Link href="/clients" className="font-semibold text-[12px] text-[var(--w-fg-neutral)]">고객사 관리</Link>
         <h1 className="m-0 mt-1 font-bold text-[26px] text-[var(--w-fg-strong)]">작업 시간</h1>
         <p className="font-medium text-[14px] text-[var(--w-fg-neutral)] mt-1.5 mb-0">
           기록은 사이드바의 시계 단추로 남겨요. 이번 주 기록은 여기서 고치거나 지울 수 있어요.

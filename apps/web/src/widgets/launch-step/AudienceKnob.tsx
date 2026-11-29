@@ -74,18 +74,18 @@ export default function AudienceKnob() {
 
   return (
     <>
-      <SubHead title="맞춤 타겟" subtitle="예전에 반응·방문·구매한 사람들에게 다시 보여줘요." />
+      <SubHead title="맞춤 타겟" subtitle="예전에 반응, 방문, 구매한 사람들에게 다시 보여줘요." />
 
       <Select
         value={state.customAudienceId ?? ""}
         onChange={(value) => dispatch({ type: "SET_CUSTOM_AUDIENCE", value: value || null })}
         placeholder="아직 없어요"
-        options={audiences.map((a) => ({ value: a.id, label: `${a.name} · ${formatSize(a)}` }))}
+        options={audiences.map((a) => ({ value: a.id, label: `${a.name} (${formatSize(a)})` }))}
       />
 
       {selected && (
         <p className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-neutral)] mt-2 mb-0">
-          페르소나 연령·성별 조건과 겹치는 사람에게만 나가요.
+          페르소나 연령과 성별 조건과 겹치는 사람에게만 나가요.
         </p>
       )}
 

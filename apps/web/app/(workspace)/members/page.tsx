@@ -15,7 +15,11 @@ import { cn } from "@shared/lib/cn";
 import { fetchMembers, membersKey, removeMember, type MemberRow } from "@features/brand-profile/model/brandMembers";
 
 const STAFF_ROLES = ["팀장", "팀원·게재", "팀원·검토"] as const;
-const ROLE_DESC: Record<string, string> = { "팀장": "모든 권한", "팀원·게재": "생성·검토·게재", "팀원·검토": "생성·검토 (게재 ✗)", "고객": "고객 화면만" };
+const ROLE_DESC: Record<string, string> = { "팀장": "모든 권한", "팀원·게재": "생성, 검토, 게재", "팀원·검토": "생성, 검토 (게재 ✗)", "고객": "고객 화면만" };
+
+// 화면에 보여 줄 역할 이름. 값("팀원·게재" 등)은 그대로 둔다.
+const ROLE_NAME: Record<string, string> = { "팀원·게재": "게재 담당 팀원", "팀원·검토": "검토 담당 팀원" };
+const roleName = (r: string) => ROLE_NAME[r] ?? r;
 
 function roleDotClass(role: "owner" | "launcher" | "reviewer"): string {
   const base = "w-1.5 h-1.5 rounded-full flex-none inline-block";
@@ -53,10 +57,10 @@ export default function MembersPage() {
   return (
     <div className="px-12 py-9 pb-16 max-w-[1280px] w-full mx-auto flex flex-col gap-7" data-screen-label="구성원">
       <div>
-        <span className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">설정 · 구성원</span>
+        <span className="font-semibold text-[11px] leading-[1.45] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">구성원</span>
         <h1 className="m-0 mt-1 font-bold text-[28px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]">구성원</h1>
         <p className="font-medium text-[14px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1.5 mb-0">
-          {members.length}명 · 한 사람이 한 워크스페이스에 속해 함께 광고를 운영해요. 고객 초대는 브랜드 정보의 담당 탭에서 해요.
+          {members.length}명이 함께 광고를 운영해요. 한 사람은 한 워크스페이스에만 속해요. 고객 초대는 브랜드 정보의 담당 탭에서 해요.
         </p>
       </div>
 
@@ -70,7 +74,7 @@ export default function MembersPage() {
               aria-label="역할"
               value={role}
               onChange={setRole}
-              options={STAFF_ROLES.filter((r) => r !== "팀장").map((r) => ({ value: r, label: r }))}
+              options={STAFF_ROLES.filter((r) => r !== "팀장").map((r) => ({ value: r, label: roleName(r) }))}
             />
             <Button variant="primary" type="button" disabled={!email || save.isPending} onClick={() => save.mutate({ e: email, r: role }, { onSuccess: () => setEmail("") })}>추가하기</Button>
           </div>
@@ -106,10 +110,10 @@ export default function MembersPage() {
                         value={m.role}
                         disabled={save.isPending}
                         onChange={(r) => save.mutate({ e: m.email, r })}
-                        options={STAFF_ROLES.map((r) => ({ value: r, label: r }))}
+                        options={STAFF_ROLES.map((r) => ({ value: r, label: roleName(r) }))}
                       />
                     ) : (
-                      <span className="font-semibold text-[13px]">{m.role}</span>
+                      <span className="font-semibold text-[13px]">{roleName(m.role)}</span>
                     )}
                     <span className="block font-medium text-[11px] text-[var(--w-fg-neutral)]">{ROLE_DESC[m.role]}</span>
                   </td>
@@ -139,9 +143,9 @@ export default function MembersPage() {
 }
 
 const PERM_ROWS: { label: string; o: "y" | "n"; l: "y" | "n"; r: "y" | "n"; note?: string; highlight?: boolean }[] = [
-  { label: "캠페인 생성·편집", o: "y", l: "y", r: "y" },
-  { label: "검토·코멘트", o: "y", l: "y", r: "y" },
-  { label: "게재·승인", o: "y", l: "y", r: "n", note: "검토 요청만", highlight: true },
+  { label: "캠페인 생성과 편집", o: "y", l: "y", r: "y" },
+  { label: "검토와 코멘트", o: "y", l: "y", r: "y" },
+  { label: "게재와 승인", o: "y", l: "y", r: "n", note: "검토 요청만", highlight: true },
   { label: "집행 중 캠페인 제어", o: "y", l: "y", r: "n" },
   { label: "성과 조회", o: "y", l: "y", r: "y" },
   { label: "소재 라이브러리", o: "y", l: "y", r: "y" },
@@ -168,12 +172,12 @@ function PermissionMatrix() {
             </th>
             <th className="text-center px-3.5 py-3.5 font-semibold text-[12px] leading-none text-[var(--w-fg-neutral)] tracking-[0.04em] border-b border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)]">
               <span className="inline-flex items-center gap-[7px] font-semibold text-[13px] leading-none text-[var(--w-fg-strong)] tracking-[-0.003em] normal-case">
-                <span className={roleDotClass("launcher")} />팀원·게재
+                <span className={roleDotClass("launcher")} />게재 담당 팀원
               </span>
             </th>
             <th className="text-center px-3.5 py-3.5 font-semibold text-[12px] leading-none text-[var(--w-fg-neutral)] tracking-[0.04em] border-b border-[var(--w-line-alternative)] bg-[var(--w-bg-alternative)]">
               <span className="inline-flex items-center gap-[7px] font-semibold text-[13px] leading-none text-[var(--w-fg-strong)] tracking-[-0.003em] normal-case">
-                <span className={roleDotClass("reviewer")} />팀원·검토
+                <span className={roleDotClass("reviewer")} />검토 담당 팀원
               </span>
             </th>
           </tr>

@@ -23,15 +23,15 @@ const STATUS_LABEL: Record<GoalProgressStatus, string> = {
 
 function formatMetricLine(goalName: string, progress: GoalProgress): string {
   if (progress.currentValue == null) {
-    return `${goalName} · 전환 데이터가 모이면 진척을 보여드려요`;
+    return `${goalName}, 전환 데이터가 모이면 진척을 보여드려요`;
   }
   if (progress.metric === "cpa") {
-    return `${goalName} · 목표 CPA ${fmtKRW(progress.target)} · 현재 ${fmtKRW(progress.currentValue)}`;
+    return `${goalName} 현재 CPA ${fmtKRW(progress.currentValue)}, 목표 ${fmtKRW(progress.target)}`;
   }
   if (progress.metric === "contribution") {
-    return `${goalName} · BEP ROAS ${progress.target.toFixed(1)}x · 현재 ${progress.currentValue.toFixed(1)}x`;
+    return `${goalName} 현재 ROAS ${progress.currentValue.toFixed(1)}x, 손익분기 ${progress.target.toFixed(1)}x`;
   }
-  return `${goalName} · 목표 ROAS ${progress.target.toFixed(1)}x · 현재 ${progress.currentValue.toFixed(1)}x`;
+  return `${goalName} 현재 ROAS ${progress.currentValue.toFixed(1)}x, 목표 ${progress.target.toFixed(1)}x`;
 }
 
 export interface GoalProgressBadgeProps {

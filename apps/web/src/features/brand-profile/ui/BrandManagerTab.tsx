@@ -77,7 +77,7 @@ export default function BrandManagerTab({ brandId, isLead }: { brandId: string; 
           ))}
           {invites.map((i) => (
             <li key={i.id} className="flex items-center justify-between gap-2 text-[13px]">
-              <span><span className="font-semibold">{i.email}</span> <span className="text-[var(--w-fg-neutral)]">초대 중 · {new Date(i.expiresAt).toLocaleDateString("ko-KR")}까지</span></span>
+              <span><span className="font-semibold">{i.email}</span> <span className="text-[var(--w-fg-neutral)]">{new Date(i.expiresAt).toLocaleDateString("ko-KR")}까지 초대 중</span></span>
               <Button variant="ghost" size="sm" type="button" disabled={cancel.isPending} onClick={() => cancel.mutate(i.id)}>취소</Button>
             </li>
           ))}

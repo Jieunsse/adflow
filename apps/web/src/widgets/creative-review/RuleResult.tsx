@@ -21,7 +21,7 @@ export function RuleResult({ check, stale }: { check: RuleCheck; stale?: boolean
           {check.violations.map((v, i) => (
             <li key={i} className="flex items-start gap-2 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-strong)]">
               <Chip variant={v.severity === "block" ? "issue" : "paused"} size="sm">{v.severity === "block" ? "막기" : "경고"}</Chip>
-              <span><b>{v.rule}</b> · {v.message}</span>
+              <span><b>{v.rule}</b> {v.message}</span>
             </li>
           ))}
         </ul>

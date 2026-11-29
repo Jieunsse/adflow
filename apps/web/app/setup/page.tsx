@@ -214,7 +214,7 @@ function SetupFlow() {
               className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)] block"
               style={{ marginTop: 14, letterSpacing: "0.1em" }}
             >
-              {isPage ? "STEP 2 / 2 · 페이스북 페이지" : "STEP 1 / 2 · 광고 계정"}
+              {isPage ? "STEP 2 / 2 페이스북 페이지" : "STEP 1 / 2 광고 계정"}
             </span>
             <h1 className="font-[800] text-[21px] leading-[1.3] [font-family:var(--w-font-display)] text-[var(--w-fg-strong)] tracking-[-0.02em] m-0" style={{ marginTop: 8 }}>
               {isPage ? "광고를 게재할 페이스북 페이지를 선택해주세요" : "광고 계정을 선택해주세요"}
@@ -317,7 +317,7 @@ function SetupFlow() {
             </Button>
           </div>
           <p className="font-medium text-[12px] leading-[1.6] text-[var(--w-fg-alternative)] m-0">
-            둘러보기 모드에선 소재 생성·화면 미리보기는 가능하지만, 실제 광고 집행은 광고 계정·페이지를 연결해야 해요.
+            둘러보기 모드에선 소재 생성과 화면 미리보기는 가능하지만, 실제 광고 집행은 광고 계정과 페이지를 연결해야 해요.
           </p>
         </div>
       </div>

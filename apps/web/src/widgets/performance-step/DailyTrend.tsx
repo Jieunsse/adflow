@@ -46,7 +46,7 @@ export default function DailyTrend({ data, labels, clicks, ctrs, exampleMode }: 
       <Card className="p-0 overflow-hidden">
         <div className="px-[22px] pt-5 pb-4">
           <h3 className="m-0 font-bold text-[17px] leading-[1.3] tracking-[-0.012em] text-[var(--w-fg-strong)] mb-1">일별 상세</h3>
-          <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mb-0">날짜별 핵심 지표 · 전일 대비 CTR 변화 포함</p>
+          <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mb-0">날짜별 핵심 지표와 전일 대비 CTR 변화예요</p>
         </div>
         <table className="w-full border-collapse">
           <thead>
@@ -88,7 +88,7 @@ export default function DailyTrend({ data, labels, clicks, ctrs, exampleMode }: 
           </tbody>
         </table>
         <div className="px-[22px] py-3 pb-[18px]">
-          <span className="font-medium text-[12px] leading-[1.5] tracking-[0.008em] text-[var(--w-fg-neutral)]">{exampleMode ? "예시 데이터" : "Meta 인사이트 기준 · 데이터는 몇 시간 단위로 갱신돼요"}</span>
+          <span className="font-medium text-[12px] leading-[1.5] tracking-[0.008em] text-[var(--w-fg-neutral)]">{exampleMode ? "예시 데이터" : "Meta 인사이트 기준이고, 몇 시간마다 갱신돼요"}</span>
         </div>
       </Card>
     </>

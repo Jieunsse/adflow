@@ -102,13 +102,13 @@ export default function GoalsClient() {
             label="객단가"
             value={m.inputs.aov != null ? fmtKRW(Math.round(m.inputs.aov)) : null}
             empty="구매가 잡히면 보여요"
-            hint="매출 ÷ 구매 수 · 출처 Meta"
+            hint="매출 ÷ 구매 수"
           />
           <Baseline
             label="구매 전환율"
             value={m.inputs.cvr != null ? `${(m.inputs.cvr * 100).toFixed(2)}%` : null}
             empty="구매가 잡히면 보여요"
-            hint="구매 수 ÷ 랜딩 페이지 조회 · 출처 Meta"
+            hint="구매 수 ÷ 랜딩 페이지 조회"
           />
         </Card>
       )}

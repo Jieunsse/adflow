@@ -118,7 +118,7 @@ public class Notifications {
   }
 
   private String subject(Notification n) {
-    return "[AdFlow] " + (n.getBrandName() == null ? "" : n.getBrandName() + " · ") + cut(n.getMessage(), 40);
+    return "[AdFlow] " + (n.getBrandName() == null ? "" : "[" + n.getBrandName() + "] ") + cut(n.getMessage(), 40);
   }
 
   private String body(Notification n) {

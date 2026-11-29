@@ -153,8 +153,8 @@ function LagCard({ map, empty }: { map: BackcastMap; empty: boolean }) {
         {current == null
           ? "실측이 아직 없어요"
           : map.liftPct == null
-            ? `현재 ${fmtLagValue(map.metric, current)}${lagUnit(map.metric)} · 목표값 미정`
-            : `현재 ${fmtLagValue(map.metric, current)}${lagUnit(map.metric)} · ${map.liftPct >= 0 ? "+" : "-"}${Math.abs(map.liftPct).toFixed(0)}%`}
+            ? `현재 ${fmtLagValue(map.metric, current)}${lagUnit(map.metric)}. 목표값은 아직 없어요`
+            : `현재 ${fmtLagValue(map.metric, current)}${lagUnit(map.metric)}. 목표까지 ${map.liftPct >= 0 ? "+" : "-"}${Math.abs(map.liftPct).toFixed(0)}%`}
       </div>
     </div>
   );

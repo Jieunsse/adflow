@@ -38,7 +38,7 @@ export default function StyleSection({ entry }: { entry: BrandProfileEntry }) {
     <Panel
       title="브랜드 정체성"
       icon="doc"
-      desc="광고 카피와 이미지의 톤이 되는 정체성·근거·레퍼런스예요."
+      desc="광고 카피와 이미지의 톤이 되는 정체성, 근거, 레퍼런스예요."
       bodyClassName="grid grid-cols-2 gap-4 items-stretch"
     >
       {/* 정체성 요약 — 풀폭 헤더 */}
@@ -101,7 +101,7 @@ export default function StyleSection({ entry }: { entry: BrandProfileEntry }) {
         {proofPoints.length === 0 ? (
           <EmptyState
             title="아직 등록된 근거 자료가 없어요"
-            hint="재구매율·판매량·별점·수상 같은 검증된 사실을 등록하면, AI가 그 수치만 카피에 인용하고 없는 수치는 지어내지 않아요."
+            hint="재구매율, 판매량, 별점, 수상 같은 검증된 사실을 등록하면, AI가 그 수치만 카피에 인용하고 없는 수치는 지어내지 않아요."
           />
         ) : (
           <div className="flex flex-wrap gap-2">

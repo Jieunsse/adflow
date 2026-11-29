@@ -197,9 +197,9 @@ export function ConnectionManager({ embedded = false }: { embedded?: boolean }) 
     <div className={embedded ? "flex flex-col gap-7" : "px-12 py-9 pb-16 max-w-[1280px] w-full mx-auto flex flex-col gap-7"} data-screen-label="연결 관리">
       {!embedded && <div className="flex justify-between items-end gap-6">
         <div>
-          <span className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]">워크스페이스 · 계정 연결</span>
+          <span className="font-semibold text-xs leading-[1.45] text-[var(--w-fg-neutral)]">워크스페이스 계정 연결</span>
           <h1 className="m-0 font-bold text-[28px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]" style={{ marginTop: 4 }}>Meta 광고 계정 연결</h1>
-          <p className="font-medium text-[14px] leading-[1.5] tracking-[0.004em] text-[var(--w-fg-neutral)] mt-1.5 mb-0">AdFlow가 어떤 Meta 광고 계정·페이스북 페이지에 연결돼 있는지 보고, 바꾸고, 끊을 수 있어요.</p>
+          <p className="font-medium text-[14px] leading-[1.5] tracking-[0.004em] text-[var(--w-fg-neutral)] mt-1.5 mb-0">AdFlow가 어떤 Meta 광고 계정과 페이스북 페이지에 연결돼 있는지 보고, 바꾸고, 끊을 수 있어요.</p>
         </div>
       </div>}
 
@@ -244,7 +244,7 @@ export function ConnectionManager({ embedded = false }: { embedded?: boolean }) 
 
           <PermissionsDisclosure open={permsOpen} onToggle={() => setPermsOpen((o) => !o)} />
 
-          {targetQ.data?.lastChange && <div className="font-medium text-[12px] text-[var(--w-fg-neutral)]">마지막 변경: {new Date(targetQ.data.lastChange.timestamp).toLocaleString("ko-KR")} · {targetQ.data.lastChange.actor}</div>}
+          {targetQ.data?.lastChange && <div className="font-medium text-[12px] text-[var(--w-fg-neutral)]">{new Date(targetQ.data.lastChange.timestamp).toLocaleString("ko-KR")}에 마지막으로 바꿨어요</div>}
           <div className="flex items-center gap-4 px-[22px] py-[18px] bg-[rgba(255,66,66,0.04)] dark:bg-[rgba(255,66,66,0.06)] border border-[rgba(255,66,66,0.20)] rounded-[14px] mt-1">
             <div style={{ flex: 1 }}>
               <div className="font-bold text-[14px] leading-[1.3] text-[var(--w-status-negative)]">Meta 로그아웃</div>
@@ -277,7 +277,7 @@ export function ConnectionManager({ embedded = false }: { embedded?: boolean }) 
       {confirmDisconnect && (
         <ConfirmModal
           title="Meta에서 로그아웃할까요?"
-          desc="이 기기의 Meta 인증만 종료해요. 워크스페이스가 사용하는 광고 계정·페이지·Pixel 선택은 바뀌지 않아요."
+          desc="이 기기의 Meta 인증만 종료해요. 워크스페이스가 사용하는 광고 계정, 페이지, Pixel 선택은 바뀌지 않아요."
           confirmLabel="Meta 로그아웃"
           tone="danger"
           onClose={() => setConfirmDisconnect(false)}
@@ -349,13 +349,13 @@ function AdAccountCard({ name, id, currency, status, disabled, onChange }: {
               <IdField
                 label="광고 계정 ID"
                 id={id}
-                desc="Meta 광고 계정의 고유 번호. 결제·문의 시 Meta에 알려주는 값이에요."
+                desc="Meta 광고 계정의 고유 번호. 결제와 문의 시 Meta에 알려주는 값이에요."
               />
             </div>
           </div>
           <div className="flex flex-col gap-2.5 items-end flex-none">
             {status === "disabled"
-              ? <span className="inline-flex items-center gap-[5px] font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)]"><Icon name="warn" size={12} /> 비활성·정지</span>
+              ? <span className="inline-flex items-center gap-[5px] font-semibold text-[12px] leading-none text-[var(--w-status-cautionary)]"><Icon name="warn" size={12} /> 비활성/정지</span>
               : status === "active"
                 ? <span className="inline-flex items-center gap-[5px] px-[9px] py-[3px] rounded-full font-semibold text-[12px] leading-none text-[var(--w-status-positive)] bg-[rgba(0,191,64,0.10)] dark:bg-[rgba(73,229,125,0.14)] dark:text-[#49e57d]"><span className="w-1.5 h-1.5 rounded-full bg-[var(--w-status-positive)] dark:bg-[#49e57d]" /> 활성</span>
                 : null}
@@ -364,7 +364,7 @@ function AdAccountCard({ name, id, currency, status, disabled, onChange }: {
         {status === "disabled" && (
           <div className={cn("flex items-center gap-2.5 p-[10px_12px] rounded-[10px] font-medium text-[13px] leading-[1.5] mt-3.5", "border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)]")}>
             <Icon name="warn" size={14} className="shrink-0 text-[var(--w-status-cautionary)]" />
-            <span>이 광고 계정이 <strong>비활성/정지</strong> 상태예요. Meta 광고 관리자에서 결제·정책 위반 등을 확인해 주세요.</span>
+            <span>이 광고 계정이 <strong>비활성/정지</strong> 상태예요. Meta 광고 관리자에서 결제, 정책 위반 등을 확인해 주세요.</span>
           </div>
         )}
         {disabled && (
@@ -614,7 +614,7 @@ function NotionCard({ browseMode, editable, onBrowseBlock }: { browseMode: boole
                 ? "브랜드 프로필 만들 때 '노션에서 가져오기'로 흩어진 브랜드 자료를 끌어올 수 있어요."
                 : "노션에 정리해둔 브랜드 자료를 브랜드 프로필로 가져오려면 워크스페이스를 연결하세요."}
             </div>
-            {statusQ.data?.lastChange && <div className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-alternative)] mt-2">마지막 변경: {new Date(statusQ.data.lastChange.timestamp).toLocaleString("ko-KR")} · {statusQ.data.lastChange.actor}</div>}
+            {statusQ.data?.lastChange && <div className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-alternative)] mt-2">{new Date(statusQ.data.lastChange.timestamp).toLocaleString("ko-KR")}에 마지막으로 바꿨어요</div>}
           </div>
           <div className="flex flex-col gap-2.5 items-end flex-none">
             {connected
@@ -641,11 +641,11 @@ function NotionCard({ browseMode, editable, onBrowseBlock }: { browseMode: boole
 }
 
 const PERMS: { code: string; label: string }[] = [
-  { code: "ads_management", label: "광고 생성·게재·일시정지·예산 제어를 할 수 있어요" },
-  { code: "ads_read", label: "노출·클릭·CTR·지출 등 성과 데이터를 조회해요" },
+  { code: "ads_management", label: "광고를 만들고, 게재하고, 일시정지하고, 예산을 조절할 수 있어요" },
+  { code: "ads_read", label: "노출, 클릭, CTR, 지출 등 성과 데이터를 조회해요" },
   { code: "pages_show_list", label: "연결할 페이스북 페이지 목록을 가져와요" },
   { code: "instagram_basic", label: "연결된 Instagram 비즈니스 계정의 기본 프로필을 읽어요" },
-  { code: "instagram_manage_insights", label: "Instagram 게시물·계정의 인사이트를 조회해요" },
+  { code: "instagram_manage_insights", label: "Instagram 게시물과 계정의 인사이트를 조회해요" },
 ];
 
 function PermissionsDisclosure({ open, onToggle }: { open: boolean; onToggle: () => void }) {
@@ -691,8 +691,8 @@ function UnconnectedCTA({ editable, onConnect }: { editable: boolean; onConnect:
       <p className="font-medium text-[15px] leading-[1.6] text-[var(--w-fg-neutral)] max-w-[480px] mx-auto mb-[30px] relative z-[1]">연결하면 AdFlow가 광고를 자동으로 게재하고, 성과를 추적하고, 최적화 제안을 만들어줘요.</p>
       <div className="grid grid-cols-3 gap-3.5 max-w-[680px] mx-auto mb-7 relative z-[1]">
         <CtaFeature icon="megaphone" title="광고 게재" desc="이 자리에서 바로 광고를 만들고 Meta에 올려요." />
-        <CtaFeature icon="chart" title="성과 추적" desc="노출·클릭·CTR을 자동으로 가져와 보여줘요." />
-        <CtaFeature icon="trend-up" title="최적화 제안" desc="실적이 낮은 소재·타겟에 대한 개선안을 받아요." />
+        <CtaFeature icon="chart" title="성과 추적" desc="노출, 클릭, CTR을 자동으로 가져와 보여줘요." />
+        <CtaFeature icon="trend-up" title="최적화 제안" desc="실적이 낮은 소재와 타겟에 대한 개선안을 받아요." />
       </div>
       <div className="flex flex-col w-max max-w-full text-left p-[20px_28px] bg-[var(--w-bg-alternative)] rounded-[14px] mx-auto mb-7 relative z-[1]">
         <div className="font-semibold text-[12px] leading-none [font-family:var(--w-font-sans)] text-[var(--w-fg-alternative)] mb-3.5">필요한 것</div>
@@ -703,7 +703,7 @@ function UnconnectedCTA({ editable, onConnect }: { editable: boolean; onConnect:
       </div>
       {editable ? (
         <>
-          <Button variant="fb" type="button" onClick={onConnect}><Icon name="facebook" size={16} /> 광고 계정·페이지 연결하기</Button>
+          <Button variant="fb" type="button" onClick={onConnect}><Icon name="facebook" size={16} /> 광고 계정과 페이지 연결하기</Button>
           <div className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-alternative)] mt-3.5 relative z-[1]">이미 Facebook으로 로그인돼 있어요. 광고 계정과 페이지를 골라주세요.</div>
         </>
       ) : <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] relative z-[1]">팀장이 워크스페이스 연결을 완료하면 여기에서 확인할 수 있어요.</div>}

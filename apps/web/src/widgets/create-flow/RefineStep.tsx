@@ -109,7 +109,7 @@ export default function RefineStep(p: Props) {
         badge={
           <Chip variant="accent" size="sm">
             VER {String(p.verIdx + 1).padStart(2, "0")}
-            {p.hook ? ` · ${COPY_HOOK_MAP[p.hook].ko}` : ""}
+            {p.hook ? ` ${COPY_HOOK_MAP[p.hook].ko}` : ""}
           </Chip>
         }
       >
@@ -126,7 +126,7 @@ export default function RefineStep(p: Props) {
           ← 3안 비교로
         </Button>
         <Button variant="primary" size="sm" type="button" onClick={p.onNext}>
-          게재 설정으로 →
+          게재 설정으로
         </Button>
       </StepHeaderBar>
 

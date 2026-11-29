@@ -20,7 +20,7 @@ export default function MessagesAutoReplyCallout() {
       <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[rgba(0,102,255,0.06)] border-[rgba(0,102,255,0.18)] text-[var(--w-primary-press)] mb-1">
         <Icon name="info" size={16} />
         <div className="font-medium text-[13px] leading-[1.5]">
-          Meta 비즈니스 스위트에서 자동응답·환영 메시지를 미리 설정해두세요.
+          Meta 비즈니스 스위트에서 자동응답과 환영 메시지를 미리 설정해두세요.
           <br />
           <a
             href={deeplink}

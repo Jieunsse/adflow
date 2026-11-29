@@ -58,7 +58,7 @@ export default function ReferenceMaterialsTab({ brandProfileId, canEdit }: { bra
   return (
     <div className="flex flex-col gap-4 pt-4">
       <p className="m-0 font-medium text-[14px] leading-[1.5] text-[var(--w-fg-neutral)]">
-        AI 카피·이미지 생성 시 참고할 자료를 보관하세요. STEP 02에서 직접 선택해 Gemini에 주입할 수 있어요.
+        AI 카피와 이미지 생성 시 참고할 자료를 보관하세요. STEP 02에서 직접 선택해 Gemini에 주입할 수 있어요.
       </p>
 
       {canEdit && (
@@ -92,7 +92,7 @@ export default function ReferenceMaterialsTab({ brandProfileId, canEdit }: { bra
               {uploading ? "업로드 중..." : "클릭하거나 파일을 여기에 드래그"}
             </p>
             <p className="m-0 mt-1 font-medium text-[12px] text-[var(--w-fg-neutral)]">
-              이미지(JPG·PNG·WebP)·PDF·TXT
+              이미지(JPG, PNG, WebP), PDF, TXT
             </p>
           </div>
         </div>

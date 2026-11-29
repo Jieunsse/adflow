@@ -41,7 +41,7 @@ export default function PresenterFastForwardBar({ camp }: { camp: BrowseCampaign
       const action = evaluateAutoPilot(next, newDays);
       if (action) {
         next = applyAutoPilotAction(next, action);
-        addNotification({ type: "opt", message: `AI 자동 운영 · ${action.detail}`, campaignId: camp.id });
+        addNotification({ type: "opt", message: `AI가 자동으로 운영했어요. ${action.detail}`, campaignId: camp.id });
         showToast(`AI 자동 운영 — ${action.detail}`);
       }
     }

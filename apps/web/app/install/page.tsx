@@ -20,13 +20,13 @@ interface ApiState {
 const PROGRESS_KEY = "adflow:install-progress";
 
 const PERMISSIONS: { name: string; reason: string }[] = [
-  { name: "ads_management", reason: "사용자가 페이스북·인스타그램 광고를 직접 만들고 게재할 수 있도록 캠페인 생성·수정·일시정지에 필요해요." },
-  { name: "ads_read", reason: "광고 성과(노출수·클릭수·비용)를 사용자에게 대시보드로 보여주기 위해 필요해요." },
+  { name: "ads_management", reason: "사용자가 페이스북과 인스타그램 광고를 직접 만들고 게재할 수 있도록 캠페인 생성, 수정, 일시정지에 필요해요." },
+  { name: "ads_read", reason: "광고 성과(노출수, 클릭수, 비용)를 사용자에게 대시보드로 보여주기 위해 필요해요." },
   { name: "pages_show_list", reason: "사용자가 자신이 관리하는 페이스북 페이지 중 광고에 사용할 페이지를 선택할 수 있어요." },
-  { name: "pages_read_engagement", reason: "선택한 페이지의 기본 정보(이름·이미지)를 가져와서 미리보기로 보여줘요." },
+  { name: "pages_read_engagement", reason: "선택한 페이지의 기본 정보(이름, 이미지)를 가져와서 미리보기로 보여줘요." },
   { name: "business_management", reason: "사용자가 속한 비즈니스 계정의 광고 계정 목록을 불러와요." },
   { name: "instagram_basic", reason: "페이지에 연결된 인스타그램 비즈니스 계정 정보를 확인해서 인스타그램 광고를 게재해요." },
-  { name: "instagram_manage_insights", reason: "인스타그램 광고의 성과(노출수·도달·반응)를 사용자에게 보여줘요." },
+  { name: "instagram_manage_insights", reason: "인스타그램 광고의 성과(노출수, 도달, 반응)를 사용자에게 보여줘요." },
 ];
 
 const FAQ_BY_STEP: Record<number, FaqItem[]> = {
@@ -563,7 +563,7 @@ function InstallPageInner() {
             <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border border-transparent bg-[rgba(0,102,255,0.06)] border-[rgba(0,102,255,0.18)] text-[var(--w-primary-press)]">
               <Icon name="info" size={16} />
               <div style={{ font: "500 12.5px/1.5 var(--w-font-sans)" }}>
-                <b>미리보기 모드</b> · 개발자센터 연동을 미리 확인하는 용도예요. 입력값과 진행 상태는 저장되지 않아요.
+                <b>미리보기 모드</b>예요. 개발자센터 연동을 미리 확인하는 용도예요. 입력값과 진행 상태는 저장되지 않아요.
               </div>
             </div>
           )}

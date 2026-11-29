@@ -56,7 +56,7 @@ describe("POST /api/internal/creative/challenger", () => {
     expect((await POST(req(""))).status).toBe(401);
   });
 
-  it("헤드라인·본문 후보만 돌려줘요", async () => {
+  it("헤드라인과 본문 후보만 돌려줘요", async () => {
     const res = await POST(req("test-internal-secret"));
     expect(await res.json()).toEqual({
       headlines: ["헤드1", "헤드2", "헤드3"],

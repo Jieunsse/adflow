@@ -231,7 +231,7 @@ export default function LearningsPage() {
                       </span>
                       <span className="font-medium text-[15px] leading-[1.6] text-[var(--w-fg-strong)]">{l.sentence}</span>
                       <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-                        {diff != null && `클릭률 차이 ${diff}%p · `}소재에 {l.usedCount ?? 0}번 쓰였어요
+                        {diff != null && `클릭률 차이는 ${diff}%p예요. `}소재에 {l.usedCount ?? 0}번 쓰였어요
                       </span>
                     </button>
                   );

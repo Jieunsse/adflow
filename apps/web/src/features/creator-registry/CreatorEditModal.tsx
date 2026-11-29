@@ -79,7 +79,7 @@ export function CreatorEditModal({
           </DialogTitle>
           <DialogDescription asChild>
             <div className="mt-1.5 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]">
-              핸들·카테고리·팔로워 등 알고 있는 정보를 직접 입력해요.
+              핸들, 카테고리, 팔로워 등 알고 있는 정보를 직접 입력해요.
             </div>
           </DialogDescription>
         </div>

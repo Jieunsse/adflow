@@ -64,7 +64,7 @@ public class ClientRetention {
         errors.add(c.getId() + ": " + e.getMessage());
       }
     }
-    if (purged > 0 || !errors.isEmpty()) log.info("고객사 보관 기간 정리 — 스캔 {} · 정리 {} · 오류 {}", scanned, purged, errors.size());
+    if (purged > 0 || !errors.isEmpty()) log.info("고객사 보관 기간 정리 — 스캔 {}, 정리 {}, 오류 {}", scanned, purged, errors.size());
     CronRun run = new CronRun();
     run.setJob(JOB);
     run.setOk(errors.isEmpty());

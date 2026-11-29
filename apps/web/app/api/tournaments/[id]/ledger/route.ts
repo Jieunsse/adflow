@@ -14,7 +14,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const session = await getServerSession(authOptions);
   if (!session || session.browseMode || !session.accessToken || !session.adAccountId || !session.pageId) {
-    return NextResponse.json({ error: "Meta 광고 계정·페이지 연결이 필요해요." }, { status: 409 });
+    return NextResponse.json({ error: "Meta 광고 계정과 페이지 연결이 필요해요." }, { status: 409 });
   }
   const ownerKey = ownerKeyFrom(session.user?.email, session.accessToken);
   const t = await tournamentStore.get(id);

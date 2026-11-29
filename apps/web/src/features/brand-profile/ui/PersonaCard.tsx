@@ -40,7 +40,7 @@ export default function PersonaCard({ persona, index = 0, canEdit = true, onEdit
   const genderLabel =
     !persona.genders || persona.genders.length === 0
       ? "전체"
-      : persona.genders.map((g) => GENDER_LABEL[g] ?? g).join("·");
+      : persona.genders.map((g) => GENDER_LABEL[g] ?? g).join(", ");
 
   return (
     <Card

@@ -95,7 +95,7 @@ describe("synthAccountDaily", () => {
     expect(synthAccountDaily(camps, "2026-06-03", 14)).toEqual(synthAccountDaily(camps, "2026-06-03", 14));
   });
 
-  it("favorable — 지출·도착 모두 우상향(도착이 더 가파름, 호조 서사)", () => {
+  it("favorable — 지출, 도착 모두 우상향(도착이 더 가파름, 호조 서사)", () => {
     const out = synthAccountDaily(camps, "2026-06-03", 14, true);
     const half = Math.floor(out.length / 2);
     const spendEarly = out.slice(0, half).reduce((s, d) => s + d.spend, 0);
@@ -158,7 +158,7 @@ describe("deriveTrendMetrics", () => {
     expect(m.earlyAvg).toBeGreaterThan(m.lateAvg);
   });
 
-  it("수렴(지출↑ 효율 유지/상승) → co-rise · divergeRange 없음", () => {
+  it("수렴(지출↑ 효율 유지/상승) → co-rise, divergeRange 없음", () => {
     const daily = [pt("d1", 10, 10), pt("d2", 12, 12), pt("d3", 30, 30), pt("d4", 40, 40)];
     const m = deriveTrendMetrics(daily, axis([10, 12, 30, 40]));
     expect(m.verdict).toBe("co-rise");
@@ -170,7 +170,7 @@ describe("deriveTrendMetrics", () => {
     expect(deriveTrendMetrics(daily, axis([40, 38, 12, 10])).verdict).toBe("co-fall");
   });
 
-  it("지출·효율 평탄 → stable", () => {
+  it("지출, 효율 평탄 → stable", () => {
     const daily = [pt("d1", 20, 40), pt("d2", 20, 40), pt("d3", 21, 42), pt("d4", 20, 40)];
     expect(deriveTrendMetrics(daily, axis([40, 40, 42, 40])).verdict).toBe("stable");
   });
@@ -215,7 +215,7 @@ describe("deriveFunnel", () => {
     const landing = stages.find((s) => s.key === "landing")!;
     expect(landing.value).toBe(30);
     expect(landing.stepRate).toBeCloseTo(0.6); // 30/50 (측정 캠페인 클릭만)
-    expect(landing.denomLabel).toContain("도착 측정 1개");
+    expect(landing.denomLabel).toContain("도착을 측정한 캠페인 1개");
   });
 
   it("드롭 큰 단(전환율 <0.5)에 bigDrop", () => {

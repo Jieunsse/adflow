@@ -56,7 +56,7 @@ export default function CallScheduleSection() {
 
   return (
     <div id="call-schedule">
-      <SubHead title="통화 가능 시간대" subtitle="광고를 본 사람이 전화했을 때 응대 가능한 요일·시간을 골라주세요. 휴일에 광고비가 새는 걸 막아요." />
+      <SubHead title="통화 가능 시간대" subtitle="광고를 본 사람이 전화했을 때 응대 가능한 요일과 시간을 골라주세요. 휴일에 광고비가 새는 걸 막아요." />
 
       {phoneMissing && (
         <div className="flex items-start gap-2.5 px-[14px] py-3 rounded-[10px] border bg-[var(--w-bg-elevated)] border-[var(--w-line-normal)] text-[var(--w-fg-normal)] mb-3">

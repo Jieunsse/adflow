@@ -101,7 +101,7 @@ export default function Showcase() {
           <h1 className="text-2xl font-bold">부품 모아보기</h1>
 
           <Section title="알림과 피드백">
-            <Item name="토스트 · 스낵바">
+            <Item name="토스트와 스낵바">
               <Button variant="outline" onClick={() => toast("찜 목록에 저장했어요")}>토스트 띄우기</Button>
               <Button
                 variant="outline"
@@ -125,7 +125,7 @@ export default function Showcase() {
                 ))}
               </div>
             </Item>
-            <Item name="모달 · 아래에서 올라오는 창 · 오른쪽 패널 · 서랍">
+            <Item name="모달, 아래에서 올라오는 창, 오른쪽 패널, 서랍">
               <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="outline">모달</Button>
@@ -166,7 +166,7 @@ export default function Showcase() {
                 {(p) => <Input {...p} value={email} onChange={(e) => setEmail(e.target.value)} />}
               </Field>
             </Item>
-            <Item name="툴팁 · 코치마크 · 뱃지">
+            <Item name="툴팁, 코치마크, 뱃지">
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button variant="ghost" size="icon-sm" aria-label="저축률 기준">
@@ -187,7 +187,7 @@ export default function Showcase() {
           </Section>
 
           <Section title="로딩">
-            <Item name="스피너 · 버튼 로딩 · 상단 로딩 바">
+            <Item name="스피너, 버튼 로딩, 상단 로딩 바">
               <Spinner />
               <Button
                 loading={saving}
@@ -209,19 +209,19 @@ export default function Showcase() {
                 <Skeleton className="h-24 w-full rounded-xl" />
               </div>
             </Item>
-            <Item name="진행 막대 · 원형 진행">
+            <Item name="진행 막대와 원형 진행">
               <Progress value={60} className="w-72" aria-label="예산 사용률" />
               <ProgressRing value={24} label="이번 달 저축 목표">24%</ProgressRing>
             </Item>
           </Section>
 
           <Section title="입력 폼">
-            <Item name="텍스트 필드 · 긴 글">
+            <Item name="텍스트 필드와 긴 글">
               <Input placeholder="캠페인 이름" className="w-60" />
               <Input placeholder="못 쓰는 칸" disabled className="w-60" />
               <Textarea placeholder="가설을 적어 주세요" className="w-full" />
             </Item>
-            <Item name="셀렉트 · 세그먼트">
+            <Item name="셀렉트와 세그먼트">
               <Select>
                 <SelectTrigger className="w-48" aria-label="기간">
                   <SelectValue placeholder="기간을 골라요" />
@@ -236,7 +236,7 @@ export default function Showcase() {
                 <ToggleGroupItem value="month">월간</ToggleGroupItem>
               </ToggleGroup>
             </Item>
-            <Item name="스위치 · 체크박스 · 라디오">
+            <Item name="스위치, 체크박스, 라디오">
               <div className="flex items-center gap-2">
                 <Switch id="auto" defaultChecked />
                 <Label htmlFor="auto">자동 멈춤</Label>
@@ -254,7 +254,7 @@ export default function Showcase() {
                 ))}
               </RadioGroup>
             </Item>
-            <Item name="슬라이더 · 수량 스테퍼 · 날짜 선택">
+            <Item name="슬라이더, 수량 스테퍼, 날짜 선택">
               <Slider defaultValue={[50]} max={100} className="w-48" aria-label="하루 예산" />
               <NumberStepper value={stepper} onChange={setStepper} min={1} max={9} label="인원" />
               <div className="w-60">
@@ -348,14 +348,14 @@ export default function Showcase() {
           </Section>
 
           <Section title="AI 화면">
-            <Item name="생각 중 표시 · 스트리밍 답변">
+            <Item name="생각 중 표시와 스트리밍 답변">
               <ThinkingIndicator label="지난 실험을 살펴보고 있어요" />
               <StreamingText streaming text="지난달 4:5 피드가 1:1보다 클릭률이 높았어요" />
             </Item>
             <Item name="추천 질문 칩">
               <SuggestedPrompts prompts={["이번 주 성과 요약해 줘", "다음 실험 추천해 줘"]} onPick={(p) => toast(p)} />
             </Item>
-            <Item name="출처 표시 · 답변 피드백 · 다시 생성">
+            <Item name="출처 표시, 답변 피드백, 다시 생성">
               <p className="text-sm">
                 할인 문구를 앞에 둔 소재가 더 잘됐어요
                 <Citation index={1} title="여름 할인 실험 결과" href="#" />

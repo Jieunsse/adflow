@@ -97,7 +97,7 @@ export default function SpendPerfFlowCard(props: SpendPerfFlowCardProps) {
           onClick={onSeeCampaigns}
           className="inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--w-fg-neutral)] hover:text-[var(--w-fg-strong)] hover:underline"
         >
-          캠페인별로 자세히 보기 →
+          캠페인별로 자세히 보기
         </button>
       </div>
     </Card>

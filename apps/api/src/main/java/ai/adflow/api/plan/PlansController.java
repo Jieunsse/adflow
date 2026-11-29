@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-/** 직원의 월간 계획 만들기·승인 요청·요청 취소 (기능 12-1·12-2, 정책서 11.4). 쓰기는 팀장과 팀원·게재만 한다. */
+/** 직원의 월간 계획 만들기·승인 요청·요청 취소 (기능 12-1·12-2, 정책서 11.4). 쓰기는 팀장과 게재 담당 팀원만 한다. */
 @RestController
 @RequestMapping("/plans")
 public class PlansController {
@@ -212,7 +212,7 @@ public class PlansController {
     Member me = workspaces.current(jwt.getSubject());
     if (me.getRole() != Role.LEAD && me.getRole() != Role.MEMBER_PUBLISH) {
       throw new ResponseStatusException(
-          HttpStatus.FORBIDDEN, "월간 계획은 팀장과 팀원·게재만 고칠 수 있어요. 팀장에게 요청해 주세요.");
+          HttpStatus.FORBIDDEN, "월간 계획은 팀장과 게재 담당 팀원만 고칠 수 있어요. 팀장에게 요청해 주세요.");
     }
     return me;
   }

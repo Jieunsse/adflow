@@ -195,14 +195,14 @@ function MeasureTab() {
 
       <SnippetCard
         title="기본 코드 — 모든 페이지"
-        desc="방문·조회를 잡아요. 이게 없으면 구매 이벤트도 안 잡혀요."
+        desc="방문과 조회를 잡아요. 이게 없으면 구매 이벤트도 안 잡혀요."
         code={pixelBaseSnippet(activeId)}
         onCopy={() => copy(pixelBaseSnippet(activeId), "기본 코드")}
         warn={!pixelId ? "연결에서 Pixel을 선택하면 코드에 자동으로 채워져요." : undefined}
       />
       <SnippetCard
         title="구매 이벤트 — 주문 완료 페이지"
-        desc="금액과 통화를 같이 보내야 전환매출·ROAS가 계산돼요."
+        desc="금액과 통화를 같이 보내야 전환매출과 ROAS가 계산돼요."
         code={PURCHASE_SNIPPET}
         onCopy={() => copy(PURCHASE_SNIPPET, "구매 이벤트 코드")}
       />
@@ -289,7 +289,7 @@ function MetaAppCard({ previewMode = false }: { previewMode?: boolean }) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
             <div className="font-medium text-[12px] leading-[1.5] tracking-[0.008em] text-[var(--w-fg-neutral)]">
               {lastChange
-                ? `마지막 변경: ${new Date(lastChange.timestamp).toLocaleString("ko-KR")} · ${lastChange.actor}`
+                ? `${new Date(lastChange.timestamp).toLocaleString("ko-KR")}에 마지막으로 바꿨어요`
                 : "변경 이력이 없어요."}
             </div>
             <Button variant="secondary" size="sm" type="button" onClick={() => router.push(installHref)}>
@@ -418,7 +418,7 @@ function GeminiApiKeyCard({ previewMode = false }: { previewMode?: boolean }) {
 type NotifKey = "launch" | "perf" | "weekly" | "opt" | "adStatus";
 const NOTIF_OPTS: [NotifKey, string, boolean][] = [
   ["launch", "광고가 게재됐을 때", true],
-  ["adStatus", "광고 상태가 바뀌었을 때 (승인·거부·이슈)", true],
+  ["adStatus", "광고 상태가 바뀌었을 때 (승인, 거부, 이슈)", true],
   ["opt", "AI 최적화 제안이 있을 때", true],
   ["perf", "성과가 갑자기 변동했을 때", false],
   ["weekly", "주간 성과 요약", false],
@@ -497,7 +497,7 @@ function DangerTab() {
         <div className="flex items-center justify-between gap-3 py-4 px-[18px] rounded-xl border border-[var(--w-line-alternative)] bg-[var(--w-bg-elevated)]">
           <div>
             <div className="font-semibold text-[14px] leading-[1.3] text-[var(--w-fg-strong)]">온보딩 다시 보기</div>
-            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">계정 연결·브랜드 프로필 설정 흐름을 처음부터 다시 진행해요.</div>
+            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">계정 연결과 브랜드 프로필 설정 흐름을 처음부터 다시 진행해요.</div>
           </div>
           <Button variant="secondary" size="sm" type="button" onClick={restartOnboarding}>
             <Icon name="refresh" size={13} /> 다시 보기
@@ -513,7 +513,7 @@ function DangerTab() {
         <div className="flex items-center justify-between gap-3 py-4 px-[18px] rounded-xl border bg-[var(--w-bg-elevated)] mt-2" style={{ borderColor: "rgba(255,66,66,0.20)" }}>
           <div>
             <div className="font-semibold text-[14px] leading-[1.3]" style={{ color: "var(--w-status-negative)" }}>이 브라우저의 로컬 데이터 삭제</div>
-            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">소재 라이브러리, 작성 중이던 입력값·미리보기 데이터를 지워요. Meta에 집행된 광고와 캠페인은 영향받지 않아요.</div>
+            <div className="font-medium text-[13px] leading-[1.4] text-[var(--w-fg-neutral)] mt-0.5">소재 라이브러리, 작성 중이던 입력값과 미리보기 데이터를 지워요. Meta에 집행된 광고와 캠페인은 영향받지 않아요.</div>
           </div>
           <button
             type="button"

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { AUDIENCE_PRESETS, presetAudienceName, presetOf } from "./presets";
 
 describe("presetAudienceName", () => {
-  it("결정적 이름을 생성한다 (라벨 · 보존기간 고정 포맷)", () => {
+  it("결정적 이름을 생성한다 (라벨, 보존기간 고정 포맷)", () => {
     const preset = presetOf("website_visitors");
     expect(presetAudienceName(preset)).toBe("AdFlow · 우리 사이트에 다녀간 사람 · 30일");
   });

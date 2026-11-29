@@ -78,7 +78,7 @@ export default function CompareStep(p: Props) {
           3안 다시 생성
         </Button>
         <Button variant="primary" size="sm" type="button" onClick={p.onNext}>
-          선택한 안으로 진행 →
+          선택한 안으로 진행
         </Button>
       </StepHeaderBar>
 

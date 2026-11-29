@@ -91,7 +91,7 @@ export default function AiDraftModal({ channel, suggestionTitle, suggestionDetai
             <div className="w-9 h-9 rounded-[10px] bg-[var(--w-primary-soft)] text-[var(--w-primary-press)] grid place-items-center">
               <Icon name="info" size={18} />
             </div>
-            <span className="font-semibold text-[11px] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">AI 콘텐츠 초안 · {isIg ? "Instagram" : "Facebook"}</span>
+            <span className="font-semibold text-[11px] tracking-[0.04em] uppercase text-[var(--w-fg-neutral)]">{isIg ? "Instagram" : "Facebook"}용 AI 콘텐츠 초안</span>
           </div>
           <h3 className="m-0 font-bold text-[17px] leading-[1.35] tracking-[-0.01em] text-[var(--w-fg-strong)]">{suggestionTitle}</h3>
           <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)] mt-1.5 mb-0">
@@ -134,7 +134,7 @@ export default function AiDraftModal({ channel, suggestionTitle, suggestionDetai
               <DraftField
                 label="이미지 프롬프트 (영어)"
                 value={draft.imagePrompt}
-                hint="Canva·Midjourney 등에 그대로 붙여넣으면 돼요"
+                hint="Canva나 Midjourney 등에 그대로 붙여넣으면 돼요"
                 onCopy={() => copy(draft.imagePrompt, "이미지 프롬프트")}
               />
             </>

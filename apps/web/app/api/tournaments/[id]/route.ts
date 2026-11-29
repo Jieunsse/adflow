@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 async function ownerGuardedTournament(req: NextRequest, id: string) {
   const session = await getServerSession(authOptions);
   if (!session || session.browseMode || !session.accessToken || !session.adAccountId || !session.pageId) {
-    return { error: NextResponse.json({ error: "Meta 광고 계정·페이지 연결이 필요해요." }, { status: 409 }) };
+    return { error: NextResponse.json({ error: "Meta 광고 계정과 페이지 연결이 필요해요." }, { status: 409 }) };
   }
   const t = await tournamentStore.get(id);
   if (!t || !(await isInMyWorkspace(req, id))) {

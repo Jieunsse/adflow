@@ -163,11 +163,11 @@ export default function ClientsPage() {
                       <Card className="p-3 flex flex-col gap-1 hover:bg-[var(--w-bg-alternative)]">
                         <span className="font-semibold text-[14px] text-[var(--w-fg-strong)]">{c.name}</span>
                         <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-                          {[c.industry, INQUIRY_SOURCES.find((s) => s.key === c.inquirySource)?.label].filter(Boolean).join(" · ") || "업종 미입력"}
+                          {c.industry || "업종 미입력"}
                         </span>
                         {c.nextAction && (
                           <span className={`font-medium text-[12px] ${late ? "text-[var(--w-status-negative)]" : "text-[var(--w-fg-neutral)]"}`}>
-                            {c.nextAction}{c.nextActionDate ? ` · ${c.nextActionDate}` : ""}
+                            {c.nextAction}{c.nextActionDate ? ` (${c.nextActionDate})` : ""}
                           </span>
                         )}
                         {/* 연체 표시는 팀장에게만 보인다 (기능명세 14-1). */}

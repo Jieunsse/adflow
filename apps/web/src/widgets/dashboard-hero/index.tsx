@@ -37,7 +37,7 @@ export function DashboardHero({ loading, narrative, rangeLabel, periodLabel, onS
           className="w-overline"
           style={{ color: "var(--w-on-narrative-alternative)" }}
         >
-          {rangeLabel ? `${rangeLabel} · ` : ""}
+          {rangeLabel ? `${rangeLabel} ` : ""}
           {periodLabel}
         </span>
 
@@ -103,7 +103,7 @@ export function DashboardHero({ loading, narrative, rangeLabel, periodLabel, onS
 
         <div className={ROW}>
           <span className="w-caption" style={{ color: "var(--w-on-narrative-alternative)" }}>
-            ROAS {bep != null && "· 손익분기"}
+            {bep != null ? "ROAS와 손익분기" : "ROAS"}
           </span>
           <span className="font-bold text-[16px]">
             <span className="[font-variant-numeric:tabular-nums]">{roas.toFixed(2)}x</span>
@@ -129,10 +129,10 @@ export function DashboardHero({ loading, narrative, rangeLabel, periodLabel, onS
 
         <div className={ROW}>
           <span className="w-caption" style={{ color: "var(--w-on-narrative-alternative)" }}>
-            전환수 · CPA
+            전환수와 CPA
           </span>
           <span className="font-bold text-[16px] [font-variant-numeric:tabular-nums]">
-            {fmt(conversionCount)}건 · {fmtKRW(Math.round(cpa))}
+            {fmt(conversionCount)}건 / {fmtKRW(Math.round(cpa))}
           </span>
         </div>
       </div>
@@ -171,7 +171,7 @@ export function DashboardHeroNoConversion({
     >
       <div className="flex flex-col gap-4">
         <span className="w-overline" style={{ color: "var(--w-on-narrative-alternative)" }}>
-          {rangeLabel ? `${rangeLabel} · ` : ""}
+          {rangeLabel ? `${rangeLabel} ` : ""}
           {periodLabel}
         </span>
         <h1 className="w-display-2 m-0" style={{ color: "inherit", textWrap: "balance" }}>
@@ -190,7 +190,7 @@ export function DashboardHeroNoConversion({
         {(
           [
             ["노출", fmt(impressions)],
-            ["클릭 · CTR", `${fmt(clicks)} · ${ctr.toFixed(2)}%`],
+            ["클릭과 CTR", `${fmt(clicks)} / ${ctr.toFixed(2)}%`],
             ["CPC", fmtKRW(Math.round(cpc))],
           ] as const
         ).map(([label, value], i) => (

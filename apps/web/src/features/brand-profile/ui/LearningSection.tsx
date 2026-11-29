@@ -75,7 +75,6 @@ function LeverRow({
         <Chip variant={meta.chip}>{meta.label}</Chip>
         <span className="ml-auto flex items-center gap-2 font-semibold text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
           <span>{agg.confirmed}/{agg.total} 입증</span>
-          <span className="text-[var(--w-fg-alternative)]">·</span>
           <span className={agg.klass === "works" ? "text-[var(--w-status-positive)]" : agg.klass === "backfires" ? "text-[var(--w-status-cautionary)]" : ""}>
             {liftText}
           </span>
@@ -221,7 +220,7 @@ export default function LearningSection({
                     <span className="font-bold text-[13px] text-[var(--w-fg-strong)]">{topAgg.total}</span>건
                   </span>
                   <span className="text-[12px] text-[var(--w-fg-alternative)]">
-                    ✓{topAgg.confirmed} · ✗{topAgg.refuted} · ~{topAgg.inconclusive}
+                    ✓{topAgg.confirmed} ✗{topAgg.refuted} ~{topAgg.inconclusive}
                   </span>
                 </div>
 
@@ -247,7 +246,7 @@ export default function LearningSection({
                 ) : null}
 
                 <p className="m-0 text-[12px] leading-[1.5] text-[var(--w-fg-neutral)] px-1">
-                  검증한 맥락: 제품 {productCount}종 · 목표 {objectiveCount}종
+                  제품 {productCount}종과 목표 {objectiveCount}종에서 검증했어요
                 </p>
               </div>
             );

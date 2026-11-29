@@ -45,7 +45,7 @@ export default function CampaignSkeletonSuccessCard() {
         캠페인 + 광고 세트가 생성됐어요
       </div>
       <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-normal)] m-0 mb-3.5">
-        Ad Creative · Ad 단계는 건너뛰었어요 (PAUSED). Meta 광고 관리자에서 확인할 수 있어요.
+        Ad Creative와 Ad 단계는 건너뛰었어요 (PAUSED). Meta 광고 관리자에서 확인할 수 있어요.
       </p>
 
       <div className="flex flex-col gap-1.5 mb-3.5">

@@ -14,7 +14,7 @@ describe("openingStyle", () => {
 
 describe("lengthNote", () => {
   it("글자 수는 실측, 성격은 훅에서 온다", () => {
-    expect(lengthNote("가나다라", "trendy")).toBe("4자 · 짧고 빠름");
+    expect(lengthNote("가나다라", "trendy")).toBe("4자, 짧고 빠름");
   });
 
   it("훅을 모르면 글자 수만 적는다", () => {
@@ -46,11 +46,11 @@ describe("savedAgoLabel", () => {
   });
 
   it("1분 안쪽은 방금", () => {
-    expect(savedAgoLabel(now - 30_000, now)).toBe("자동 저장됨 · 방금");
+    expect(savedAgoLabel(now - 30_000, now)).toBe("방금 자동 저장됨");
   });
 
-  it("분·시간 단위로 접는다", () => {
-    expect(savedAgoLabel(now - 5 * 60_000, now)).toBe("자동 저장됨 · 5분 전");
-    expect(savedAgoLabel(now - 125 * 60_000, now)).toBe("자동 저장됨 · 2시간 전");
+  it("분과 시간 단위로 접는다", () => {
+    expect(savedAgoLabel(now - 5 * 60_000, now)).toBe("5분 전 자동 저장됨");
+    expect(savedAgoLabel(now - 125 * 60_000, now)).toBe("2시간 전 자동 저장됨");
   });
 });

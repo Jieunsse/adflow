@@ -112,7 +112,7 @@ public final class Levers {
     m.put("value-prop", "핵심 제안");
     m.put("proof", "근거 제시");
     m.put("image-scene", "이미지 연출");
-    m.put("format", "구성·길이");
+    m.put("format", "구성과 길이");
     return Map.copyOf(m);
   }
 
@@ -130,9 +130,9 @@ public final class Levers {
   private static Map<String, Template> templates() {
     Map<String, Template> m = new LinkedHashMap<>();
     m.put("benefit", new Template("혜택을 먼저 말하면 {metric}이 오른다", "이 브랜드 고객은 '효과'를 먼저 확인하려는 경향이 강해요."));
-    m.put("trust", new Template("근거·후기로 신뢰를 주면 {metric}이 오른다", "민감 카테고리라 신뢰 신호가 클릭을 좌우해요."));
-    m.put("number", new Template("구체적 수치로 설득하면 {metric}이 오른다", "Proof Point 의 재구매율·성분 수치를 카피에 쓸 수 있어요."));
-    m.put("rush", new Template("긴박감을 주면 {metric}이 오른다", "한정·시즌 맥락에서 즉시 행동 유인이 통할 수 있어요."));
+    m.put("trust", new Template("근거와 후기로 신뢰를 주면 {metric}이 오른다", "민감 카테고리라 신뢰 신호가 클릭을 좌우해요."));
+    m.put("number", new Template("구체적 수치로 설득하면 {metric}이 오른다", "Proof Point 의 재구매율과 성분 수치를 카피에 쓸 수 있어요."));
+    m.put("rush", new Template("긴박감을 주면 {metric}이 오른다", "한정이나 시즌 맥락에서 즉시 행동 유인이 통할 수 있어요."));
     m.put("unique", new Template("차별점을 분명히 하면 {metric}이 오른다", "경쟁 제품과 겹치는 메시지에서 벗어나면 주목도가 올라가요."));
     m.put("trendy", new Template("요즘 흐름에 얹으면 {metric}이 오른다", "타깃 연령대가 트렌드 키워드에 민감해요."));
     m.put("surprise", new Template("예상을 뒤집는 훅이 {metric}을 올린다", "스크롤을 멈추게 하는 반전이 노출 대비 클릭을 끌어올려요."));
@@ -140,8 +140,8 @@ public final class Levers {
     m.put("audience-framing", new Template("세그먼트를 직접 호명하면 {metric}이 오른다", "페르소나를 콕 집으면 '내 얘기' 반응이 나와요."));
     m.put("value-prop", new Template("핵심 제안 자체를 바꾸면 {metric}이 오른다", "표현보다 제안이 약할 때 제안을 손볼 여지가 있어요."));
     m.put("proof", new Template("Proof Point 를 전면에 쓰면 {metric}이 오른다", "보유한 근거 자료를 카피에 직접 노출해 신뢰를 높여요."));
-    m.put("image-scene", new Template("이미지 연출을 바꾸면 {metric}이 오른다", "씬·구도가 시선을 먼저 잡아 클릭에 영향을 줘요."));
-    m.put("format", new Template("길이·구조를 바꾸면 {metric}이 오른다", "짧게/리스트형이 모바일 가독성에서 유리할 수 있어요."));
+    m.put("image-scene", new Template("이미지 연출을 바꾸면 {metric}이 오른다", "씬과 구도가 시선을 먼저 잡아 클릭에 영향을 줘요."));
+    m.put("format", new Template("길이와 구조를 바꾸면 {metric}이 오른다", "짧게/리스트형이 모바일 가독성에서 유리할 수 있어요."));
     return Map.copyOf(m);
   }
 }

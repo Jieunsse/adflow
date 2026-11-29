@@ -290,7 +290,7 @@ export default function CampaignsPage() {
             <EmptyState
               icon={<Icon name="megaphone" size={26} />}
               title="아직 집행한 캠페인이 없어요"
-              desc="AI가 만든 소재로 첫 광고를 시작해 보세요. 기간·예산만 정하면 바로 집행할 수 있어요."
+              desc="AI가 만든 소재로 첫 광고를 시작해 보세요. 기간과 예산만 정하면 바로 집행할 수 있어요."
               action={<Button variant="primary" type="button" onClick={() => router.push("/create")}><Icon name="plus" size={14} /> 첫 캠페인 만들기</Button>}
             />
           ) : filtered.length === 0 ? (

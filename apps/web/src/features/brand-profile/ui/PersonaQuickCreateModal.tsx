@@ -63,7 +63,7 @@ export default function PersonaQuickCreateModal({ activeBrandProfileId, profiles
                 {profiles.length === 0 ? (
                   <p className="font-medium text-[13px] text-[var(--w-fg-neutral)]">
                     브랜드 프로필이 없어요.{" "}
-                    <a href="/brand-profile" className="text-[var(--w-primary-normal)] hover:underline">만들러 가기 →</a>
+                    <a href="/brand-profile" className="text-[var(--w-primary-normal)] hover:underline">만들러 가기</a>
                   </p>
                 ) : (
                   <Select
@@ -101,7 +101,7 @@ export default function PersonaQuickCreateModal({ activeBrandProfileId, profiles
                 placeholder="예) 피부 트러블에 민감한 20대 초반 여성. 성분 중심으로 구매 결정."
               />
               <p className="m-0 pt-0.5 font-medium text-[12px] leading-[1.5] text-[var(--w-fg-neutral)]">
-                연령·성별·관심사 등 세부 설정은 브랜드 프로필에서 편집할 수 있어요.
+                연령, 성별, 관심사 등 세부 설정은 브랜드 프로필에서 편집할 수 있어요.
               </p>
             </div>
           </div>

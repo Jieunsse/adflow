@@ -28,7 +28,7 @@ describe("feedChunk", () => {
     expect(events).toEqual([{ kind: "error", message: "보안 차단" }]);
   });
 
-  it("data: 가 아닌 줄·빈 줄은 무시", () => {
+  it("data: 가 아닌 줄과 빈 줄은 무시", () => {
     const { events } = feedChunk("", `: keep-alive\n\nfoo\n`);
     expect(events).toEqual([]);
   });

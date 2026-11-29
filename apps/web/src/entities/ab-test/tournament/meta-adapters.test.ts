@@ -41,7 +41,7 @@ function round(over: Partial<TourRound> = {}): TourRound {
 describe("createMetaRoundLauncher", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("헤드라인 축 라운드를 ad_studies SPLIT_TEST 로 게재하고 study·adset·ad ID 를 반환한다", async () => {
+  it("헤드라인 축 라운드를 ad_studies SPLIT_TEST 로 게재하고 study, adset, ad ID 를 반환한다", async () => {
     vi.mocked(metaAdsCampaign.createSplitTestStudy).mockResolvedValue({
       campaignId: "camp_9", adSetIds: ["as_A", "as_B"], adIds: ["ad_A", "ad_B"], studyId: "study_1",
     });

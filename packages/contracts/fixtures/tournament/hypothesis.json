@@ -5865,7 +5865,7 @@
         "statement": "긴박감을 주면 CTR이 오른다",
         "predictedMetric": "CTR",
         "predictedDirection": "up",
-        "rationale": "한정·시즌 맥락에서 즉시 행동 유인이 통할 수 있어요.",
+        "rationale": "한정이나 시즌 맥락에서 즉시 행동 유인이 통할 수 있어요.",
         "rationaleSource": "ledger",
         "contextTags": {
           "productId": "prod_1",
@@ -5891,7 +5891,7 @@
         "statement": "긴박감을 주면 CPM이 오른다",
         "predictedMetric": "CPM",
         "predictedDirection": "down",
-        "rationale": "한정·시즌 맥락에서 즉시 행동 유인이 통할 수 있어요.",
+        "rationale": "한정이나 시즌 맥락에서 즉시 행동 유인이 통할 수 있어요.",
         "rationaleSource": "ledger",
         "contextTags": {
           "productId": "prod_1",
@@ -5966,7 +5966,7 @@
       "expected": {
         "id": "hyp_t1_r1",
         "lever": "format",
-        "statement": "길이·구조를 바꾸면 CTR이 오른다",
+        "statement": "길이와 구조를 바꾸면 CTR이 오른다",
         "predictedMetric": "CTR",
         "predictedDirection": "up",
         "rationale": "짧게/리스트형이 모바일 가독성에서 유리할 수 있어요.",
@@ -5992,7 +5992,7 @@
       "expected": {
         "id": "hyp_t1_r1",
         "lever": "format",
-        "statement": "길이·구조를 바꾸면 CPM이 오른다",
+        "statement": "길이와 구조를 바꾸면 CPM이 오른다",
         "predictedMetric": "CPM",
         "predictedDirection": "down",
         "rationale": "짧게/리스트형이 모바일 가독성에서 유리할 수 있어요.",
@@ -6522,7 +6522,7 @@
         "lever": "format"
       },
       "expected": {
-        "label": "구성·길이",
+        "label": "구성과 길이",
         "isCopy": false,
         "swapsHeadline": false
       }

@@ -172,7 +172,7 @@ function LoginContent() {
                   로그인 없이 서비스 둘러보기
                 </Button>
                 <p style={{ font: "500 12px/1.6 var(--w-font-sans)", color: "var(--w-fg-neutral)", margin: "16px 0 0", textAlign: "center" }}>
-                  광고 계정 관리 · 페이지 정보 · 광고 게재 권한을 사용해요.<br />
+                  광고 계정 관리, 페이지 정보, 광고 게재 권한을 사용해요.<br />
                   필요한 권한 외에는 요청하지 않아요.
                 </p>
 
@@ -208,7 +208,6 @@ function LoginContent() {
 
             <div style={{ display: "flex", gap: 14, marginTop: 32, font: "500 12px/1 var(--w-font-sans)", color: "var(--w-fg-neutral)" }}>
               <span>© 2026 AdFlow</span>
-              <span>·</span>
               <Link href="/terms" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>이용약관</Link>
               <Link href="/privacy" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>개인정보처리방침</Link>
               <span>고객지원</span>

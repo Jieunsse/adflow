@@ -63,7 +63,7 @@ export default function PlanEditorPage() {
           이번 달 광고 계획
         </Link>
         <h1 className="m-0 mt-1 font-bold text-[28px] leading-[1.25] text-[var(--w-fg-strong)]">
-          {brandName} · {monthLabel(month)} 계획
+          {brandName} {monthLabel(month)} 계획
         </h1>
       </div>
 
@@ -149,20 +149,20 @@ function PlanForm({ plan, summary, url, canEdit, queryKey }: {
         </Chip>
         {plan?.decidedBy && (
           <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-            {plan.decidedBy} · {plan.decidedAt ? new Date(plan.decidedAt).toLocaleDateString("ko-KR") : ""}
+            {plan.decidedBy} {plan.decidedAt ? new Date(plan.decidedAt).toLocaleDateString("ko-KR") : ""}
           </span>
         )}
       </div>
 
       {plan?.status === "rejected" && plan.rejectReason && (
-        <Card className="p-4 font-medium text-[14px] text-[var(--w-fg-strong)]">고객이 반려한 이유 · {plan.rejectReason}</Card>
+        <Card className="p-4 font-medium text-[14px] text-[var(--w-fg-strong)]">고객이 반려한 이유는 “{plan.rejectReason}”예요.</Card>
       )}
 
       {summary && (
         <Card className="p-5 flex flex-col gap-2">
-          <h2 className="m-0 font-semibold text-[16px] text-[var(--w-fg-strong)]">지난달 요약 · {monthLabel(summary.month)}</h2>
+          <h2 className="m-0 font-semibold text-[16px] text-[var(--w-fg-strong)]">{monthLabel(summary.month)} 요약</h2>
           <p className="m-0 font-medium text-[14px] text-[var(--w-fg-strong)]">
-            실험에 쓴 광고비 {Math.round(summary.spend).toLocaleString("ko-KR")}원 · 끝낸 실험 {summary.finishedExperiments}개
+            실험에 광고비 {Math.round(summary.spend).toLocaleString("ko-KR")}원을 쓰고 {summary.finishedExperiments}개를 끝냈어요
           </p>
           {summary.learnings.length === 0 ? (
             <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">
@@ -171,7 +171,7 @@ function PlanForm({ plan, summary, url, canEdit, queryKey }: {
           ) : (
             summary.learnings.map((l) => (
               <p key={l.id} className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">
-                · {l.sentence}{" "}
+                {l.sentence}{" "}
                 <Link href={`/ab-tests/${l.tournamentId}`} className="underline">근거 실험</Link>
               </p>
             ))
@@ -272,7 +272,7 @@ function PlanForm({ plan, summary, url, canEdit, queryKey }: {
           )}
         </div>
       ) : (
-        <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">월간 계획은 팀장과 팀원·게재만 고칠 수 있어요.</p>
+        <p className="m-0 font-medium text-[13px] text-[var(--w-fg-neutral)]">월간 계획은 팀장과 게재 담당 팀원만 고칠 수 있어요.</p>
       )}
     </>
   );

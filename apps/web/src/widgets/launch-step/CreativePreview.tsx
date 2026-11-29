@@ -76,7 +76,7 @@ export default function CreativePreview() {
           )}>
             {hasCreative ? headline : "STEP 01에서 AI 소재를 먼저 만들어 주세요"}
           </div>
-          <div className="font-medium text-[12px] leading-none text-[var(--w-fg-neutral)] mt-1.5">CTA · {ctaLabel}</div>
+          <div className="font-medium text-[12px] leading-none text-[var(--w-fg-neutral)] mt-1.5">{ctaLabel} 버튼</div>
           <div className="flex gap-1.5 mt-2.5">
             <Button variant="secondary" size="sm" type="button" onClick={() => fileRef.current?.click()}>
               <Icon name="upload" size={12} /> {imageDataUrl ? "이미지 변경" : "이미지 업로드"}
@@ -98,7 +98,7 @@ export default function CreativePreview() {
       <p className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-normal)] mt-2.5 mb-0">
         {imageDataUrl
           ? "이 이미지가 광고 소재로 사용돼요."
-          : "업로드하지 않으면 아래에서 입력한 페이지의 og:image 가 사용돼요. JPEG·3MB 이하 권장."}
+          : "업로드하지 않으면 아래에서 입력한 페이지의 og:image 가 사용돼요. JPEG 형식, 3MB 이하를 권장해요."}
       </p>
 
       {zoomed && imageDataUrl && (

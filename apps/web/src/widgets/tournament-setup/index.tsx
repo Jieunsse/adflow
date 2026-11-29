@@ -312,7 +312,7 @@ export default function ExperimentSetup({ real = false }: { real?: boolean }) {
                   >
                     <div className="font-bold text-[14px] text-[var(--w-fg-strong)]">{b.product || "상품 이름 없음"}</div>
                     <div className="font-medium text-[13px] text-[var(--w-fg-neutral)]">
-                      목표 {b.goal || "—"} · 남은 예산 {krw(b.remaining)}
+                      목표 {b.goal || "—"} <span className="ml-2">남은 예산 {krw(b.remaining)}</span>
                     </div>
                   </button>
                 ))}
@@ -430,7 +430,7 @@ export default function ExperimentSetup({ real = false }: { real?: boolean }) {
                   >
                     <div className="font-bold text-[14px] text-[var(--w-fg-strong)]">{o.label}</div>
                     <div className="w-caption text-[var(--w-fg-neutral)]">{o.hint}</div>
-                    {done > 0 && <div className="mt-1 font-semibold text-[12px] text-[var(--w-status-cautionary)]">이미 시험했어요 · 효과 없음</div>}
+                    {done > 0 && <div className="mt-1 font-semibold text-[12px] text-[var(--w-status-cautionary)]">이미 시험했는데 효과가 없었어요</div>}
                   </button>
                 );
               })}

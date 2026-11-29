@@ -40,7 +40,7 @@ describe("splitWindow", () => {
 });
 
 describe("derivePeriodKpis", () => {
-  it("정상 델타 — 지출·노출·클릭 합산 후 증감률", () => {
+  it("정상 델타 — 지출, 노출, 클릭 합산 후 증감률", () => {
     const current = [pt("d3", { spend: 200, impressions: 2000, clicks: 40 })];
     const previous = [pt("d1", { spend: 100, impressions: 1000, clicks: 20 })];
     const k = derivePeriodKpis(current, previous);
@@ -75,7 +75,7 @@ describe("derivePeriodKpis", () => {
     expect(k.ctr.value).toBeCloseTo((10 / 1010) * 100, 5);
   });
 
-  it("CPC·CPM 산출", () => {
+  it("CPC, , CPM 산출", () => {
     const current = [pt("d1", { spend: 1000, impressions: 5000, clicks: 20 })];
     const k = derivePeriodKpis(current, []);
     expect(k.cpc.value).toBe(50);
@@ -84,13 +84,13 @@ describe("derivePeriodKpis", () => {
 });
 
 describe("deltaTone", () => {
-  it("CTR·클릭 증가=positive, 감소=negative", () => {
+  it("CTR, , 클릭 증가=positive, 감소=negative", () => {
     expect(deltaTone("ctr", 10)).toBe("positive");
     expect(deltaTone("ctr", -10)).toBe("negative");
     expect(deltaTone("clicks", 5)).toBe("positive");
   });
 
-  it("CPC·CPM·CPA 증가=negative, 감소=positive(방향 반전)", () => {
+  it("CPC, , CPM, , CPA 증가=negative, 감소=positive(방향 반전)", () => {
     expect(deltaTone("cpc", 10)).toBe("negative");
     expect(deltaTone("cpc", -10)).toBe("positive");
     expect(deltaTone("cpm", 10)).toBe("negative");
@@ -150,7 +150,7 @@ describe("deriveRevenueRoasDelta", () => {
     expect(r.roasApprox).toBeUndefined();
   });
 
-  it("매출·ROAS 근사 델타 산출", () => {
+  it("매출, ROAS 근사 델타 산출", () => {
     const current = [pt("d2", { purchaseValue: 400, spend: 100 })];
     const previous = [pt("d1", { purchaseValue: 200, spend: 100 })];
     const r = deriveRevenueRoasDelta(current, previous);

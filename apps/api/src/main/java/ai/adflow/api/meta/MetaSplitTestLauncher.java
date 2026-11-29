@@ -109,7 +109,7 @@ public class MetaSplitTestLauncher {
       }
       if (meta.getUserMessage() != null) return new IllegalStateException(meta.getUserMessage());
     }
-    return new IllegalStateException("Meta 가 A/B 게재를 거절했어요. 보통 예산·기간·목표 조건 때문이에요.");
+    return new IllegalStateException("Meta 가 A/B 게재를 거절했어요. 보통 예산, 기간, 목표 조건 때문이에요.");
   }
 
   private String uploadImage(String dataUrl, String token, String accountId) {

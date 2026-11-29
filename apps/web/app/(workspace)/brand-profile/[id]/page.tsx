@@ -118,7 +118,7 @@ export default function BrandProfileViewPage() {
               )}
             </div>
             <p className="m-0 mt-2 font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]">
-              광고 카피·타깃·정책의 기준이 되는 브랜드 정체성이에요.
+              광고 카피, 타깃, 정책의 기준이 되는 브랜드 정체성이에요.
             </p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function BrandProfileViewPage() {
         options={[
           { value: "identity", label: "정보" },
           { value: "policy", label: "규칙" },
-          { value: "audience", label: "타깃 · 제품" },
+          { value: "audience", label: "타깃과 제품" },
           { value: "learning", label: "학습" },
           { value: "connection", label: "연결" },
           { value: "manager", label: "담당" },
@@ -162,7 +162,7 @@ export default function BrandProfileViewPage() {
           title="정책"
           icon="lock"
           count={filledPolicy.length}
-          desc="광고 카피에 적용되는 금지·필수 규칙이에요."
+          desc="광고 카피에 적용되는 금지와 필수 규칙이에요."
         >
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
             {filledPolicy.map((type) => (
@@ -176,7 +176,7 @@ export default function BrandProfileViewPage() {
       {/* 타깃 · 제품 */}
       {tab === "audience" && (
         <Panel
-          title="타깃 · 제품"
+          title="타깃과 제품"
           icon="users"
           desc="이 브랜드가 겨냥하는 페르소나와 광고에 연결할 대표 제품이에요."
           bodyClassName="flex flex-col gap-4"

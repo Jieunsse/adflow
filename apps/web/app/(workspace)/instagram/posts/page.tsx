@@ -499,7 +499,7 @@ function PostsFlow() {
                         {uploading ? "업로드 중..." : "클릭해서 파일을 고르거나 이미지 URL 을 드래그/붙여넣기"}
                       </div>
                       <div className="text-[12px] text-[var(--w-fg-alternative)] mt-1 leading-[1.5] max-w-[360px]">
-                        JPG · PNG · WebP, 최대 8MB. 업로드한 파일은 공개 URL 로 호스팅돼 Instagram 이 가져갑니다.
+                        JPG, PNG, WebP 파일을 최대 8MB까지 올릴 수 있어요. 업로드한 파일은 공개 URL 로 호스팅돼 Instagram 이 가져갑니다.
                       </div>
                     </div>
                   )}
@@ -637,7 +637,7 @@ function PostsFlow() {
                 rel="noopener noreferrer"
                 className="text-[13px] font-semibold text-[var(--w-primary-normal)] hover:underline"
               >
-                방금 게시한 글 보기 →
+                방금 게시한 글 보기
               </a>
             )}
             {lastResult && !lastResult.ok && (

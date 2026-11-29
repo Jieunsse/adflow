@@ -424,7 +424,7 @@ function EntryList({ entries, empty, right, href }: {
       {entries.map((e) => (
         <Link key={e.tournament.id} href={href(e)} className="flex items-center justify-between gap-4 py-3.5 px-5 hover:bg-[var(--w-bg-alternative)] no-underline">
           <div className="flex flex-col gap-0.5 min-w-0">
-            <span className="font-semibold text-[14px] text-[var(--w-fg-strong)]">{e.brandName ? `${e.brandName} · ` : ""}{e.tournament.productName}</span>
+            <span className="font-semibold text-[14px] text-[var(--w-fg-strong)]">{e.brandName ? `${e.brandName} ` : ""}{e.tournament.productName}</span>
             <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">{when(e.tournament.launchRequest?.requestedAt)}</span>
           </div>
           <span className="font-semibold text-[13px] text-[var(--w-fg-strong)]">{right(e)}</span>

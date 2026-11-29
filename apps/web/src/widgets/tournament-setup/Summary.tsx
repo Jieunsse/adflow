@@ -90,7 +90,7 @@ export function Summary(props: Props) {
             aria-expanded={open}
             className="flex-1 min-w-0 text-left bg-transparent border-none p-0 cursor-pointer"
           >
-            <span className="block font-semibold text-[12px] text-[var(--w-fg-alternative)]">예상 총비용 · 눌러서 {open ? "접기" : "펼치기"}</span>
+            <span className="block font-semibold text-[12px] text-[var(--w-fg-alternative)]">예상 총비용 {open ? "접기" : "펼치기"}</span>
             <span className={`block font-bold text-[16px] ${props.over ? "text-[var(--w-status-negative)]" : "text-[var(--w-fg-strong)]"}`}>{krw(props.cost)}</span>
           </button>
           <Button variant="primary" type="button" disabled={!props.ready || props.saving} onClick={props.onSave}>

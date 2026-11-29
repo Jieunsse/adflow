@@ -25,7 +25,6 @@ interface Diagnosis {
 }
 
 const INPUT = "rounded-lg border border-[var(--w-line-normal)] p-2.5 text-[14px] font-medium text-[var(--w-fg-strong)] bg-[var(--w-bg-elevated)]";
-const kb = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(n / 1024))}KB`);
 
 export function DiagnosisTab({ clientId }: { clientId: string }) {
   const qc = useQueryClient();
@@ -98,7 +97,7 @@ export function DiagnosisTab({ clientId }: { clientId: string }) {
         {files.map((f) => (
           <div key={f.id} className="flex items-center gap-3 font-medium text-[13px] border-b border-[var(--w-line-normal)] pb-2">
             <a href={`/api/diagnosis/${clientId}/files/${f.id}`} className="underline text-[var(--w-fg-strong)] break-all">{f.name}</a>
-            <span className="text-[var(--w-fg-neutral)]">{kb(f.size)} · {f.uploadedBy} · {new Date(f.uploadedAt).toLocaleDateString("ko-KR")}</span>
+            <span className="text-[var(--w-fg-neutral)]">{new Date(f.uploadedAt).toLocaleDateString("ko-KR")}에 올렸어요 ({f.uploadedBy})</span>
           </div>
         ))}
         <input

@@ -64,7 +64,7 @@ export function sectionPreviewText(section: SopSection): string {
         body != null && `본문 ≤ ${body}자`,
         link != null && `링크 ≤ ${link}자`,
         hashtagCount != null && `해시태그 ≤ ${hashtagCount}개`,
-      ].filter(Boolean).slice(0, 3).join(" · ");
+      ].filter(Boolean).slice(0, 3).join(", ");
     }
     case "cta_restrictions": return section.data.blacklist.slice(0, 4).join(", ");
     default: return section.data.text.split("\n").find((line) => line.trim()) ?? "";

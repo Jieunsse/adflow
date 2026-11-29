@@ -152,10 +152,10 @@ function Editor({ id, view }: { id: string; view: CreativeView }) {
           {state && <Chip variant={state === "in_review" ? "review" : "neutral"}>{EXPERIMENT_STATE_LABEL[state]}</Chip>}
           {t.creativeReviewedBy && <Chip variant="live">검수 완료</Chip>}
         </div>
-        <h1 className="m-0 font-bold text-[26px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]">소재 만들기 · {t.productName}</h1>
+        <h1 className="m-0 font-bold text-[26px] leading-[1.25] tracking-[-0.024em] text-[var(--w-fg-strong)]">{t.productName} 소재 만들기</h1>
         <p className="m-0 font-medium text-[14px] leading-[1.5] text-[var(--w-fg-neutral)]">
-          {t.hypothesisText ? `가설: ${t.hypothesisText}` : "기준 소재와 도전 소재를 나란히 보고 고쳐요."}
-          {el ? ` · 바꾸는 요소: ${elementLabel(el)}` : ""}
+          {t.hypothesisText ? t.hypothesisText : "기준 소재와 도전 소재를 나란히 보고 고쳐요."}
+          {el ? ` (바꾸는 요소 ${elementLabel(el)})` : ""}
         </p>
       </div>
 
@@ -277,7 +277,7 @@ function Editor({ id, view }: { id: string; view: CreativeView }) {
             {tooLong && <span className="w-caption text-[var(--w-status-negative)]">글자 수를 넘으면 저장할 수 없어요. 줄여 주세요.</span>}
             <p className="m-0 w-caption text-[var(--w-fg-alternative)]">
               {t.creativeAi ? `${t.creativeAi}로 생성` : "사람이 만듦"}
-              {t.creativeHumanEdited ? " · 사람이 고침" : ""}
+              {t.creativeHumanEdited ? ", 사람이 고침" : ""}
             </p>
           </div>
         </Card>

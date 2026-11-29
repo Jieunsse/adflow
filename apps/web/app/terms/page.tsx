@@ -16,7 +16,7 @@ export default function TermsPage() {
 
         <h1 style={H1}>이용약관</h1>
         <p style={Lead}>Terms of Service</p>
-        <p style={Meta}>시행일: 2026년 5월 18일 · 최종 수정일: 2026년 5월 18일</p>
+        <p style={Meta}>시행일 2026년 5월 18일, 최종 수정일 2026년 5월 18일</p>
 
         <div style={{ background: "var(--w-bg-elevated)", border: "1px solid var(--w-line-soft)", borderRadius: 12, padding: "20px 22px", margin: "0 0 32px" }}>
           <p style={{ ...Body, margin: 0 }}>
@@ -27,12 +27,12 @@ export default function TermsPage() {
 
         <h2 style={H2}>1. 목적</h2>
         <p style={Body}>
-          본 약관은 AdFlow(이하 &quot;서비스&quot;)가 제공하는 광고 자동화 기능의 이용 조건과 절차, 이용자와 서비스의 권리·의무·책임 사항을 규정합니다.
+          본 약관은 AdFlow(이하 &quot;서비스&quot;)가 제공하는 광고 자동화 기능의 이용 조건과 절차, 이용자와 서비스의 권리, 의무, 책임 사항을 규정합니다.
         </p>
 
         <h2 style={H2}>2. 서비스의 제공</h2>
         <p style={Body}>
-          서비스는 Meta 광고 계정 연동을 통해 광고 소재 생성·집행·성과 분석 기능을 제공합니다. 세부 기능 범위는 화면 및 도움말을 통해 안내됩니다.
+          서비스는 Meta 광고 계정 연동을 통해 광고 소재 생성, 집행, 성과 분석 기능을 제공합니다. 세부 기능 범위는 화면 및 도움말을 통해 안내됩니다.
         </p>
 
         <h2 style={H2}>3. 이용자의 의무</h2>
@@ -57,7 +57,6 @@ export default function TermsPage() {
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 56, paddingTop: 24, borderTop: "1px solid var(--w-line-soft)", font: "500 13px/1 var(--w-font-sans)", color: "var(--w-fg-neutral)" }}>
           <Link href="/privacy" style={Link_}>개인정보처리방침 보기</Link>
-          <span>·</span>
           <Link href="/login" style={Link_}>로그인으로 돌아가기</Link>
         </div>
       </article>

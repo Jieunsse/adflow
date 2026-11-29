@@ -43,7 +43,7 @@ function Creative({ title, headline, text, image, ctr, impressions, clicks }: {
       <span className="font-semibold text-[13px] text-[var(--w-fg-strong)]">{headline ?? "—"}</span>
       {text && <span className="font-medium text-[12px] text-[var(--w-fg-neutral)] line-clamp-3">{text}</span>}
       <span className="font-medium text-[12px] text-[var(--w-fg-strong)]">
-        클릭률 {ctr?.toFixed(1) ?? "—"}% · 노출 {impressions?.toLocaleString("ko-KR") ?? "—"} · 클릭 {clicks?.toLocaleString("ko-KR") ?? "—"}
+        노출 {impressions?.toLocaleString("ko-KR") ?? "—"}회 중 {clicks?.toLocaleString("ko-KR") ?? "—"}번 클릭했고 클릭률은 {ctr?.toFixed(1) ?? "—"}%예요
       </span>
     </div>
   );
@@ -125,7 +125,7 @@ export function LearningDetailPanel({ l, others, canDecide, onClose, onSave, onC
             <h3 className="m-0 font-bold text-[13px] text-[var(--w-fg-strong)]">고친 이력</h3>
             {edits.data!.map((e) => (
               <div key={e.id} className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-                {e.editedBy} · {when(e.editedAt)}
+                {e.editedBy} {when(e.editedAt)}
                 <div className="text-[var(--w-fg-strong)]">{e.before} → {e.after}</div>
               </div>
             ))}

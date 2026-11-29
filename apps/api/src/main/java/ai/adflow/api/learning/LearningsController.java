@@ -82,7 +82,7 @@ public class LearningsController {
     return repository.save(l);
   }
 
-  /** 초안과 보관한 기록을 확정한다. 확정은 팀장과 팀원·게재만 (14.2). */
+  /** 초안과 보관한 기록을 확정한다. 확정은 팀장과 게재 담당 팀원만 (14.2). */
   @PostMapping("/{id}/confirm")
   @Transactional
   public Learning confirm(@AuthenticationPrincipal Jwt jwt, @PathVariable String id) {
@@ -117,7 +117,7 @@ public class LearningsController {
     Member me = workspaces.current(jwt.getSubject());
     if (me.getRole() != Role.LEAD && me.getRole() != Role.MEMBER_PUBLISH) {
       throw new ResponseStatusException(
-          HttpStatus.FORBIDDEN, "확정과 보관은 팀장과 팀원·게재만 할 수 있어요. 팀장에게 요청해 주세요.");
+          HttpStatus.FORBIDDEN, "확정과 보관은 팀장과 게재 담당 팀원만 할 수 있어요. 팀장에게 요청해 주세요.");
     }
     return me;
   }

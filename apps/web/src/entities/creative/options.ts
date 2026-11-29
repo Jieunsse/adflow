@@ -1,9 +1,9 @@
 import type { IconName } from '@shared/ui/Icon'
 
 export const TONES = [
-  { id: 'warm' as const, label: '감성적·따뜻하게', promptDesc: '감성적이고 따뜻한 톤' },
-  { id: 'pro' as const, label: '전문적·신뢰감 있게', promptDesc: '전문적이고 신뢰감 있는 톤' },
-  { id: 'trendy' as const, label: '트렌디·발랄하게', promptDesc: '트렌디하고 발랄한 톤' },
+  { id: 'warm' as const, label: '감성적이고 따뜻하게', promptDesc: '감성적이고 따뜻한 톤' },
+  { id: 'pro' as const, label: '전문적이고 신뢰감 있게', promptDesc: '전문적이고 신뢰감 있는 톤' },
+  { id: 'trendy' as const, label: '트렌디하고 발랄하게', promptDesc: '트렌디하고 발랄한 톤' },
 ] as const
 
 // Meta CTA 버튼 타입 — label은 Meta가 한국어로 실제 표시하는 문구예요.
@@ -105,7 +105,7 @@ export const OBJECTIVES_PHASE1 = [
     defaultLink: 'user_input' as const,
     label: '웹사이트 방문',
     outcomeLabel: '사이트 방문 유도',
-    outcomeDescription: '웹사이트·쇼핑몰 등 외부 페이지로 방문을 보내요',
+    outcomeDescription: '웹사이트나 쇼핑몰 등 외부 페이지로 방문을 보내요',
     copyTone: '클릭 유도·urgency·명확한 CTA 강조',
   },
   {
@@ -119,7 +119,7 @@ export const OBJECTIVES_PHASE1 = [
     defaultLink: 'page_url' as const,
     label: '페이지 방문',
     outcomeLabel: '페이지 둘러보게 하기',
-    outcomeDescription: 'Facebook 페이지로 데려와 게시물·정보를 둘러보게 해요',
+    outcomeDescription: 'Facebook 페이지로 데려와 게시물과 정보를 둘러보게 해요',
     copyTone: '페이지 방문 유도·"확인해 보세요"·브랜드 호기심 자극',
   },
   {
@@ -132,8 +132,8 @@ export const OBJECTIVES_PHASE1 = [
     defaultCta: 'learn' as const,
     defaultLink: 'user_input' as const,
     label: '게시물 참여',
-    outcomeLabel: '반응·댓글·공유 키우기',
-    outcomeDescription: '게시물에 좋아요·댓글·공유가 많이 달리게 해요',
+    outcomeLabel: '댓글과 공유 키우기',
+    outcomeDescription: '게시물에 좋아요, 댓글, 공유가 많이 달리게 해요',
     copyTone: '공감·질문 던지기·대화형, 댓글/공유를 유도',
   },
   {
@@ -147,7 +147,7 @@ export const OBJECTIVES_PHASE1 = [
     defaultLink: 'page_url' as const,
     label: '페이지 팔로우',
     outcomeLabel: '페이지 팔로워 늘리기',
-    outcomeDescription: '페이지를 좋아요·팔로우할 사람에게 보여줘요',
+    outcomeDescription: '페이지를 좋아요를 누르거나 팔로우할 사람에게 보여줘요',
     copyTone: '팔로우 가치 강조·정기 콘텐츠 약속·커뮤니티 소속감',
   },
   {

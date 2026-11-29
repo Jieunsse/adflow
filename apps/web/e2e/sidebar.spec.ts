@@ -46,7 +46,7 @@ const collapsibleMenus = [
   {
     label: "워크스페이스",
     children: [
-      { label: "구성원 · 권한", href: "/members" },
+      { label: "구성원", href: "/members" },
       { label: "청구 및 결제", href: "/billing" },
       { label: "설정", href: "/settings" },
     ],

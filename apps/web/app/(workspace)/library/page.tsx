@@ -106,7 +106,7 @@ export default function LibraryPage() {
         <div style={{ flex: "1 1 280px", minWidth: 220 }}>
           <input
             className="w-full bg-[var(--w-bg-elevated)] border border-[var(--w-line-normal)] rounded-xl px-3.5 py-3 font-medium text-[14px] leading-[1.5] text-[var(--w-fg-strong)] tracking-[0.004em] outline-none transition-[border-color,box-shadow] duration-[120ms] focus:border-[var(--w-primary-normal)] focus:shadow-[0_0_0_4px_var(--w-focus-ring)] placeholder:text-[var(--w-fg-alternative)]"
-            placeholder="브랜드·헤드라인·본문에서 검색"
+            placeholder="브랜드, 헤드라인, 본문에서 검색"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

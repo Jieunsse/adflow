@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react"
+import { MoreHorizontal } from "lucide-react"
 
 import { cn } from "@shared/lib/cn"
 import { ButtonProps, buttonVariants } from "@shared/ui/kit/button"
@@ -69,7 +69,6 @@ const PaginationPrevious = ({
     className={cn("gap-1 pl-2.5", className)}
     {...props}
   >
-    <ChevronLeft className="h-4 w-4" />
     <span>이전</span>
   </PaginationLink>
 )
@@ -86,7 +85,6 @@ const PaginationNext = ({
     {...props}
   >
     <span>다음</span>
-    <ChevronRight className="h-4 w-4" />
   </PaginationLink>
 )
 PaginationNext.displayName = "PaginationNext"

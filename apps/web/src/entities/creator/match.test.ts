@@ -15,7 +15,7 @@ function creator(overrides: Partial<Creator>): Creator {
 }
 
 describe("findCreatorByHandle", () => {
-  it("@ 유무·대소문자 무시하고 매칭", () => {
+  it("@ 유무, 대소문자 무시하고 매칭", () => {
     const creators = [creator({ id: "c-1", handle: "@FoodieKim" })];
 
     expect(findCreatorByHandle(creators, "foodiekim")?.id).toBe("c-1");

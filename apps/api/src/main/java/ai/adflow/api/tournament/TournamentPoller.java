@@ -65,7 +65,7 @@ public class TournamentPoller {
   public void scheduled() {
     Cycle c = runOnce();
     if (c.scanned() > 0 || !c.errors().isEmpty()) {
-      log.info("폴러 한 바퀴 — 스캔 {} · 결산 {} · 진행 {} · 오류 {}",
+      log.info("폴러 한 바퀴 — 스캔 {}, 결산 {}, 진행 {}, 오류 {}",
           c.scanned(), c.settled(), c.advanced(), c.errors().size());
     }
   }

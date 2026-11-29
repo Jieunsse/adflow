@@ -34,7 +34,7 @@ export function openingStyle(hook: CopyHook | null | undefined): string {
 export function lengthNote(text: string | null | undefined, hook: CopyHook | null | undefined): string {
   const len = (text ?? "").length;
   if (len === 0) return "—";
-  return hook ? `${len}자 · ${STYLE_WORD[hook]}` : `${len}자`;
+  return hook ? `${len}자, ${STYLE_WORD[hook]}` : `${len}자`;
 }
 
 /** 근거 인용 여부. 생성기가 알려주지 않았으면(undefined) 단정하지 않는다. */
@@ -47,7 +47,7 @@ export function evidenceNote(cited: boolean | undefined): string {
 export function savedAgoLabel(savedAt: number | null, now: number): string | null {
   if (!savedAt) return null;
   const mins = Math.floor((now - savedAt) / 60000);
-  if (mins < 1) return "자동 저장됨 · 방금";
-  if (mins < 60) return `자동 저장됨 · ${mins}분 전`;
-  return `자동 저장됨 · ${Math.floor(mins / 60)}시간 전`;
+  if (mins < 1) return "방금 자동 저장됨";
+  if (mins < 60) return `${mins}분 전 자동 저장됨`;
+  return `${Math.floor(mins / 60)}시간 전 자동 저장됨`;
 }

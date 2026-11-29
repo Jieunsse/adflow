@@ -31,7 +31,7 @@ export default function MessagesPermissionBanner() {
         href="/api/auth/signin"
         className="text-[13px] font-semibold text-[var(--w-primary-normal)] no-underline whitespace-nowrap"
       >
-        다시 연결 →
+        다시 연결
       </a>
     </div>
   );

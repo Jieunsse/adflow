@@ -61,7 +61,7 @@ export function GoalListCard({
               {fmtLagValue(metric, target)}
               {unit}
             </strong>
-            까지, {periodDays}일 동안 · 지금 {fmtLagValue(metric, now)}
+            까지 {periodDays}일 안에 만들어요. 지금 값은 {fmtLagValue(metric, now)}
             {unit}
           </span>
         </div>

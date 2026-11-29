@@ -54,7 +54,7 @@ export default function PortalPlanPage() {
         {bundles.length === 0 && <span className="font-medium text-[13px] text-[var(--w-fg-neutral)]">적힌 실험 묶음이 없어요.</span>}
         {bundles.map((b, i) => (
           <div key={i} className="flex flex-col md:flex-row md:justify-between gap-1 font-medium text-[14px] border-b border-[var(--w-line-normal)] pb-2">
-            <span>{b.goal} · {b.product} · 바꿔 볼 것: {b.axes}</span>
+            <span>{b.goal} / {b.product} / 바꿔 볼 것 {b.axes}</span>
             <span className="text-[var(--w-fg-neutral)]">예상 {won(b.budget)}</span>
           </div>
         ))}
@@ -97,7 +97,7 @@ export default function PortalPlanPage() {
       )}
 
       {p.status === "rejected" && p.rejectReason && (
-        <Card className="p-5 font-medium text-[14px] text-[var(--w-fg-neutral)]">반려한 이유 · {p.rejectReason}. 담당자가 계획을 고쳐 다시 보내 드려요.</Card>
+        <Card className="p-5 font-medium text-[14px] text-[var(--w-fg-neutral)]">반려한 이유는 “{p.rejectReason}”예요. 담당자가 계획을 고쳐 다시 보내 드려요.</Card>
       )}
     </>
   );

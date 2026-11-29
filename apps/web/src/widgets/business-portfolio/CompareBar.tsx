@@ -64,7 +64,6 @@ export default function CompareBar({
           <Icon name="instagram" size={15} />
           IG {ig.handle ? `@${ig.handle}` : ""} {fmtK(ig.followers)}
         </button>
-        <span style={{ color: "var(--w-fg-alternative)" }}>·</span>
         <button
           type="button"
           onClick={onJumpFacebook}
@@ -102,7 +101,7 @@ export default function CompareBar({
           >
             <Icon name="info" size={12} />
           </span>
-          {" · 평균 반응률 "}
+          {" 평균 반응률 "}
           {avgRate.toFixed(1)}%
         </span>
       </div>

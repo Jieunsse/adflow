@@ -24,7 +24,7 @@ export default function PortalLearnings() {
           <Card key={l.id} className="p-5 flex flex-col gap-1">
             <span className="font-medium text-[15px] leading-[1.6] text-[var(--w-fg-strong)]">{l.sentence}</span>
             <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">
-              {l.productName ?? "실험"} · {axisName(l.axis)} · {l.decidedAt ? new Date(l.decidedAt).toLocaleDateString("ko-KR") : ""}
+              {l.productName ?? "실험"} {axisName(l.axis)} {l.decidedAt ? new Date(l.decidedAt).toLocaleDateString("ko-KR") : ""}
             </span>
           </Card>
         ))

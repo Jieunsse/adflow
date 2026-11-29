@@ -303,9 +303,9 @@ function CampaignDetailFlow() {
                   ) : (
                     <Skeleton className="h-[22px] w-[70px] rounded-full" />
                   )}
-                  <Chip variant="neutral" className="font-medium text-[12px] leading-none [font-family:var(--w-font-mono)]">Campaign ID · {id.slice(-10)}</Chip>
+                  <Chip variant="neutral" className="font-medium text-[12px] leading-none [font-family:var(--w-font-mono)]">Campaign ID {id.slice(-10)}</Chip>
                 </div>
-                <div className="font-medium text-[13px] leading-none text-[var(--w-fg-neutral)]">{daysLine} · {progressLine}</div>
+                <div className="flex gap-2 font-medium text-[13px] leading-none text-[var(--w-fg-neutral)]"><span>{daysLine}</span><span>{progressLine}</span></div>
               </div>
             </div>
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -342,7 +342,7 @@ function CampaignDetailFlow() {
               <div style={{ width: 56, height: 56, borderRadius: "50%", background: "var(--w-primary-soft)", color: "var(--w-primary-press)", display: "grid", placeItems: "center" }}><Icon name="clock" size={24} /></div>
               <div className="font-bold text-[17px] leading-[1.3] text-[var(--w-fg-strong)]">아직 성과 데이터가 없어요</div>
               <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]" style={{ maxWidth: 400, lineHeight: 1.7 }}>
-                Meta가 광고를 검토·집계 준비 중이에요. 심사를 통과해 게재가 시작되고 노출이 쌓이면 여기에 표시돼요.<br />
+                Meta가 광고를 검토와 집계 준비 중이에요. 심사를 통과해 게재가 시작되고 노출이 쌓이면 여기에 표시돼요.<br />
                 <span style={{ color: "var(--w-fg-alternative)" }}>보통 수 분 ~ 수 시간 걸리고, 데이터는 몇 시간 단위로 갱신돼요.</span>
               </div>
             </Card>
@@ -397,7 +397,7 @@ function DetailBody({
   const verdict = !isPaused && !isIssue ? deriveVerdict(suggestions) : null;
   // Browse Mode 성과 나쁨 탭 — 지표 자체가 부진하므로 데이터 충분성과 무관하게 자동화 보류로 고정.
   const readiness = lowPerformance
-    ? { ready: false as const, reason: `노출 ${data.impressions.toLocaleString("ko-KR")}회 · 클릭 ${data.clicks.toLocaleString("ko-KR")}회 · CTR ${data.ctr.toFixed(2)}% — 클릭과 CTR이 낮아 자동 판단을 맡기기엔 성과가 아쉬워요.` }
+    ? { ready: false as const, reason: `노출 ${data.impressions.toLocaleString("ko-KR")}회에 클릭 ${data.clicks.toLocaleString("ko-KR")}회, CTR ${data.ctr.toFixed(2)}%예요. 클릭과 CTR이 낮아 자동 판단을 맡기기엔 성과가 아쉬워요.` }
     : assessAutomationReadiness(metrics, data.daily.length);
 
   return (
@@ -482,7 +482,7 @@ function DetailBody({
       <Card style={{ marginTop: 16, padding: 0, overflow: "hidden" }}>
         <div style={{ padding: "20px 22px 16px" }}>
           <h3 className="font-bold text-[17px] leading-[1.3] tracking-[-0.012em] text-[var(--w-fg-strong)] m-0" style={{ marginBottom: 4 }}>일별 상세</h3>
-          <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1" style={{ marginBottom: 0 }}>날짜별 핵심 지표 · 전일 대비 CTR 변화 포함</p>
+          <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)] mt-1" style={{ marginBottom: 0 }}>날짜별 핵심 지표와 전일 대비 CTR 변화를 보여 줘요</p>
         </div>
         <table className="w-full border-collapse">
           <thead>
@@ -510,7 +510,7 @@ function DetailBody({
             })}
           </tbody>
         </table>
-        <div style={{ padding: "12px 22px 18px" }}><span className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-alternative)]">Meta 인사이트 기준 · 데이터는 몇 시간 단위로 갱신돼요</span></div>
+        <div style={{ padding: "12px 22px 18px" }}><span className="font-medium text-[12px] leading-[1.5] text-[var(--w-fg-alternative)]">Meta 인사이트 기준이고 데이터는 몇 시간 단위로 갱신돼요</span></div>
       </Card>
     </>
   );
@@ -568,7 +568,7 @@ function AutomationReadinessCard({ readiness, autoPilot, lowPerformance }: { rea
       <Callout tone="positive">
         <Chip variant="live">자동 운영 중</Chip>
         <div className="font-bold text-[16px] leading-[1.3] text-[var(--w-fg-strong)]" style={{ marginTop: 10 }}>AI가 광고를 자동 운영하고 있어요</div>
-        <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]" style={{ margin: "8px 0 12px" }}>성과를 지켜보다 예산·게재를 자동으로 조정해요. 모든 조치는 알림으로 알려드려요.</p>
+        <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]" style={{ margin: "8px 0 12px" }}>성과를 지켜보다 예산과 게재를 자동으로 조정해요. 모든 조치는 알림으로 알려드려요.</p>
         {autoPilot.actions.length === 0 ? (
           <p className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-alternative)]" style={{ marginBottom: 14 }}>아직 조치 내역이 없어요 — 빨리감기로 시간을 넘기면 AI가 판단해요.</p>
         ) : (
@@ -576,7 +576,7 @@ function AutomationReadinessCard({ readiness, autoPilot, lowPerformance }: { rea
             {autoPilot.actions.slice().reverse().map((a, i) => (
               <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 7 }}>
                 <Icon name={ACTION_ICON[a.kind]} size={13} />
-                <span className="font-medium text-[13px] leading-[1.45] text-[var(--w-fg-neutral)]"><b className="text-[var(--w-fg-strong)]">{a.atDay}일차</b> · {a.detail}</span>
+                <span className="font-medium text-[13px] leading-[1.45] text-[var(--w-fg-neutral)]"><b className="text-[var(--w-fg-strong)]">{a.atDay}일차</b> {a.detail}</span>
               </div>
             ))}
           </div>
@@ -603,7 +603,7 @@ function AutomationReadinessCard({ readiness, autoPilot, lowPerformance }: { rea
     <div style={{ background: "var(--w-bg-alternative)", borderRadius: 12, padding: 18 }}>
       <Chip variant="neutral">{lowPerformance ? "지표 개선 먼저" : "아직 지표가 아쉬워요"}</Chip>
       <div className="font-bold text-[16px] leading-[1.3] text-[var(--w-fg-strong)]" style={{ marginTop: 10 }}>자동화 하기엔 지표가 아쉬워요</div>
-      <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]" style={{ margin: "8px 0" }}>{lowPerformance ? `${readiness.reason} 카피·타겟을 먼저 손보고 다시 살펴봐요.` : `부족: ${readiness.reason}. 데이터가 더 쌓이면 자동화를 제안해드릴게요.`}</p>
+      <p className="font-medium text-[13px] leading-[1.55] text-[var(--w-fg-neutral)]" style={{ margin: "8px 0" }}>{lowPerformance ? `${readiness.reason} 카피와 타겟을 먼저 손보고 다시 살펴봐요.` : `부족: ${readiness.reason}. 데이터가 더 쌓이면 자동화를 제안해드릴게요.`}</p>
     </div>
   );
 }
@@ -657,7 +657,7 @@ function fakePerfSuggestion(e: FakePerformanceEvidence): Suggestion {
     title: "가짜 성과 의심 — 클릭은 많은데 도착이 적어요",
     detail: [
       `CTR ${e.ctr.toFixed(2)}%로 좋아 보이지만, 링크 클릭의 ${e.dropRate}%가 페이지 도착 전에 이탈했어요 (도착률 ${e.landingRate}%).`,
-      `① 랜딩 페이지가 모바일에서 빠르게 뜨는지·링크가 올바른지 확인해보세요.`,
+      `① 랜딩 페이지가 모바일에서 빠르게 뜨는지, 링크가 올바른지 확인해보세요.`,
       `② 광고 메시지와 페이지 첫 화면의 메시지가 일치하는지 점검해보세요.`,
       `③ 클릭 후 이탈이 많다면 타겟을 더 정교하게 좁혀보세요.`,
     ],
@@ -735,7 +735,7 @@ function CampaignConfigurationTab({ c, isLoading, campaignId, onRefetch, isAbCam
     setSaving(true);
     try {
       await updateCampaignAdSet(campaignId, payload);
-      showToast("일정·예산을 수정했어요");
+      showToast("일정과 예산을 수정했어요");
       setEditingSchedule(false);
       onRefetch();
     } catch (e) {
@@ -813,7 +813,7 @@ function CampaignConfigurationTab({ c, isLoading, campaignId, onRefetch, isAbCam
     setSavingBid(true);
     try {
       await updateCampaignAdSet(campaignId, adSet);
-      showToast("입찰·배치를 수정했어요");
+      showToast("입찰과 배치를 수정했어요");
       setEditingBid(false);
       onRefetch();
     } catch (e) {
@@ -1030,7 +1030,7 @@ function CampaignConfigurationTab({ c, isLoading, campaignId, onRefetch, isAbCam
         </div>
 
         <hr className="h-px bg-[var(--w-line-alternative)] my-[18px] border-0" />
-        <SettingsSubhead title="일정 · 예산" action={!editingSchedule && c.status !== "ended" && (
+        <SettingsSubhead title="일정과 예산" action={!editingSchedule && c.status !== "ended" && (
           <Button variant="ghost" size="sm" type="button" onClick={openScheduleEdit}><Icon name="edit" size={13} /> 수정</Button>
         )} />
         <div style={{ marginTop: 14 }}>
@@ -1148,14 +1148,14 @@ function CampaignConfigurationTab({ c, isLoading, campaignId, onRefetch, isAbCam
         </div>
 
         <hr className="h-px bg-[var(--w-line-alternative)] my-[18px] border-0" />
-        <SettingsSubhead title="입찰 · 배치" action={!editingBid && c.status !== "ended" && (
+        <SettingsSubhead title="입찰과 배치" action={!editingBid && c.status !== "ended" && (
           <Button variant="ghost" size="sm" type="button" onClick={openBidEdit}><Icon name="edit" size={13} /> 수정</Button>
         )} />
         <div style={{ marginTop: 14 }}>
         {editingBid ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <Callout tone="cautionary" icon="warn" size="sm">
-              <span className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)]">입찰 전략·배치 변경은 성과 안정화 구간이 재시작될 수 있어요</span>
+              <span className="font-medium text-[12px] leading-[1.4] text-[var(--w-fg-neutral)]">입찰 전략과 배치 변경은 성과 안정화 구간이 재시작될 수 있어요</span>
             </Callout>
             <div>
               <div className="font-semibold text-[13px] leading-[1.3] text-[var(--w-fg-strong)]" style={{ marginBottom: 8 }}>입찰 전략</div>
@@ -1344,7 +1344,7 @@ function RelaunchConfirmModal({
         ) : (
           <div style={{ padding: "12px 16px", borderRadius: 10, background: "var(--w-bg-alternative)" }}>
             <div className="font-medium text-[13px] leading-[1.5] text-[var(--w-fg-neutral)]">
-              원본과 동일한 카피·이미지·타겟·예산으로 새 캠페인을 게재해요.
+              원본과 동일한 카피, 이미지, 타겟, 예산으로 새 캠페인을 게재해요.
             </div>
           </div>
         )}

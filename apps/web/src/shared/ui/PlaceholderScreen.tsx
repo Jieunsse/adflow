@@ -24,7 +24,7 @@ const ROUTE_META: Record<
   },
   members: {
     icon: "users",
-    title: "구성원 · 권한",
+    title: "구성원과 권한",
     desc: "팀 구성원을 초대하고 권한을 설정해요.",
   },
   settings: {

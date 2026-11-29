@@ -45,7 +45,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params;
   const session = await getServerSession(authOptions);
   if (!session || session.browseMode || !session.accessToken || !session.adAccountId || !session.pageId) {
-    return NextResponse.json({ error: "Meta 광고 계정·페이지 연결이 필요해요." }, { status: 409 });
+    return NextResponse.json({ error: "Meta 광고 계정과 페이지 연결이 필요해요." }, { status: 409 });
   }
   const existing = await tournamentStore.get(id);
   if (!existing || !(await isInMyWorkspace(req, id))) {
@@ -118,7 +118,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         // 멈춘 실험 다시 시작은 팀장·팀원·게재만 (정책서 9.6). 월 상한 멈춤 가능 여부는 서버가 판단한다.
         if (existing.stopReason && session.role !== "팀장" && session.role !== "팀원·게재") {
           return NextResponse.json(
-            { error: "다시 시작은 팀장과 팀원·게재만 할 수 있어요. 담당 팀장에게 요청해 주세요." },
+            { error: "다시 시작은 팀장과 게재 담당 팀원만 할 수 있어요. 담당 팀장에게 요청해 주세요." },
             { status: 403 },
           );
         }

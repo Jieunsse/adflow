@@ -21,7 +21,7 @@ export default function PortalReport() {
     <>
       <div>
         <h1 className="m-0 font-bold text-[24px] text-[var(--w-fg-strong)]">{r.kind === "weekly" ? "주간" : "월간"} 리포트</h1>
-        <p className="m-0 mt-1.5 font-medium text-[14px] text-[var(--w-fg-neutral)]">{r.rangeStart} ~ {r.rangeEnd} · 지난 기간과 비교 · 출처 Meta</p>
+        <p className="m-0 mt-1.5 font-medium text-[14px] text-[var(--w-fg-neutral)]">{r.rangeStart} ~ {r.rangeEnd} 기간을 지난 기간과 비교해요</p>
       </div>
       <section className="flex flex-col gap-3">
         <h2 className="m-0 font-bold text-[18px] text-[var(--w-fg-strong)]">성과</h2>
@@ -32,7 +32,7 @@ export default function PortalReport() {
               <Card key={m.key} className="p-4 flex flex-col gap-1">
                 <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">{m.label}</span>
                 <span className="font-bold text-[18px] text-[var(--w-fg-strong)]">{formatMetric(m, m.value)}</span>
-                <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">지난 기간 {formatMetric(m, m.previous)}{d != null ? ` · ${d >= 0 ? "+" : ""}${d.toFixed(0)}%` : ""}</span>
+                <span className="font-medium text-[12px] text-[var(--w-fg-neutral)]">지난 기간 {formatMetric(m, m.previous)}{d != null ? ` (${d >= 0 ? "+" : ""}${d.toFixed(0)}%)` : ""}</span>
               </Card>
             );
           })}

@@ -259,9 +259,9 @@ export function fromServerDecisions(decisions: ServerDecision[]): ActionItem[] {
     id: `srv-${d.key}`,
     priority: d.priority,
     accent: d.priority === 1 ? "negative" : "primary",
-    title: `${d.brandName} · ${d.title}`,
+    title: d.title,
     body: d.body,
-    stats: [],
+    stats: [{ label: "브랜드", value: d.brandName }],
     buttons: [
       { label: d.action, variant: d.priority === 1 ? "danger" : "primary", target: { kind: "link", href: d.link } },
       ...(d.priority === 1 ? [] : [{ label: "나중에", variant: "ghost" as const, target: { kind: "dismiss" as const, key: d.key } }]),

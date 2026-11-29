@@ -1,123 +1,73 @@
 # AI Agents Guide
 
-이 프로젝트의 **모든 AI 에이전트 행동 규칙** 이에요. Claude Code, Codex, 다른 어떤 AI 도구든 이 파일이 source-of-truth.
+이 프로젝트의 모든 AI 에이전트 행동 규칙이에요. Claude Code, Codex, GitHub에서 도는 에이전트 모두 이 파일을 따라요.
+도메인 용어는 [`GLOSSARY.md`](./GLOSSARY.md)의 말을 써요. 기준 축 리뷰는 이 파일과 [`CODING_STANDARDS.md`](./CODING_STANDARDS.md)를 봐요.
 
-## Design System (Wanted DS) — [ADR-049](./.document/adr/ADR-049-design-tokens-single-source.md)
+## 일하는 흐름
 
-`app/styles/design-system.css` 의 시맨틱 토큰·`w-*` 타입 스케일이 색·타이포의 **단일 소스**. 강제는 lint 아닌 **컨벤션**(이 문서) — 리뷰/에이전트가 잡는다.
+기획, 정책, 디자인은 `docs/planning/`과 피그마에서 정해요. 기능명세가 정해진 뒤부터 머지까지는 아래 순서예요.
 
-- 색은 토큰(`--w-*`)으로. **신규 코드에 raw hex/rgba 금지** (smell). 대응 토큰 없으면 _지어내지 말고_ 시맨틱 토큰을 신설(`-soft` 틴트·`green-700` 등 숫자 스케일 = 읽는 텍스트·`--w-focus-ring`·`--w-brand-facebook`).
-- 헤딩/캡션/오버라인 타이포는 `w-h1`~`w-h4`·`w-body`·`w-label`·`w-caption`·`w-overline` 클래스로. **임의 `text-[13.5px]` 같은 반픽셀/매직 사이즈 금지**.
-- 큰 텍스트가 전부 700이라 쉼이 없음 — **섹션 인트로·인사·빈상태·온보딩 헤드라인은 `w-display-editorial`**(36px/400, 라이트 편집체)로 700 디스플레이↔400 본문 사이 위계 쉼을 만든다. "강조해 외치는" 자리엔 그대로 `w-display-2`/`w-h1`.
-- **Radius = 표면 역할 신호** (canonical 스케일만, off-scale `[10px]`/`[14px]`/`[18px]` 금지 = `radius-12`/`16`/`20`으로 스냅):
-  - 마이크로 태그·인라인 → `radius-4` / 인풋·버튼·칩·선택셀 → `radius-8`
-  - **일반 카드·패널(기본) → `radius-12`** (기존 `[10px]` 다수가 여기로) / 쇼케이스·모달·강조 카드 → `radius-16`~`20`
-  - 히어로·프로모 큰 카드 → `radius-24` / pill·토글·아바타 → `radius-pill`
-- **Shadow = "떠 있는 층" 신호** (장식 금지·**인라인 `boxShadow` 금지**, 토큰만):
-  - 일반 카드 = **flat**(그림자 0, `--w-line-normal` 보더로) / sticky rail·핵심 요약 = `--w-shadow-card`
-  - 드롭다운·팝오버·토스트 = `--w-shadow-emphasize` / 모달·시트 = `--w-shadow-strong` (`--w-shadow-heavy`는 보류)
-- 마이그레이션은 점진 — 만지는 코드의 raw 값만 기회적 치환. `shared/ui` 는 근원이라 별도 1회 스윕 대상.
+1. **설계 세션**: 기능명세(`docs/planning/Features-adflow.md`)의 기능 번호 하나에 세션 하나. `grill-with-docs` → `to-spec`(부모 이슈, 제목에 기능 번호) → `to-tickets`(하위 이슈). 화면이 바뀌는 티켓은 「구현 대기」와 피그마 노드 링크, API·로직만 바뀌는 티켓은 「팩토리 구현」. API가 바뀌면 스펙에 `packages/contracts/openapi.json`의 바뀌는 부분을 적어요.
+2. **구현 세션**: 티켓 하나에 새 세션 하나. 티켓만 보고 시작해요. 아래 「테스트」 순서로 구현해요.
+3. **두 축 리뷰**: 맥락 없는 새 세션 둘이 따로 봐요. 기준 축은 이 파일과 `CODING_STANDARDS.md`, 스펙 축은 연결된 스펙 이슈와 대조해요. 그 뒤 PR을 열어요.
+4. **머지**: 사람이 「리뷰 위치」를 읽고 체크한 뒤 squash로 머지해요. 에이전트는 「읽고 이해함」 체크박스를 체크하지 않아요.
+5. **retro**: 사람이 연 구현 세션이 끝날 때 그 세션 안에서 해요. 기계적인 실수는 lint·CI 규칙으로, 판단이 필요한 것은 `CODING_STANDARDS.md`에 더해요.
 
-## 새 UI 부품 (shadcn/ui) — [`docs/planning/DesignSystem-adflow.md`](./docs/planning/DesignSystem-adflow.md)
+한 주 일정(월요일 `/triage`, 금요일 구조 점검과 리팩토링)과 결정 이유는 [`docs/engineering/matt-pocock-flow.md`](./docs/engineering/matt-pocock-flow.md)에 있어요.
 
-리브랜딩한 새 디자인 시스템은 shadcn/ui 위에 짓는다. 지금 화면의 Wanted 토큰(위 절)과 함께 있다가 화면을 옮길 때 바꾼다.
+## 테스트
 
-- 부품 추가는 `cd apps/web && pnpm dlx shadcn@latest add <이름>` → `src/shared/ui/kit/`(소문자 파일). `src/shared/ui/*.tsx`(대문자)는 기존 Wanted 부품.
-- 추가한 직후 피그마 Components 페이지와 맞춘다. **모서리**: 태그 `rounded`(4) · 버튼·입력 `rounded-lg`(8) · 카드 `rounded-xl`(12) · 창 `rounded-2xl`(16). shadcn 기본 `rounded-md`는 바꾼다 (Tailwind 기본 단계를 일부러 그대로 둠). **그림자**는 떠 있는 층에만. **버튼** 높이 44/32.
-- 색은 shadcn 색 클래스(`bg-primary`, `text-muted-foreground`, `bg-status-<blocked|waiting|progress|done|quiet>-bg` 등). 값의 단일 소스는 `app/styles/shadcn.css`.
-- 색 변수는 `.adflow` 안에만 있다(레거시 `:root`의 `--border`·`--accent`와 이름이 겹침). 포털을 쓰는 부품(Dialog·Popover·Select 등)은 `container`를 `.adflow`로 준다 — `src/shared/ui/Dialog.tsx`의 `adflowContainer` 참고.
-- 아이콘은 `lucide-react`(기존 `Icon.tsx`와 같은 모양).
+동작이 바뀌는 티켓은 테스트를 먼저 써요([ADR-0001](./docs/adr/0001-test-first-at-the-highest-boundary.md)).
 
-## UX 라이팅 (서비스 문구) — [`.document/UX-WRITING.md`](./.document/UX-WRITING.md)
+1. **경계 목록**: 이 티켓에서 틀리면 안 되는 것(보안, 동시성, 트랜잭션, Meta API 실패, 예산과 상한)을 「어느 경계에서 무엇을 확인할지」 목록으로 적고 구현 전에 확인받아요.
+2. **한 사이클씩**: 테스트 하나를 쓰고 실패를 확인한 뒤 통과할 만큼만 구현해요. 사이클마다 결과를 보고에 한 줄씩 남겨요.
+3. **바꾼 모듈 검사**: 묻지 않고 돌려요. web은 `pnpm exec tsc --noEmit`, 바꾼 파일의 `pnpm exec vitest run <경로>`, `pnpm lint`. api는 `./gradlew test`. 전체 테스트와 `integrationTest`는 CI가 돌려요.
 
-유저에게 보이는 **화면 문구**(버튼·안내·빈상태·에러·툴팁)는 `.document/UX-WRITING.md` 를 따른다. 디자인 토큰과 같은 결의 **컨벤션**(lint 아닌 리뷰/에이전트 강제).
+- 경계는 단위(Vitest·JUnit), 통합(Testcontainers), E2E(Playwright) 중 가장 높은 하나를 골라요. web은 화면 위젯·라우트 핸들러, api는 컨트롤러·서비스예요. 낮은 경계는 그곳에서만 드러나는 실패일 때만 더해요.
+- 테스트는 레포 방식대로 둬요: Vitest는 모듈 옆 `*.test.ts`, JUnit은 H2, 통합은 `src/integrationTest`, E2E는 `apps/web/e2e`.
+- 기대값은 정해진 숫자, 골든 픽스처, 정책서에서 가져와요.
+- 이미 통과한 테스트가 틀렸다고 보이면 고치지 말고 멈추고 보고해요.
+- 금지하는 테스트 세 가지는 `CODING_STANDARDS.md` 1절에 있어요.
+- ponytail은 구현 코드의 양만 정해요. 테스트 개수와 종류는 경계 목록이 정해요. ponytail의 assert 자체 점검은 쓰지 않아요.
 
-- 하우스 보이스 = **해요체**. 명령형(`-하세요`)·명사 종결(`필드 없음`) 금지.
-- 에러는 막다른 길이 아니라 길 안내 — `무엇이/왜 안 됐고/다음에 뭘`. `오류 발생` 단독 금지.
-- 버튼은 동사 1개(`둘러보기`·`추가하기`). 도메인 용어는 `CONTEXT.md` 캐논대로(화면 표기 평이화는 코드 어휘 불변).
-- 광고 카피(최종 고객 대상)는 이 규칙 밖 — Brand Profile 스타일·ADR-029·ADR-031 을 따른다.
-- **화면 문구에 가운뎃점(`·`, `⋅`) 금지.** 두 정보를 엮지 말고 핵심 하나만 남기거나, 한 문장으로 쓰거나, 요소를 나눈다. `근거:`·`목표:` 같은 분류 앞머리도 붙이지 않는다. 상태·역할·값은 칩으로 보여 준다. 위치 표시는 `›` 경로를 쓴다. 값으로 쓰이는 문자열(역할 값 `팀원·게재` 등)은 그대로 두고 화면 표시만 바꾼다 — `docs/planning/DesignSystem-adflow.md` 13.20절.
-
-## 절대 규칙 (negative-phrased)
+## 절대 규칙
 
 - DO NOT `.env.local` 커밋 (`.gitignore` 막혀있지만 force-add 도 금지).
 - DO NOT 사용자 동의 없이 destructive git (`reset --hard`, `push --force`, `branch -D`).
 - DO NOT 새 패키지 사용자 확인 없이 설치. 패키지 관리자는 pnpm (`npm install` 금지 — `package-lock.json` 이 다시 생긴다).
 - DO NOT 코드가 스스로 설명하는 내용을 주석으로 반복. 주석은 "왜"가 비자명할 때만 (숨은 제약·workaround·놀라운 동작).
 - DO NOT `Co-Authored-By:` 형식의 트레일러를 커밋 메시지에 포함하지 말 것.
+- 레포와 이슈는 공개예요. 고객사 이름, 계약 조건, 광고 계정 번호는 이슈·PR·커밋·문서에 적지 않아요.
 
-## Meta 앱 BYOA (Bring Your Own App)
+## 브랜치와 제목
 
-납품 모델 — 각 고객사가 자기 Meta 앱을 직접 소유. AdFlow 는 자격증명을 env 또는 마법사로 받아요.
+- 브랜치: `<종류>/<이슈 번호>-<영어 설명>` (예: `fix/42-launch-approval-limit`). `docs`·`chore`·`ci`·`build`·`style`은 이슈 번호를 빼도 돼요. 이슈 없이 여는 자동 PR은 `<종류>/auto-<설명>`.
+- 커밋·PR 제목: `<종류>(<영역>): <한글 설명>`. PR 제목은 첫 커밋 제목과 같은 형식이에요.
+- 종류: `feat` `fix` `refactor` `perf` `test` `docs` `style` `build` `ci` `chore` `revert`. 화면 모양이 바뀌면 `style`이 아니라 `fix`나 `feat`이에요. `style`은 포매팅만 바꿀 때예요.
+- 영역: `experiment` `launch` `learning` `plan` `report` `today` `notification` `brand` `client` `portal` `workspace` `auth` `meta` `design` `legacy` `infra` `ci`. 코드 폴더가 옛 이름이어도 영역은 이 이름이에요. 각 영역의 범위는 [`docs/engineering/github-conventions.md`](./docs/engineering/github-conventions.md) 「영역」에 있어요.
 
-- 자격증명 저장: `lib/meta-credentials.ts` (server-side only). 우선순위: 로컬 암호화 파일(`.adflow/`) > `META_CLIENT_ID/SECRET` env 폴백.
-- 마법사 진입점: `/install` (Phase A: 즉시 셋업, Phase B: App Review). 자격증명 없으면 `middleware.ts` 가 강제 리디렉트.
-- 권한: 첫 셋업은 누구나, 자격증명 교체·삭제는 팀장만. 변경 이력은 audit log 자동 기록.
-- NextAuth: 14곳에서 import 하는 `authOptions` 는 정적(Facebook provider 없음, 세션 검증용). `app/api/auth/[...nextauth]/route.ts` 만 `getAuthOptionsForNextAuth()` 로 동적 빌드 — 자격증명 교체 시 5분 캐시 후 자동 반영.
+## PR 본문
 
-## Pull Request body 형식
+`.github/pull_request_template.md`의 칸을 그대로 채워요. `pr-rules` 검사가 칸, 요약 문장 수, 리뷰 위치, 금지어, 스크린샷을 봐요.
 
-`gh pr create` body 는 아래 구조를 사용한다. `## Summary` 아래를 `[ 주제 ]` 섹션으로 그룹핑.
+- `pr` 스킬의 그림은 요약 아래, 전후 증거는 검증과 스크린샷, 머지 위험(되돌릴 수 있는지, 영향 범위)은 롤백과 리뷰 위치에 넣어요.
+- 리뷰 위치에 넣을 곳은 `CODING_STANDARDS.md` 2절이에요.
+- 문장의 주어는 사람(마케터, 고객사)으로, 그 사람이 겪는 일(화면, 오류, 기다리는 시간)로 써요.
 
-```
-## Summary
+## 화면 작업
 
-[ 주제1 ]
-
-- 세부 항목 1
-- 세부 항목 2
-
-[ 주제2 ]
-
-- 세부 항목 1
-- 세부 항목 2
-
-## Test plan
-- [ ] 확인 항목
-```
-
-- `[ 주제 ]` = 변경 도메인/컴포넌트 단위로 묶기 (예: `[ 댓글 관리 페이지 ]`, `[ comments lib ]`, `[ 사이드바 ]`).
-- 항목은 간결하게, 완전한 문장 불필요.
-- `--assignee @me` + type→라벨 자동 적용 (`feat`→`enhancement`, `fix`→`bug`, `docs`→`documentation`).
-
-## Commit messages
-
-형식: `type(scope): 한국어 설명`. 풀 템플릿은 [.gitmessage](./.gitmessage) (이미 `commit.template` 로 등록됨, `git commit` 시 자동 로드).
-
-- type: `feat` / `fix` / `refactor` / `style` / `test` / `docs` / `chore`.
-- scope (선택): 변경 도메인 — `instagram`, `campaigns`, `launch-step`, `ui`, `billing` 등.
-- 여러 항목 = `·`, 서브 설명 = `—`.
-- 본문/푸터에 `Co-Authored-By:` 트레일러 금지 (위 §"절대 규칙" 참고).
-- 예시:
-  - `feat(campaigns): Edit Campaign 인라인 모달 4종 구현`
-  - `feat(ab-test): 헤드라인 후보 선택 · AI 생성 패널 — STEP 02 연동`
-
-## Testing
-
-회귀 안전망 목적의 단위 테스트만. 자세한 결정은 [ADR-002](./.document/adr/ADR-002-testing-strategy.md).
-
-- 도구: Vitest. 위치: co-located `*.test.ts` (모듈 옆).
-- 스킬 정렬: **외부 인터페이스만** 테스트. internal seam (file-local 함수) 은 export 하지 말고 외부 인터페이스 + fetch/IO stub 으로 우회 검증.
-- 새 deep module / pure fn 추출 시 — `*.test.ts` 후보를 같이 제안. 판단 기준: 조건 분기 ≥2 / 외부 입력→내부 결정 매핑 / 한 줄 setter 아님 — 셋 중 둘 이상이면 권장.
-- `pnpm test` 는 사용자가 의식적으로 실행. AI 는 묻기 전 자동 실행 금지 (위 §"DO NOT 빌드/타입/린트" 와 동일).
+`apps/web` 작업은 [apps/web/AGENTS.md](./apps/web/AGENTS.md)를 먼저 읽어요. 디자인 토큰, 새 UI 부품, 화면 문구, Meta 코드 위치가 거기 있어요. 디자인 규칙 중 raw 색, 임의 글자 크기, 단계 밖 둥글기, 인라인 그림자는 lint가 막아요.
 
 ## Agent skills
 
-### Frontend
-
-`apps/web` 작업은 [apps/web/AGENTS.md](./apps/web/AGENTS.md)와 [프론트엔드 개발 가이드](./docs/engineering/frontend-guidelines.md)를 먼저 읽는다. Next.js App Router, 얇은 FSD 경계, Vercel React 성능 규칙의 적용 기준을 이 문서들이 정의한다.
-
 ### Issue tracker
 
-이슈는 `.scratch/<feature>/` 아래 로컬 마크다운 파일로 관리해요. `.document/agents/issue-tracker.md` 참고.
+이슈와 스펙은 GitHub Issues(`Jieunsse/adflow`)에 있어요. 양식, 브랜치, 칸반 규칙은 `docs/engineering/github-conventions.md`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-기본 라벨 사용 (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). `.document/agents/triage-labels.md` 참고.
+상태 라벨은 검토 대기, 정보 필요, 팩토리 구현, 구현 대기, 취소예요. 맷 포콕 역할 이름과의 대응은 `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-단일 컨텍스트: `.document/CONTEXT.md` + `.document/adr/` 하나. `.document/agents/domain.md` 참고.
-
-**`.document/` 는 git 에 없다** — `.gitignore` 로 막힌 로컬 전용 문서다(1인 개발이라 의도된 배치).
-클론에는 따라오지 않으므로, 없으면 "지워졌다"가 아니라 "이 체크아웃에 없다"로 읽어라.
+single-context: 루트 `GLOSSARY.md`와 `docs/adr/`. See `docs/agents/domain.md`.

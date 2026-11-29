@@ -24,6 +24,31 @@ const config = [
       globals: { ...globals.node },
     },
   },
+  {
+    // 디자인 규칙 중 기계로 잡을 수 있는 네 가지. 지금 위반은 eslint-suppressions.json 기준선에 두고 줄여 간다
+    // (docs/engineering/matt-pocock-flow.md 5절).
+    files: ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": ["error", ...designRules()],
+    },
+  },
 ];
+
+function designRules() {
+  const color = /#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3}(?:[0-9a-fA-F]{2})?)?\b|rgba?\(/;
+  const fontSize = /\btext-\[\d+(?:\.\d+)?(?:px|rem)\]/;
+  const radius = /\brounded(?:-[trblse]{1,2})?-\[[^\]]+\]/;
+  const both = (re, message) => [
+    { selector: `Literal[value=${re}]`, message },
+    { selector: `TemplateElement[value.raw=${re}]`, message },
+  ];
+  return [
+    ...both(color, "색은 토큰(`--w-*`, shadcn 색 클래스)으로 써요. raw hex·rgba 는 쓰지 않아요."),
+    ...both(fontSize, "글자 크기는 타입 스케일 클래스(`w-h1`~`w-caption`)로 써요. `text-[13.5px]` 같은 임의 크기는 쓰지 않아요."),
+    ...both(radius, "둥글기는 단계 안의 값(`rounded`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, 토큰)으로 써요."),
+    { selector: "Property[key.name='boxShadow']", message: "그림자는 토큰(`--w-shadow-*`)으로 써요. 인라인 boxShadow 는 쓰지 않아요." },
+  ];
+}
 
 export default config;

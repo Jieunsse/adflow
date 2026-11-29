@@ -1,0 +1,52 @@
+name: 버그
+description: 동작이 구현 의도와 달라요
+labels: ["버그"]
+body:
+  - type: markdown
+    attributes:
+      value: 공개 레포예요. 고객사 이름, 계약 조건, 광고 계정 번호는 적지 않아요. 원인은 몰라도 괜찮아요.
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 순서
+      placeholder: |
+        1. 팀원 계정으로 로그인해요
+        2. 실험 상세에서 「게재 요청」을 눌러요
+    validations:
+      required: true
+  - type: textarea
+    id: intended
+    attributes:
+      label: 구현 의도
+      placeholder: 게재 요청이 승인 대기 목록에 올라가요.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과
+      placeholder: 「권한이 없어요」 오류가 떠요.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 위치
+      description: 화면 주소나 API 경로
+      placeholder: /ab-tests/123
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 로그·스크린샷
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 우선순위
+      options:
+        - 긴급
+        - 높음
+        - 보통
+    validations:
+      required: true

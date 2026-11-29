@@ -22,7 +22,45 @@
 - 상태로부터 다시 계산할 수 있는 값은 `useEffect`와 별도 state로 복제하지 않는다. `useMemo`, `useCallback`, `memo`는 측정되거나 명확한 비용이 있을 때만 쓴다.
 - URL로 공유·복원되어야 하는 화면 상태는 가능한 경우 query string과 링크로 표현한다.
 - 입력 검증, 접근성, 오류 처리, 데이터 손실 방지 같은 안전장치는 성능 단순화보다 우선한다.
-- 화면 문구는 루트 규칙과 `.document/UX-WRITING.md`의 해요체를 따른다. 색·타이포·radius·shadow는 기존 디자인 토큰을 재사용한다.
+- 화면 문구는 아래 「화면 문구」를 따른다. 색·타이포·radius·shadow는 기존 디자인 토큰을 재사용한다.
+
+## 디자인 토큰 (Wanted, 옛 화면)
+
+`app/styles/design-system.css`의 시맨틱 토큰과 `w-*` 타입 스케일이 옛 화면의 색·글자 원본이다. raw 색, 임의 글자 크기, 단계 밖 둥글기, 인라인 `boxShadow`는 lint가 막고, 둥글기·그림자를 표면 역할에 맞게 골랐는지는 루트 `CODING_STANDARDS.md` 3절이 정한다.
+
+- 색은 `--w-*` 토큰으로 쓴다. 맞는 토큰이 없으면 시맨틱 토큰을 새로 만든다(`-soft` 틴트, `green-700` 같은 숫자 단계는 읽는 글자용, `--w-focus-ring`, `--w-brand-facebook`).
+- 글자는 `w-h1`~`w-h4`, `w-body`, `w-label`, `w-caption`, `w-overline` 클래스로 쓴다.
+- 섹션 인트로, 인사, 빈 상태, 온보딩 헤드라인은 `w-display-editorial`(36px/400)로 700 제목과 400 본문 사이에 쉼을 만든다. 강조해서 외치는 자리는 `w-display-2`나 `w-h1`을 쓴다.
+- 옮기기는 점진적이다. 만지는 코드의 raw 값만 바꾼다.
+
+## 새 UI 부품 (shadcn/ui) — [`docs/planning/DesignSystem-adflow.md`](../../docs/planning/DesignSystem-adflow.md)
+
+리브랜딩한 새 디자인 시스템은 shadcn/ui 위에 짓는다. 옛 Wanted 토큰과 함께 있다가 화면을 옮길 때 바꾼다.
+
+- 부품 추가는 `pnpm dlx shadcn@latest add <이름>` → `src/shared/ui/kit/`(소문자 파일). `src/shared/ui/*.tsx`(대문자)는 기존 Wanted 부품이다.
+- 추가한 직후 피그마 Components 페이지와 맞춘다. 모서리: 태그 `rounded`(4), 버튼·입력 `rounded-lg`(8), 카드 `rounded-xl`(12), 창 `rounded-2xl`(16). shadcn 기본 `rounded-md`는 바꾼다. 그림자는 떠 있는 층에만 쓴다. 버튼 높이는 44/32.
+- 색은 shadcn 색 클래스(`bg-primary`, `text-muted-foreground`, `bg-status-<blocked|waiting|progress|done|quiet>-bg` 등)로 쓴다. 값의 원본은 `app/styles/shadcn.css`.
+- 색 변수는 `.adflow` 안에만 있다(레거시 `:root`의 `--border`·`--accent`와 이름이 겹친다). 포털을 쓰는 부품(Dialog, Popover, Select 등)은 `container`를 `.adflow`로 준다. `src/shared/ui/Dialog.tsx`의 `adflowContainer`를 본다.
+- 아이콘은 `lucide-react`.
+
+## 화면 문구
+
+버튼, 안내, 빈 상태, 오류, 툴팁처럼 사용자에게 보이는 문구의 규칙이다. 화면별 예시는 `docs/planning/Design-adflow.md`가 맡는다.
+
+- 해요체로 쓴다. 명령형(`-하세요`)과 명사 종결(`필드 없음`)은 쓰지 않는다.
+- 오류는 무엇이 안 됐고, 왜 안 됐고, 다음에 무엇을 하면 되는지 쓴다.
+- 버튼은 동사 하나(`둘러보기`, `추가하기`).
+- 도메인 용어는 루트 `GLOSSARY.md`의 말을 쓴다. 화면 표기를 쉽게 바꿔도 코드 이름은 그대로 둔다.
+- 가운뎃점(`·`, `⋅`)으로 두 정보를 잇지 않는다. 핵심 하나만 남기거나, 한 문장으로 쓰거나, 요소를 나눈다. `근거:`·`목표:` 같은 분류 앞머리도 붙이지 않는다. 상태, 역할, 값은 칩으로 보여 준다. 위치는 `›` 경로로 쓴다. 값으로 쓰이는 문자열(역할 값 `팀원·게재` 등)은 그대로 두고 화면 표시만 바꾼다(DesignSystem 13.20절).
+- 광고 카피(최종 고객이 보는 글)는 이 규칙 밖이다. 정책서 6·7절(브랜드 프로필, 브랜드 규칙)을 따른다.
+
+## Meta 앱 연결 코드 위치
+
+규칙은 정책서 4.1절이다. 코드 위치만 적는다.
+
+- 자격증명: `lib/meta-credentials.ts`(서버 전용).
+- 자격증명이 없을 때 설치 화면(`/install`)으로 보내는 곳: `proxy.ts`.
+- 로그인 설정을 동적으로 만드는 곳은 `app/api/auth/[...nextauth]/route.ts` 하나뿐이다. 다른 곳에서 import하는 `authOptions`는 정적이다.
 
 ## 공통 UI 규칙
 

@@ -1,0 +1,15 @@
+웹:
+  - changed-files:
+      - any-glob-to-any-file: apps/web/**
+API:
+  - changed-files:
+      - any-glob-to-any-file: apps/api/**
+계약:
+  - changed-files:
+      - any-glob-to-any-file: packages/contracts/**
+인프라:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", docker-compose.yml, vercel.json]
+문서:
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "**/*.md"]

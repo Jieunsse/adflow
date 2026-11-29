@@ -1,0 +1,74 @@
+name: 기능·개선
+description: 새 기능이나 지금 기능의 개선
+labels: ["기능"]
+body:
+  - type: markdown
+    attributes:
+      value: 공개 레포예요. 고객사 이름, 계약 조건, 광고 계정 번호는 적지 않아요.
+  - type: textarea
+    id: problem
+    attributes:
+      label: 현재 문제
+      description: 누가 어떤 화면에서 무엇이 불편한지 적어요.
+      placeholder: 담당 직원이 실험 상세에서 판정까지 남은 노출 수를 알 수 없어요.
+    validations:
+      required: true
+  - type: textarea
+    id: cause
+    attributes:
+      label: 원인
+      description: 코드나 설정의 위치를 적어요. 모르면 「모름」이라고 적어요.
+      placeholder: "`apps/web/src/widgets/round-status` 가 노출 부족 값을 받지 않아요."
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표
+      placeholder: 판정 불가 실험에서 모자란 노출 수를 보여 줘요.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 조건
+      description: 확인할 수 있는 결과로 적어요.
+      placeholder: |
+        - 노출이 모자라면 「판정까지 노출 N회 남았어요」가 보여요
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 제외 범위
+      placeholder: 기간 늘리기 버튼은 이번에 하지 않아요.
+  - type: dropdown
+    id: area
+    attributes:
+      label: 영역
+      options:
+        - experiment
+        - launch
+        - learning
+        - plan
+        - report
+        - today
+        - notification
+        - brand
+        - client
+        - portal
+        - workspace
+        - auth
+        - meta
+        - design
+        - legacy
+        - infra
+        - ci
+    validations:
+      required: true
+  - type: input
+    id: policy
+    attributes:
+      label: 관련 정책
+      description: "`docs/planning/` 문서와 절 번호"
+      placeholder: 기능명세 3절, 정책서 15.1절

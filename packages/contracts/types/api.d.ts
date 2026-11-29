@@ -804,6 +804,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/internal/diagnosis-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/internal/cron-runs": {
         parameters: {
             query?: never;
@@ -957,7 +973,7 @@ export interface paths {
         };
         get: operations["list_16"];
         put?: never;
-        post: operations["create_1"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2383,6 +2399,19 @@ export interface components {
             text?: string;
             attachmentUrl?: string;
             createdAt: string;
+        };
+        Request: {
+            name?: string;
+            phone?: string;
+            brand?: string;
+            email?: string;
+            monthlySpend?: string;
+            ranMetaAds?: boolean;
+            message?: string;
+            agreePrivacy?: boolean;
+            utmSource?: string;
+            utmMedium?: string;
+            utmCampaign?: string;
         };
         CronRun: {
             job?: string;
@@ -5065,6 +5094,32 @@ export interface operations {
             };
         };
     };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Request"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+        };
+    };
     record: {
         parameters: {
             query?: never;
@@ -5327,7 +5382,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;

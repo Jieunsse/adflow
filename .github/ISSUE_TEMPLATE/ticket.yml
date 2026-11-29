@@ -1,0 +1,46 @@
+name: 티켓
+description: 기능 이슈를 나눈 구현 단위 하나
+body:
+  - type: markdown
+    attributes:
+      value: 상위 기능 이슈의 하위 이슈로 연결해요. 먼저 끝나야 하는 티켓은 GitHub의 blocking 연결로 표시해요.
+  - type: input
+    id: parent
+    attributes:
+      label: 상위 이슈
+      placeholder: "#12"
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: 작업 내용
+      description: 화면이 바뀌면 피그마 노드 링크를 적어요. API가 바뀌면 `packages/contracts/openapi.json`의 바뀌는 부분을 적어요.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: 테스트 항목
+      description: 그대로 테스트 이름이 되고, PR의 테스트 항목에 다시 나와요.
+      placeholder: |
+        - 노출이 모자라면 남은 노출 수를 보여 준다
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: 테스트 방법
+      description: 어느 경계(단위, 통합, E2E)에서 확인하는지 적어요.
+      placeholder: 화면 위젯 테스트(Vitest)
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: 수정 파일
+  - type: input
+    id: blocked-by
+    attributes:
+      label: 선행 이슈
+      placeholder: "#13"

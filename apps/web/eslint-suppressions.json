@@ -1,35 +1,151 @@
 {
+  "app/(workspace)/ab-tests/[id]/creative/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 16
+    }
+  },
+  "app/(workspace)/ab-tests/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 72
+    }
+  },
   "app/(workspace)/ab-tests/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 67
+    },
     "react-hooks/static-components": {
       "count": 7
     }
   },
+  "app/(workspace)/analysis/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "app/(workspace)/approvals/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 17
+    }
+  },
+  "app/(workspace)/billing/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
   "app/(workspace)/brand-profile/[id]/edit/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
   "app/(workspace)/brand-profile/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
+  "app/(workspace)/brand-profile/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 24
+    }
+  },
   "app/(workspace)/campaigns/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 110
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
   "app/(workspace)/campaigns/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 58
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "app/(workspace)/clients/[id]/DiagnosisTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "app/(workspace)/clients/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 18
+    }
+  },
+  "app/(workspace)/clients/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "app/(workspace)/clients/time/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "app/(workspace)/connect/ConnectionManager.tsx": {
+    "no-restricted-syntax": {
+      "count": 111
+    }
+  },
   "app/(workspace)/create/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    },
     "react-hooks/set-state-in-effect": {
       "count": 7
     }
   },
+  "app/(workspace)/creators/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "app/(workspace)/creators/campaigns/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 26
+    }
+  },
+  "app/(workspace)/creators/campaigns/new/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "app/(workspace)/creators/campaigns/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "app/(workspace)/creators/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "app/(workspace)/dashboard/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "app/(workspace)/facebook/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "app/(workspace)/facebook/posts/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
   "app/(workspace)/instagram/comments/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 44
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     },
@@ -37,7 +153,15 @@
       "count": 4
     }
   },
+  "app/(workspace)/instagram/layout.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
   "app/(workspace)/instagram/posts/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 53
+    },
     "react-hooks/preserve-manual-memoization": {
       "count": 1
     },
@@ -45,12 +169,63 @@
       "count": 3
     }
   },
+  "app/(workspace)/learnings/LearningDetailPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "app/(workspace)/learnings/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
   "app/(workspace)/library/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 39
+    },
     "react-hooks/purity": {
       "count": 1
     }
   },
+  "app/(workspace)/members/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 34
+    }
+  },
+  "app/(workspace)/plans/[brandId]/[month]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "app/(workspace)/plans/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "app/(workspace)/reports/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "app/(workspace)/settings/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 51
+    }
+  },
+  "app/diagnosis/DiagnosisForm.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "app/install/layout.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "app/install/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 47
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     },
@@ -58,14 +233,125 @@
       "count": 14
     }
   },
+  "app/invite/[token]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "app/login/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
   "app/onboarding/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "app/opengraph-image.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "app/portal/PortalNav.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "app/portal/experiments/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "app/portal/learnings/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "app/portal/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
+    }
+  },
+  "app/portal/plans/[month]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "app/portal/reports/[id]/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "app/portal/reports/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "app/portal/settings/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "app/privacy/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "app/reset-password/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "app/setup/layout.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
   "app/setup/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 17
+    },
     "react-hooks/immutability": {
       "count": 1
+    }
+  },
+  "app/signup/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "app/terms/page.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/entities/ab-test/tournament/ui/ledger-view.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/entities/ab-test/tournament/ui/viz.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/entities/creative/overlay-renderer.ts": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/entities/creative/ui/SelectedGoalCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/entities/history/ui/PastAdsPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
     }
   },
   "src/features/brand-profile/model/useBrandProfileStorage.ts": {
@@ -73,29 +359,189 @@
       "count": 1
     }
   },
+  "src/features/brand-profile/ui/BrandConnectionTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 17
+    }
+  },
+  "src/features/brand-profile/ui/BrandManagerTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
   "src/features/brand-profile/ui/BrandProfilePickerModal.tsx": {
     "@next/next/no-html-link-for-pages": {
       "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/features/brand-profile/ui/CopyReferenceSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/features/brand-profile/ui/EmptyCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/features/brand-profile/ui/IgImportModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/features/brand-profile/ui/LearningSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 19
     }
   },
   "src/features/brand-profile/ui/NotionImportModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "src/features/brand-profile/ui/Panel.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/features/brand-profile/ui/PersonaCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/features/brand-profile/ui/PersonaEditModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 26
     }
   },
   "src/features/brand-profile/ui/PersonaQuickCreateModal.tsx": {
     "@next/next/no-html-link-for-pages": {
       "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/features/brand-profile/ui/ProductEditModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/features/brand-profile/ui/ReferenceMaterialsTab.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/features/brand-profile/ui/SectionHead.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/features/brand-profile/ui/StatTile.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/features/brand-profile/ui/StyleSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
     }
   },
   "src/features/channel-suggestion-action/AiDraftModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "src/features/client-auth/ui.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/features/creator-pipeline/ContentGuidelineModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
   "src/features/creator-pipeline/OutreachDraftModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
+    }
+  },
+  "src/features/creator-pipeline/PerformanceInputModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/features/creator-pipeline/PipelineBoard.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/features/creator-pipeline/RankingPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/features/creator-pipeline/SettleConfirmModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/features/creator-registry/CreatorCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/features/creator-registry/CreatorEditModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/features/goal/ui/BackcastPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 17
+    }
+  },
+  "src/features/goal/ui/GoalListCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/features/goal/ui/GoalProgressBadge.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/features/goal/ui/GoalTracker.tsx": {
+    "no-restricted-syntax": {
+      "count": 22
+    }
+  },
+  "src/features/goal/ui/GoalWizard.tsx": {
+    "no-restricted-syntax": {
+      "count": 50
+    }
+  },
+  "src/features/sop/ui/SopCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/features/sop/ui/SopEditModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 37
     }
   },
   "src/shared/lib/notifications.ts": {
@@ -118,8 +564,136 @@
       "count": 1
     }
   },
+  "src/shared/ui/AgeRange.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/Button.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/shared/ui/Callout.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/Card.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/shared/ui/Checkbox.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/shared/ui/Chip.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
   "src/shared/ui/DatePicker.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    },
     "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/shared/ui/Dialog.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/ErrorState.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/FormField.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/IdField.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/shared/ui/IgPostPreview.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/shared/ui/LogoutButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/NotificationBell.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/shared/ui/PrototypeSwitcher.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/shared/ui/SegControl.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/shared/ui/Select.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/SpendPerfFlowCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/shared/ui/Toast.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/shared/ui/kit/calendar.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/shared/ui/primitives.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/action-queue/BrandTable.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/widgets/action-queue/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/widgets/billing-alert/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/business-portfolio/ChannelInsights.tsx": {
+    "no-restricted-syntax": {
+      "count": 16
+    }
+  },
+  "src/widgets/business-portfolio/CompareBar.tsx": {
+    "no-restricted-syntax": {
       "count": 1
     }
   },
@@ -131,14 +705,83 @@
   "src/widgets/business-portfolio/MessagesPermissionBanner.tsx": {
     "@next/next/no-html-link-for-pages": {
       "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/widgets/business-portfolio/Partnerships.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
     }
   },
   "src/widgets/business-portfolio/PromotedContent.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    },
     "react/no-unescaped-entities": {
       "count": 2
     }
   },
+  "src/widgets/business-portfolio/Reels.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/business-portfolio/Stories.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/widgets/business-portfolio/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/widgets/create-flow/AdMockup.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "src/widgets/create-flow/BriefStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 37
+    }
+  },
+  "src/widgets/create-flow/CompareStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/widgets/create-flow/ConditionRail.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/widgets/create-flow/CreateFlowProgress.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/widgets/create-flow/GeneratingPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/widgets/create-flow/ImageConceptStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 20
+    }
+  },
+  "src/widgets/create-flow/RefineStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 21
+    }
+  },
   "src/widgets/create-flow/TextOverlayEditor.tsx": {
+    "no-restricted-syntax": {
+      "count": 17
+    },
     "react-hooks/immutability": {
       "count": 1
     },
@@ -146,27 +789,277 @@
       "count": 1
     }
   },
+  "src/widgets/create-flow/parts.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/widgets/creative-review/ApprovalDetail.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/widgets/creative-review/CreativePreview.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/widgets/creative-review/RuleResult.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/widgets/dashboard-hero/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/widgets/evidence-rail/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/widgets/experiment-bands/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/widgets/facebook/PageSwitcher.tsx": {
+    "no-restricted-syntax": {
+      "count": 9
+    }
+  },
+  "src/widgets/launch-step/ABCreativeKnob.tsx": {
+    "no-restricted-syntax": {
+      "count": 22
+    }
+  },
+  "src/widgets/launch-step/AudienceKnob.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/launch-step/AutoRelaunchToggle.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/launch-step/BidStrategyKnob.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/widgets/launch-step/BoostPostFlow.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "src/widgets/launch-step/BoostPostKnob.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/widgets/launch-step/BudgetScheduleStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/widgets/launch-step/CallScheduleSection.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/widgets/launch-step/CampaignSkeletonSuccessCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/widgets/launch-step/ConfirmStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "src/widgets/launch-step/CreativePreview.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    }
+  },
+  "src/widgets/launch-step/DestinationField.tsx": {
+    "no-restricted-syntax": {
+      "count": 11
+    }
+  },
+  "src/widgets/launch-step/DetailKnobs.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/widgets/launch-step/FrequencyCapKnob.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/widgets/launch-step/LaunchStatusPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/launch-step/LaunchSuccessCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/widgets/launch-step/MessagesAutoReplyCallout.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "src/widgets/launch-step/PageActivityCallout.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
+  "src/widgets/launch-step/PlacementKnob.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/launch-step/PreLaunchSafetyModal.tsx": {
+    "no-restricted-syntax": {
+      "count": 6
+    }
+  },
+  "src/widgets/launch-step/ReviewRequestedCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 13
+    }
+  },
+  "src/widgets/launch-step/ReviewStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
+  "src/widgets/launch-step/SubHead.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/widgets/launch-step/SubStepIndicator.tsx": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "src/widgets/launch-step/SummaryCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/widgets/launch-step/TargetStep.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
   "src/widgets/launch-step/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 25
+    },
     "react-hooks/purity": {
       "count": 1
     }
   },
+  "src/widgets/performance-step/AbTestResultCard.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/performance-step/CampaignBar.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/performance-step/DailyTrend.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/widgets/performance-step/ExampleBanner.tsx": {
+    "no-restricted-syntax": {
+      "count": 7
+    }
+  },
+  "src/widgets/performance-step/OptimizationPanel.tsx": {
+    "no-restricted-syntax": {
+      "count": 14
+    }
+  },
   "src/widgets/performance-step/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    },
     "react-hooks/rules-of-hooks": {
       "count": 3
     }
   },
   "src/widgets/post-launch-checklist/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    },
     "react-hooks/set-state-in-effect": {
       "count": 2
     }
   },
+  "src/widgets/presenter-fast-forward/console-shell.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/widgets/presenter-fast-forward/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/widgets/presenter-fast-forward/tournament.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/widgets/sidebar/BrandSwitcher.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
+  "src/widgets/sidebar/TimeLogButton.tsx": {
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "src/widgets/sidebar/WorkspaceNav.tsx": {
+    "no-restricted-syntax": {
+      "count": 3
+    }
+  },
   "src/widgets/sidebar/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 27
+    },
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
+  "src/widgets/tournament-setup/ChallengerImageGen.tsx": {
+    "no-restricted-syntax": {
+      "count": 10
+    }
+  },
+  "src/widgets/tournament-setup/Summary.tsx": {
+    "no-restricted-syntax": {
+      "count": 8
+    }
+  },
   "src/widgets/tournament-setup/index.tsx": {
+    "no-restricted-syntax": {
+      "count": 12
+    },
     "react-hooks/set-state-in-effect": {
       "count": 3
     }
